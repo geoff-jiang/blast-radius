@@ -116,6 +116,7 @@ def test_choosing_projects_for_a_real_release(tmp_path, monkeypatch):
     def fixed(library, name):
         release = dependents.fetch_json(f"https://pypi.org/pypi/{name}/1.8.1/json")
         return {"name": name, "version": "1.8.1", "links": {}, "files": release["urls"],
+                "extras": [],
                 "requirements": dependents.requirements_on(library, release["info"]["requires_dist"])}
     monkeypatch.setattr(dependents, "look", fixed)
     monkeypatch.setattr(dependents, "find", lambda *args: ([], 0, 0))

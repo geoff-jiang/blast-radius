@@ -150,6 +150,7 @@ class Library:
 
     def __init__(self, found):
         self.modules, self.names, self.aliases, self.stars, self.nodes = set(found), {}, {}, {}, {}
+        self.on_request = {}  # {module: the strings in it}, for modules with their own __getattr__
         for module in list(found):  # packages without an __init__.py
             while "." in module:
                 module = module.rpartition(".")[0]
@@ -160,6 +161,9 @@ class Library:
                 self._read(module, path.endswith("/__init__.py"), tree)
 
     def _read(self, module, package, tree):
+        if any(isinstance(node, FUNCTION) and node.name == "__getattr__" for node in tree.body):
+            self.on_request[module] = {node.value for node in ast.walk(tree)
+                                       if isinstance(node, ast.Constant) and isinstance(node.value, str)}
         for node in statements(tree.body):
             if isinstance(node, FUNCTION) and not overload(node):
                 self._add(module, node.name, node, {"signature": signature(node), "code": code(node)})
@@ -223,6 +227,18 @@ class Library:
             return None
         return None
 
+    def serves(self, dotted, depth=0):
+        """Whether a module with its own __getattr__ seems to provide this, as for old names that still work."""
+        parts = dotted.split(".")
+        for cut in range(len(parts) - 1, 0, -1):
+            module, name = ".".join(parts[:cut]), parts[cut]
+            if module in self.modules:
+                alias = self.aliases.get((module, name))
+                if alias and depth < 12 and alias != f"{module}.{name}":
+                    return self.serves(".".join([alias, *parts[cut + 1:]]), depth + 1)
+                return name in self.on_request.get(module, ())
+        return False
+
     def relies_on(self, module, name):
         """Other things in this library that the code of one refers to."""
         found = set()
@@ -250,7 +266,8 @@ def compare(old, new):
     for (module, name), before in sorted(old.names.items()):
         where = new.resolve(f"{module}.{name}")
         if not where or not where[1] or where[2]:
-            changes[module, name] = {"kind": "removed", "members": {}}
+            kind = "code" if new.serves(f"{module}.{name}") else "removed"
+            changes[module, name] = {"kind": kind, "members": {}}
             continue
         after = new.names[where[:2]]
         kind = compare_entry(before, after)
@@ -375,9 +392,12 @@ def look(files, tops, old, new, changes, indirect, dropped):
                 attributes.setdefault(node.attr, node.lineno)
         for dotted, line in mentions:
             before = old.resolve(dotted)
+            gone = not new.resolve(dotted) and not new.serves(dotted)
             if not before:
+                if gone and old.serves(dotted):
+                    note(dotted, "removed", path, line)
                 continue
-            if not new.resolve(dotted):
+            if gone:
                 note(dotted, "removed", path, line)
                 continue
             if not before[1]:
@@ -438,6 +458,11 @@ def main(folder="/input", out="/out/scan.json"):
     listed = [{"what": ".".join(key), "kind": change["kind"],
                "members": {k: v for k, v in change["members"].items() if not re.match(r"_[^_]", k)}}
               for key, change in changes.items()]
+    defined = {name for _, name in old.names}
+    listed += [{"what": f"{module}.{name}", "kind": "removed", "members": {}}
+               for module, names in sorted(old.on_request.items()) if module in new.modules
+               for name in sorted(names & defined) if not old.resolve(f"{module}.{name}")
+               and not new.resolve(f"{module}.{name}") and not new.serves(f"{module}.{name}")]
     listed += [{"what": module, "kind": "removed", "members": {}} for module in sorted(old.modules - new.modules)]
     with open(out, "w") as f:
         json.dump({"modules": len(sides["old"]), "imports": sorted(tops), "changes": listed, "projects": projects}, f)

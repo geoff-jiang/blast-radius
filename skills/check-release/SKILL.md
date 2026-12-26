@@ -89,13 +89,13 @@ blast-radius choose NAME --old 1.4.0 --new 2.0.0rc1 --out plan
 ```
 
 This compares the code of the two versions, reads the code of the popular packages
-that depend on the library, and chooses which to test. It takes about 3 minutes.
+that depend on the library, and chooses which to test. It takes 3 to 10 minutes.
 It uses fixed rules and no model, so the maintainer can check it and repeat it. Each
 choice comes with the changed thing that the project uses and the line where it does.
-`plan/plan.json` has all of it, and `plan` has a draft spec for each chosen project.
+`plan/plan.json` has all of it. For each chosen project there is a draft
+`plan/NAME.json`, which suits scripts, and often a `plan/NAME-tests.json`, which has the
+project's GitHub commit for its tests.
 
-- If fewer than 10 projects depend on the library, run it again with `--top 15000`,
-  which takes about 10 minutes.
 - It sees only packages on PyPI that name the library as a requirement. Add ones
   that the user cares about, or that you find on the web, with `--add NAME`.
 - Test the projects it chose. You may add one if you see a reason that it missed,
@@ -108,10 +108,11 @@ about, above all if a project uses it.
 
 ## 3. Run each project on both versions
 
-Start from the draft spec. The fields, labels and result files are in the
-[helper reference](references/helper.md). Archives on PyPI often leave out the
-tests, so use GitHub, at the commit of the released version's tag
-(`git ls-remote https://github.com/OWNER/REPO "refs/tags/*"`):
+Start from the draft specs. The fields, labels and result files are in the
+[helper reference](references/helper.md). If there is no `NAME-tests.json`, make one:
+archives on PyPI often leave out the tests, so use GitHub, at the commit of the
+released version's tag (`git ls-remote https://github.com/OWNER/REPO "refs/tags/*"`).
+Add what the tests need, as the project's own CI does:
 
 ```json
 {
@@ -124,13 +125,13 @@ tests, so use GitHub, at the commit of the released version's tag
 }
 ```
 
-**Run its tests:** `blast-radius run spec.json`
+**Run its tests:** `blast-radius run plan/NAME-tests.json`
 
 - `broke` means that tests passed on the old version and failed on the new one,
   five times each.
 - `could_not_test`, or many failures on both versions, is often your setup.
-  Read `prepare.log` and `output.log`, then fix the spec: test packages or test
-  folder. If the project reads its version from git, set
+  Read `prepare.log` and `output.log`, then fix the spec: test packages, test
+  folder, or `"folder"` if the project is one of several in its repository. If the project reads its version from git, set
   `SETUPTOOLS_SCM_PRETEND_VERSION_FOR_<NAME>`. Never set it without `_FOR_<NAME>`,
   because that also changes the version of the library you are testing.
 - If a project's own limits rule out the new version, nothing goes wrong for its
@@ -138,7 +139,8 @@ tests, so use GitHub, at the commit of the released version's tag
   limit, and report that separately. The draft spec sets it when it is needed.
 - The sandbox has no internet, so tests that need it fail on both versions and check
   nothing. The output says how many it noticed. If they cover the changed code, try
-  the same thing in a script with a fake server, or list it as not checked.
+  the same thing in a script with a fake server, or list it as not checked. Do the
+  same for skipped tests, which the output counts too.
 - If tests stopped running on the new version, find out why. Nothing failed, but
   nothing was checked either.
 - If the suite is slow, set `test_command` to the tests nearest the library, and
@@ -146,7 +148,7 @@ tests, so use GitHub, at the commit of the released version's tag
 - `verdict.json` can be long. Read `label`, `summary`, `counts` and the first few
   of `tests.broke`.
 
-**Then use it as its users do:** `blast-radius script spec.json try.py`
+**Then use it as its users do:** `blast-radius script plan/NAME.json try.py`
 
 - Do this for every chosen project except the controls, even if its tests pass.
   Many breaks raise no error, and no test notices them. `plan.json` gives the line
@@ -155,6 +157,12 @@ tests, so use GitHub, at the commit of the released version's tag
   user would see, such as `--help` output.
 - Each `script` run installs everything again, so put all your checks for one
   project in one script, with a heading before each.
+- The script starts in the project's folder, but Python does not look there for
+  modules. Import the project as an installed package.
+- If the project needs something the sandbox lacks, such as a server, a browser or
+  `sudo`, replace only that part in the script, and say so in the report.
+- The output is cut when it is long. All of it is in `stdout.log`. `DIFFERENT` can
+  be harmless, so read what differs.
 - Do not print paths, times or version numbers, which differ for other reasons.
 - If the result is an image, PDF or page, do not stop at "the bytes differ".
   Check what a user needs from it: its size, its text, or whether a reader can
@@ -193,10 +201,10 @@ Write for a maintainer who will read the first three lines and then decide. Use
 this layout, and leave out headings that have nothing under them.
 
 ```markdown
-# NAME OLD to NEW: issues found: yes | no | not sure
+# NAME OLD to NEW: issues found: yes | only expected ones | no | not sure
 
 One or two sentences: the worst issue and whom it hits, or what was checked.
-**Suggestion:** fix before releasing | release with a note | release
+**Suggestion:** fix before releasing | release with a note | release | test more first
 
 ## Issues
 
@@ -207,6 +215,9 @@ One or two sentences: the worst issue and whom it hits, or what was checked.
 - **Proof:** how often it repeated, and what happened when the change was undone
 - **Next step:** one action, with the patch, changelog line or message ready to use
 - A minimal example
+
+## Expected breaks
+Breaks that the changelog announces: who is hit, and whether the replacement works for them.
 
 ## Smaller things
 Breaks only in projects' tests, and changes that broke nothing.
@@ -220,24 +231,33 @@ A table: project, version, why it was chosen, tests passed on both, new failures
 
 Choose the first line by these rules, not by feel:
 
-- **yes:** at least one confirmed issue that breaks users, now or when a project
-  raises its limit. Say which.
-- **no:** no such issue, and at least three quarters of the chosen projects were
-  compared.
+- **yes:** at least one confirmed break for users that the maintainer does not seem to
+  expect: the changelog does not say it, or it gives a wrong result with no error.
+  Say whether it hits users now or only when a project raises its limit.
+- **only expected ones:** there are confirmed breaks, but the changelog announces each
+  one, and users get a clear error.
+- **no:** no confirmed break for users, and at least three quarters of the chosen
+  projects were compared. A project counts as compared if its tests passed on both
+  versions, or a script reached the line that uses the change.
 - **not sure:** anything else, such as too few projects that could be tested, or a
   difference whose cause you could not find. Say what would settle it. If
   something stopped you from running the code, this is the answer, because reading
   it is not a check.
+A break counts as confirmed only if a project's released code shows it. If you had to
+stand in for part of it, or used only your own example, say so beside the issue.
 
 Choose the next step for each issue by what caused it:
 
 - **The change was not meant, or nobody gains from it:** fix it in the library.
-  Show the patch and a regression test.
+  Show the patch and a regression test, and say that the library's own tests have
+  not been run on it, unless they have.
 - **It was meant, and users get an error:** keep the old way working for one more
   release with a deprecation warning, if that is cheap. If not, say what to write in
   the changelog, with the replacement.
 - **It was meant, and users get no error:** this is the most harmful kind. Suggest
-  an error or warning in the library, and a changelog entry that says how to notice it.
+  keeping the old result as the default, with the new one as an option. If that defeats
+  the purpose, suggest an error or warning where it goes wrong, and a changelog entry
+  that says how to notice it.
 - **The project relied on something private or by accident:** offer a draft message
   to that project. It should say that the change was deliberate if it was, say that AI
   helped, and ask the person to check for an existing issue first.

@@ -120,6 +120,7 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
                     progress(f"{side}: installing")
                     job = {
                         "archive": archive,
+                        "folder": spec.folder,
                         "library": spec.library,
                         "library_requirement": pins[side][0],
                         "extras": spec.extras, "groups": spec.groups,
