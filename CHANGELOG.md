@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fixed the example in the README and the helper reference, which left out test
+  packages that Flask-Login needs and so ended in `could_not_test`.
+
 ## 0.2.0 (2026-12-26)
 
 - Added the `check-release` skill, and packaged it as a Claude Code plugin.

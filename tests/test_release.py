@@ -23,6 +23,13 @@ def test_versions_agree():
     assert f"## {VERSION}" in (ROOT / "CHANGELOG.md").read_text()
 
 
+def test_documented_example_is_the_one_that_works():
+    example = json.loads((ROOT / "examples" / "flask-login-werkzeug.json").read_text())
+    for page in (ROOT / "README.md", SKILL / "references" / "helper.md"):
+        blocks = re.findall(r"```json\n(\{.*?)```", page.read_text(), re.DOTALL)
+        assert json.loads(blocks[0]) == example, page.name
+
+
 def test_local_links_work():
     for page in [*ROOT.glob("*.md"), *SKILL.rglob("*.md")]:
         for link in re.findall(r"\]\(([^)#]+)[^)]*\)", page.read_text()):

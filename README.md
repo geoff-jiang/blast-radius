@@ -92,7 +92,8 @@ A spec names the library, its two versions and one project:
   "dependent": {
     "name": "flask-login",
     "source": {"pypi": "Flask-Login", "version": "0.6.2"},
-    "extra_requirements": ["pytest"]
+    "extra_requirements": ["pytest", "blinker", "asgiref", "semantic-version", "flask"],
+    "test_command": ["python", "-m", "pytest", "-W", "default"]
   }
 }
 ```
