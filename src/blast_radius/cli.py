@@ -92,7 +92,8 @@ def stop(number, frame):
 
 def main(argv=None):
     for name in STOP_SIGNALS:
-        signal.signal(name, stop)
+        if signal.getsignal(name) != signal.SIG_IGN:  # as nohup sets it
+            signal.signal(name, stop)
     parser = argparse.ArgumentParser(
         prog="blast-radius", description="Run a project's tests against two versions of a library it uses.")
     parser.add_argument("--version", action="version", version=version("blast-radius"))

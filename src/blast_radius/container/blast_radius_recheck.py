@@ -10,12 +10,12 @@ import re
 import pytest
 from _pytest.junitxml import mangle_test_address
 
-ADDRESS = re.compile(r"\b0x[0-9a-fA-F]+")  # the same as in labels.py
+ADDRESS = re.compile(r"\bat 0x[0-9a-fA-F]+")  # the same as in labels.py
 
 
 def report_name(nodeid):
     names = mangle_test_address(nodeid)
-    return ADDRESS.sub("0x", f"{'.'.join(names[:-1])}::{names[-1]}")
+    return ADDRESS.sub("at 0x", f"{'.'.join(names[:-1])}::{names[-1]}")
 
 
 @pytest.hookimpl(trylast=True)

@@ -7,7 +7,7 @@
   compares the output. It finds breaks that raise no error and that tests miss.
 - Added `blast-radius dependents`, which lists popular packages that use a library.
 - Added `blast-radius clean`. Stopping the command now removes its containers, and
-  containers stop by themselves if it is killed.
+  containers normally stop by themselves if it is killed.
 - A project where nothing passes on the old version is now `could_not_test`, not
   `already_failing`. So is one where more tests stopped running on the new
   version than still pass, which used to be `unaffected`.

@@ -103,14 +103,14 @@ blast-radius script spec.json try.py
 
 This installs both sides in the same way, runs your Python script five times on
 each, with no network, and compares what it printed, its exit code, and any files
-it wrote directly into `/out/files/`:
+it wrote to `/out/files/`:
 
 | Answer | Meaning |
 |---|---|
 | `SAME` | Both versions gave the same output every time. Memory addresses such as `at 0x7f01` are ignored |
 | `DIFFERENT` | Each version was consistent, and they disagree, or the script never finished on the new one. The difference is shown |
 | `UNSTEADY` | The output changes between runs of one version, so print less |
-| `COULDN'T COMPARE` | The script fails or does not finish on the old version, or printed nothing, or more than 64 MB |
+| `COULDN'T COMPARE` | The script fails or does not finish on the old version, gave nothing to compare, or gave more than could be read back |
 | `COULDN'T RUN` | A side could not be installed |
 
 What goes to standard error, such as a deprecation warning, is shown if it
@@ -118,9 +118,12 @@ differs but does not change the answer. Files that change between runs of one
 version, such as a PDF with a time in it, are named and not compared.
 
 Each run is saved in `<side>/script/<n>/` as `stdout.log`, `stderr.log` and
-`files/`. Up to 200 files of 64 MB are kept. They were written by strangers' code,
-so do not run them or open them in a program that would. A `script` run has no
-`verdict.json`.
+`files/`. A run can print up to 16 MB and keep up to 200 files, at most 64 MB each
+and 128 MB in total. Names may hold ASCII letters, digits, spaces and `._+-`. Any
+other file is named as not compared, and then the answer is never `SAME`.
+
+The files were written by strangers' code, so do not run them or open them in a
+program that would. A `script` run has no `verdict.json`.
 
 ## Find projects to test
 
@@ -134,7 +137,8 @@ through another one.
 ## Clean up
 
 A run removes its containers when it ends or is stopped. If it was killed
-outright, its container stops by itself one minute after its time limit.
+outright, its container normally stops by itself one minute after its time limit, though
+hostile code can prevent that.
 `blast-radius clean` removes it at once, along with volumes, networks and
 temporary folders, and leaves runs that are still going alone.
 

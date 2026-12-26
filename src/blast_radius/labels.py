@@ -26,7 +26,7 @@ LABELS = (BROKE, FLAKY, ALREADY_FAILING, COULD_NOT_TEST, UNAFFECTED)
 BAD = {"failed", "error"}
 STOPPED = {"timeout": "ran out of time", "killed": "was killed, usually for running out of memory"}
 PYTEST_CRASH = "pytest::internal"  # how pytest reports its own crash
-ADDRESS = re.compile(r"\b0x[0-9a-fA-F]+")
+ADDRESS = re.compile(r"\bat 0x[0-9a-fA-F]+")  # as Python prints them; other numbers mean something
 
 
 def load(directory):
@@ -300,7 +300,7 @@ def _outcomes(runs):
         this_run = {}
         for test in run:
             # Memory addresses in parameters would give a test a new name every run.
-            name = ADDRESS.sub("0x", test["id"])
+            name = ADDRESS.sub("at 0x", test["id"])
             # One name can appear twice, for example when teardown fails too: keep the worst.
             if name not in this_run or test["outcome"] in BAD:
                 this_run[name] = test["outcome"]

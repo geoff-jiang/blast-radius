@@ -3,7 +3,9 @@
 This records what happened on each side. What it means is decided in labels.py;
 the only thing asked of it here is whether another run is worth making.
 """
+import hashlib
 import json
+import math
 import re
 import uuid
 from contextlib import contextmanager
@@ -23,6 +25,7 @@ SIDES = ("old", "new")
 FIXED_ENV = {"PYTHONHASHSEED": "0", "TZ": "UTC", "LANG": "C.UTF-8"}
 RECHECK_PLUGIN = "blast_radius_recheck"
 SCRIPT = "script.py"
+MAX_PRINTED = 16 * 1024 * 1024  # by a script, per run
 # What prepare.py can report. Installed code could have written that report, so nothing else is accepted.
 PREPARED = {"ok", "source_failed", "resolve_conflict", "resolve_failed", "install_failed"}
 
@@ -205,16 +208,18 @@ def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=l
                 progress(f"{side}: running the script ({number} of {repeats})")
                 done = run_command(both.session, spec, f"{side}-script-{number}", ["python", f"/input/{SCRIPT}"], volumes, capture=True)
                 where = both.out / side / "script" / str(number)
-                run = ScriptRun(done.status, done.exit_code, done.files.pop("stdout", None),
-                                done.files.pop("stderr", None),
-                                {name.removeprefix("files/"): data for name, data in done.files.items()})
-                save(where, "stdout.log", run.stdout or b"")
-                save(where, "stderr.log", run.stderr or b"")
-                for name, data in run.files.items():
-                    save(where / "files", name, data)
+                printed = {}
+                for name in ("stdout", "stderr"):
+                    data = done.files.pop(name, None)
+                    save(where, f"{name}.log", data or b"")
+                    printed[name] = data if data is not None and len(data) <= MAX_PRINTED else None
+                for name, data in done.files.items():
+                    save((where / name).parent, Path(name).name, data)
+                run = ScriptRun(done.status, done.exit_code, **printed, skipped=done.skipped, files={
+                    name.removeprefix("files/"): hashlib.sha256(data).hexdigest() for name, data in done.files.items()})
                 both.result["sides"][side].setdefault("script", []).append(
                     {"status": done.status, "exit_code": done.exit_code, "seconds": done.seconds,
-                     "files": sorted(run.files)})
+                     "files": sorted(run.files), "skipped_files": run.skipped})
                 ran[side].append(run)
     return both.out, both.result, ran
 
@@ -231,8 +236,10 @@ def read_prepared(data):
         raise ValueError("unknown status")
     if not (isinstance(version, str) and len(version) <= 100 and VERSION.fullmatch(version)):
         version = None
-    return {"status": status, "library_version": version,
-            "stage_seconds": {str(stage): float(seconds) for stage, seconds in report["stage_seconds"].items()}}
+    seconds = {str(stage): float(taken) for stage, taken in report["stage_seconds"].items()}
+    if not all(map(math.isfinite, seconds.values())):
+        raise ValueError("not a time")
+    return {"status": status, "library_version": version, "stage_seconds": seconds}
 
 
 def prepare(session, spec, side, volumes, cache, network, mirror):
@@ -252,7 +259,7 @@ def prepare(session, spec, side, volumes, cache, network, mirror):
     if done.status == "completed":
         try:
             prepared.update(read_prepared(files.pop("prepare.json")))
-        except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        except (AttributeError, KeyError, TypeError, ValueError, OverflowError, RecursionError):
             prepared["status"] = "install_failed"
     files.pop("prepare.json", None)
     if prepared["status"] == "ok" and not {"lock.txt", "freeze.txt"} <= files.keys():
