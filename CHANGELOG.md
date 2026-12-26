@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not released yet)
+## 0.2.0 (2026-12-26)
 
 - Added the `check-release` skill, and packaged it as a Claude Code plugin.
 - Added `blast-radius script`, which runs one script on both versions and
