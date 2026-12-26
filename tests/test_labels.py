@@ -95,6 +95,11 @@ def test_suite_that_mostly_stopped_running_is_not_unaffected():
     assert renamed["label"] == "unaffected"
 
 
+def test_numbers_in_parameters_are_not_addresses():
+    result = by_test({"m::f[0x10]": "P", "m::f[0x20]": "F", "m::ok": "P"}, {"m::f[0x10]": "F", "m::f[0x20]": "F", "m::ok": "P"})
+    assert [t["id"] for t in result["tests"]["broke"]] == ["m::f[0x10]"]
+
+
 def test_changed_parameters_fall_back_to_the_function():
     assert by_test({"m::a[lib-1]": "PP"}, {"m::a[lib-2]": "FF"})["label"] == "broke"
     assert by_test({"m::a[lib-1]": "FF"}, {"m::a[lib-2]": "FF"})["label"] == "could_not_test"

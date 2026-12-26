@@ -2,6 +2,7 @@ import importlib.util
 import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import tarfile
@@ -12,11 +13,12 @@ import pytest
 import blast_radius
 from blast_radius import dependents
 from blast_radius.behavior import ScriptRun, explain_script
-from blast_radius.cli import main, same_version
+from blast_radius.cli import STOP_SIGNALS, main, same_version
 from blast_radius.labels import ADDRESS
 from blast_radius.results import (count_outcomes, environment_changes, parse_freeze, parse_junit,
                                   read_output_files)
 from blast_radius.runner import read_prepared, test_argv as argv_for
+from blast_radius.sandbox import clean
 from blast_radius.sources import pack_directory
 from blast_radius.spec import SpecError, parse_spec
 
@@ -79,12 +81,13 @@ def test_junit_ignores_a_made_up_encoding():
 def test_output_folder_takes_only_plain_names():
     stream = io.BytesIO()
     with tarfile.open(fileobj=stream, mode="w") as tar:
-        for name in ("out/files/a.svg", "out/files/../b", "out/files/c/d", "out/files/\x1b[2J", "out/stdout"):
+        for name in ("out/files/a.svg", "out/files/../b", "out/files/c/d e", "out/files/\x1b[2J", "out/stdout"):
             info = tarfile.TarInfo(name)
             info.size = 1
             tar.addfile(info, io.BytesIO(b"x"))
     stream.seek(0)
-    assert read_output_files(stream, {"stdout"}, "files") == {"files/a.svg": b"x", "stdout": b"x"}
+    assert read_output_files(stream, {"stdout"}, "files") == (
+        {"files/a.svg": b"x", "files/c/d e": b"x", "stdout": b"x"}, ["../b", "\x1b[2J"])
 
 
 def test_output_files_ignore_links_and_strangers():
@@ -98,7 +101,7 @@ def test_output_files_ignore_links_and_strangers():
         link.type, link.linkname = tarfile.SYMTYPE, "/etc/passwd"
         tar.addfile(link)
     stream.seek(0)
-    assert read_output_files(stream, {"lock.txt", "junit.xml"}) == {"lock.txt": b"ok"}
+    assert read_output_files(stream, {"lock.txt", "junit.xml"}) == ({"lock.txt": b"ok"}, [])
 
 
 def test_environment_changes():
@@ -171,7 +174,7 @@ def test_other(): pass
         subprocess.run([sys.executable, "-m", "pytest", "-q", f"--junitxml={report}",
                         "--continue-on-collection-errors", *extra], cwd=project,
                        env={**os.environ, "PYTHONPATH": str(tmp_path / "plugin")}, capture_output=True)
-        return {ADDRESS.sub("0x", t["id"]) for t in parse_junit(report.read_bytes())}
+        return {ADDRESS.sub("at 0x", t["id"]) for t in parse_junit(report.read_bytes())}
 
     everything = ids()
     assert len(everything) == 9
@@ -222,6 +225,10 @@ HUNG = ran(b"", b"", status="timeout", code=None)
     (ran(b"", files={"a.svg": b"1"}), ran(b"", files={"a.svg": b"1"}), "SAME"),
     (ran(b"a", files={"a.svg": b"1"}), ran(b"a", files={"a.svg": b"2"}), "DIFFERENT"),
     (ran(b"a", files={"a.svg": b"1"}), ran(b"a"), "DIFFERENT"),
+    (ran(b"a", skipped=["big"]), ran(b"a", skipped=["big"]), "COULDN'T COMPARE"),
+    (ran(b"a", skipped=["big"]), ran(b"b", skipped=["big"]), "DIFFERENT"),
+    (ran(b"", files={"t": b"1"}) + ran(b"", files={"t": b"2"}), ran(b"", files={"t": b"3"}) + ran(b"", files={"t": b"4"}),
+     "COULDN'T COMPARE"),
 ])
 def test_script_answers(old, new, answer):
     assert explain_script(script_result(), {"old": old, "new": new}).startswith(answer + ":")
@@ -250,10 +257,12 @@ def test_script_answer_names_files_that_never_settle():
     {"status": "ok\n\x1b[2JBROKE", "stage_seconds": {}},
     {"status": "ok"},
     {"status": "ok", "stage_seconds": {"a": "x"}},
+    {"status": "ok", "stage_seconds": {"a": 10 ** 400}},
+    {"status": "ok", "stage_seconds": {"a": float("nan")}},
     [],
 ])
 def test_forged_install_report_is_refused(report):
-    with pytest.raises((AttributeError, KeyError, TypeError, ValueError)):
+    with pytest.raises((AttributeError, KeyError, TypeError, ValueError, OverflowError)):
         read_prepared(json.dumps(report))
 
 
@@ -282,3 +291,28 @@ def test_missing_spec_is_reported(tmp_path, capsys):
     assert "could not read" in capsys.readouterr().err
     (tmp_path / "bad.json").write_bytes(b"\xff\xfe")
     assert main(["run", str(tmp_path / "bad.json")]) == 2
+
+
+def test_clean_removes_only_folders_of_dead_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr("blast_radius.sandbox.docker", lambda *args, **kwargs: "")
+    monkeypatch.setattr("tempfile.tempdir", str(tmp_path))
+    dead = subprocess.Popen(["true"])
+    dead.wait()
+    keep = ["blast-radius-my-fork", "blast-radius-0.2.0-src", "blast-radius-run-notes-old",
+            f"blast-radius-run-{'9' * 30}-abcdefgh", f"blast-radius-run-{os.getpid()}-abcdefgh"]
+    for name in [*keep, f"blast-radius-run-{dead.pid}-abcdefgh"]:
+        (tmp_path / name).mkdir()
+    assert clean() == 1
+    assert sorted(path.name for path in tmp_path.iterdir()) == sorted(keep)
+
+
+def test_nohup_is_respected():
+    before = {name: signal.getsignal(name) for name in STOP_SIGNALS}
+    try:
+        signal.signal(signal.SIGHUP, signal.SIG_IGN)
+        assert main(["label", "does-not-exist"]) == 2
+        assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+        assert signal.getsignal(signal.SIGTERM) not in (signal.SIG_IGN, signal.SIG_DFL)
+    finally:
+        for name, handler in before.items():
+            signal.signal(name, handler)

@@ -11,35 +11,42 @@ import xml.etree.ElementTree as ET
 MAX_FILE = 64 * 1024 * 1024
 MAX_STREAM = 1024 * 1024 * 1024  # stop reading here, so a huge sparse file cannot keep us busy
 MAX_FOLDER_FILES = 200
-SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
+MAX_FOLDER_BYTES = 128 * 1024 * 1024
+# Each part starts with a letter or digit, so a name cannot lead outside its folder.
+SAFE_NAME = re.compile(r"([A-Za-z0-9][A-Za-z0-9 ._+-]{0,99}/){0,8}[A-Za-z0-9][A-Za-z0-9 ._+-]{0,99}")
 
 
 def read_output_files(stream, wanted, folder=None):
     """Pick regular files out of a `docker cp out -` tar stream.
 
-    Those named in `wanted`, and up to MAX_FOLDER_FILES directly inside `folder`
-    that have plain names. The latter are returned as "folder/name".
+    Returns those named in `wanted`, plus the ones in `folder` as "folder/name",
+    and the names of anything in `folder` that was left out.
     """
-    found, extra = {}, 0
+    found, skipped, taken, size = {}, [], 0, 0
     try:
         with tarfile.open(fileobj=stream, mode="r|") as tar:
             for member in tar:
-                if member.offset_data + member.size > MAX_STREAM:
-                    break
                 name = member.name.removeprefix("out/")
-                if not member.isreg() or member.size > MAX_FILE:
-                    continue
-                if name in wanted:
+                in_folder = bool(folder) and name.startswith(folder + "/")
+                if member.offset_data + member.size > MAX_STREAM:
+                    if folder:
+                        skipped.append(f"{name} and everything after it")
+                    break
+                if member.isreg() and member.size <= MAX_FILE and name in wanted:
                     found[name] = tar.extractfile(member).read()
-                elif folder and extra < MAX_FOLDER_FILES and name.startswith(folder + "/") \
-                        and SAFE_NAME.fullmatch(name.removeprefix(folder + "/")):
-                    found[name] = tar.extractfile(member).read()
-                    extra += 1
+                elif in_folder and not member.isdir():
+                    if member.isreg() and member.size <= MAX_FILE and taken < MAX_FOLDER_FILES \
+                            and size + member.size <= MAX_FOLDER_BYTES \
+                            and SAFE_NAME.fullmatch(name.removeprefix(folder + "/")):
+                        found[name] = tar.extractfile(member).read()
+                        taken, size = taken + 1, size + member.size
+                    elif len(skipped) < MAX_FOLDER_FILES:
+                        skipped.append(name.removeprefix(folder + "/"))
                 if not folder and len(found) == len(wanted):
                     break
     except tarfile.TarError:
         pass
-    return found
+    return found, skipped
 
 
 def _read_xml(data):

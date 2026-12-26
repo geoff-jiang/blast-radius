@@ -2,6 +2,7 @@
 import hashlib
 import math
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -18,7 +19,10 @@ from .sources import UV_VERSION, fetch_uv
 
 RUNTIME = "runsc"
 LABEL = "blast-radius"
-OWNER = "blast-radius.pid"  # the process that will clean up, so that `clean` can tell when it is gone
+# The process that will clean up, and where it runs, so that `clean` can tell when it is gone.
+OWNER = "blast-radius.pid"
+HOST = "blast-radius.host"
+WORK_DIRECTORY = re.compile(r"blast-radius-run-([0-9]{1,9})-[a-z0-9_]{8}")
 # How long a container may outlive its limit if the process watching it is killed.
 GRACE_SECONDS = 60
 # Docker copies proxy settings from the user's client config into containers
@@ -73,7 +77,7 @@ def build_image(python):
 def is_running(pid):
     try:
         os.kill(int(pid), 0)
-    except (ProcessLookupError, ValueError):
+    except ProcessLookupError:
         return False
     except OSError:
         pass  # another user's process
@@ -94,22 +98,28 @@ def _remove(label):
 
 def work_directory():
     """A temporary directory named after this process, for the same reason as OWNER."""
-    return tempfile.TemporaryDirectory(prefix=f"blast-radius-{os.getpid()}-")
+    return tempfile.TemporaryDirectory(prefix=f"blast-radius-run-{os.getpid()}-")
 
 
 def clean():
-    """Remove what runs that were killed left behind. Returns how many things were removed."""
+    """Remove what killed runs left behind. Returns how many things were removed.
+
+    Anything whose owner we cannot check, such as a run in another container
+    that shares this Docker, is left alone.
+    """
     sessions = {}
     for listing in (("ps", "-a"), ("volume", "ls"), ("network", "ls")):
         found = docker(*listing, "--filter", f"label={LABEL}",
-                       "--format", f'{{{{.Label "{LABEL}"}}}} {{{{.Label "{OWNER}"}}}}')
+                       "--format", f'{{{{.Label "{LABEL}"}}}} {{{{.Label "{OWNER}"}}}} {{{{.Label "{HOST}"}}}}')
         for line in found.splitlines():
-            session, _, owner = line.partition(" ")
-            sessions[session] = owner
+            session, owner, host = line.split(" ")
+            if owner.isdigit() and host == socket.gethostname():
+                sessions[session] = owner
     count = sum(_remove(f"{LABEL}={session}") for session, owner in sessions.items() if not is_running(owner))
-    for path in Path(tempfile.gettempdir()).glob("blast-radius-*-*"):
-        if path.is_dir() and not path.is_symlink() and path.stat().st_uid == os.getuid() \
-                and not is_running(path.name.split("-")[2]):
+    for path in Path(tempfile.gettempdir()).glob("blast-radius-run-*"):
+        ours = WORK_DIRECTORY.fullmatch(path.name)
+        if ours and path.is_dir() and not path.is_symlink() and path.stat().st_uid == os.getuid() \
+                and not is_running(ours[1]):
             shutil.rmtree(path, ignore_errors=True)
             count += 1
     return count
@@ -122,6 +132,7 @@ class Finished:
     seconds: float
     log: bytes
     files: dict
+    skipped: list
 
 
 class Session:
@@ -134,7 +145,8 @@ class Session:
         self.ca_bundle = ca_bundle
         self.id = uuid.uuid4().hex[:12]
         self.label = f"{LABEL}={self.id}"
-        self.labels = ["--label", self.label, "--label", f"{OWNER}={os.getpid()}"]
+        self.labels = ["--label", self.label, "--label", f"{OWNER}={os.getpid()}",
+                       "--label", f"{HOST}={socket.gethostname()}"]
 
     def __enter__(self):
         return self
@@ -148,7 +160,8 @@ class Session:
         return full
 
     def _create(self, name, command, *, seconds, network, env, mounts, limits, extra=()):
-        # We stop the container at its limit. If we are killed first, it stops itself.
+        # We stop the container at its limit. If we are killed first, it stops itself,
+        # unless the code in it is out to prevent that. Then `clean` has to do it.
         command = ["timeout", "-k", "10", str(math.ceil(seconds) + GRACE_SECONDS), *command]
         args = [
             "create", "--name", f"br-{self.id}-{name}", *self.labels,
@@ -197,6 +210,11 @@ class Session:
                     "set BLAST_RADIUS_CA_BUNDLE to the file with its CA certificate")
             if "unreachable" in said:
                 raise SandboxError(f"the package mirror cannot reach PyPI: {said.splitlines()[-1]}")
+            if docker("inspect", "-f", "{{.State.Status}}", container) == "exited":
+                log = subprocess.run(["docker", "logs", container], stdout=subprocess.PIPE,
+                                     stderr=subprocess.STDOUT, text=True, errors="replace").stdout.strip()
+                raise SandboxError(f"the package mirror stopped: {log.splitlines()[-1] if log else 'no output'}. "
+                                   "If you set a CA file, every user must be able to read it")
             time.sleep(0.5)
         else:
             raise SandboxError("the package mirror did not start")
@@ -234,12 +252,12 @@ class Session:
         copy = subprocess.Popen(["docker", "cp", f"{container}:/out", "-"],
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         with copy:
-            files = read_output_files(copy.stdout, set(outputs), folder)
+            files, skipped = read_output_files(copy.stdout, set(outputs), folder)
             copy.kill()
         docker("rm", "-f", container)
         docker("volume", "rm", "-f", out)
         return Finished(status, int(exit_code) if status == "completed" else None,
-                        round(elapsed, 2), log, files)
+                        round(elapsed, 2), log, files, skipped)
 
     def _wait(self, container, deadline):
         waiter = subprocess.Popen(["docker", "wait", container],

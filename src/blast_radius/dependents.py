@@ -1,4 +1,5 @@
 """Find published packages that depend on a library, among the most downloaded ones on PyPI."""
+import http.client
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -9,6 +10,7 @@ from .sources import SourceError, _open
 TOP_PACKAGES = "https://hugovk.dev/top-pypi-packages/top-pypi-packages.min.json"
 REQUIREMENT = re.compile(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
 WORKERS = 32
+UNREADABLE = (SourceError, OSError, ValueError, http.client.HTTPException)
 
 
 def requirements_on(library, requires_dist):
@@ -22,20 +24,23 @@ def _fetch(url):
         try:
             with _open(url) as reply:
                 return json.load(reply)
-        except (SourceError, OSError, ValueError):
+        except UNREADABLE:
             if last:
                 raise
 
 
 def find(library, top, progress=lambda message: None):
     """Return ([(rank, name, version, requirements)], number that could not be read, number tried)."""
-    rows = _fetch(TOP_PACKAGES)["rows"][:top]
+    try:
+        rows = _fetch(TOP_PACKAGES)["rows"][:top]
+    except (*UNREADABLE, KeyError) as exc:
+        raise SourceError(f"could not read the list of popular packages: {exc!r}") from exc
     progress(f"reading the requirements of {len(rows)} packages")
 
     def look(row):
         try:
             info = _fetch(f"https://pypi.org/pypi/{row['project']}/json")["info"]
-        except (SourceError, OSError, ValueError, KeyError):
+        except (*UNREADABLE, KeyError):
             return None
         return info["version"], requirements_on(library, info["requires_dist"])
 

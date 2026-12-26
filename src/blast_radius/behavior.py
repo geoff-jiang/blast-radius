@@ -6,11 +6,11 @@ import difflib
 import re
 from dataclasses import dataclass, field
 
+from . import labels
 from .labels import STOPPED
 
-# Only as Python prints them, as in <object at 0x7f01>. Any other hexadecimal number is output.
-ADDRESS = re.compile(rb"\bat 0x[0-9a-fA-F]+")
-MOST_COMPARED = 2000  # lines; the full output is saved
+ADDRESS = re.compile(labels.ADDRESS.pattern.encode())
+MOST_COMPARED = 500  # lines, from the first difference; comparing more gets slow
 
 
 @dataclass
@@ -19,7 +19,8 @@ class ScriptRun:
     exit_code: int | None = 0
     stdout: bytes | None = b""  # None if there was more than we read back
     stderr: bytes | None = b""
-    files: dict = field(default_factory=dict)
+    files: dict = field(default_factory=dict)  # checksum by name
+    skipped: list = field(default_factory=list)  # files that were not read back
 
 
 def printable(line, limit=300):
@@ -39,7 +40,7 @@ def explain_script(result, ran):
         return (f"DIFFERENT: the script finished on the old version, but it {STOPPED[new[0].status]} "
                 f"on the new one in {len(new)} of {len(new)} runs")
     if any(run.stdout is None for run in new):
-        return "COULDN'T COMPARE: the script printed too much on the new version"
+        return _too_much("new")
 
     for side in ("old", "new"):
         if not _steady([(run.exit_code, _mask(run.stdout)) for run in ran[side]]):
@@ -54,16 +55,22 @@ def explain_script(result, ran):
     elif len({run.stdout for run in old + new}) > 1:
         notes.append("apart from memory addresses")
 
-    changed, unsteady = _compare_files(old, new)
+    changed, unsteady, steady = _compare_files(old, new)
     if changed:
         details.append(f"  Files that differ: {', '.join(changed)}")
     remarks = []
     if unsteady:
         remarks.append(f"  Files not compared, because they change between runs: {', '.join(unsteady)}")
+    skipped = sorted({name for run in old + new for name in run.skipped})
+    if skipped:
+        remarks.append(f"  Files not compared, because of their name, size or number: {printable(', '.join(skipped))}")
     remarks += _errors(old, new)
 
-    if not (differs or changed) and not a.stdout.strip() and not a.files:
-        return "\n".join(["COULDN'T COMPARE: the script printed nothing, so print what should be compared", *remarks])
+    if not (differs or changed):
+        if skipped:
+            return "\n".join(["COULDN'T COMPARE: some files were left out, and the rest is the same", *remarks])
+        if not a.stdout.strip() and not steady:
+            return "\n".join(["COULDN'T COMPARE: the script gave nothing to compare, so print what matters", *remarks])
     times = f"{len(old)} of {len(old)} runs"
     if differs or changed:
         headline = f"DIFFERENT: the versions behaved differently in {times}"
@@ -89,8 +96,12 @@ def _not_comparable(result, ran):
         why = f": {printable(lines[-1])}" if lines else ""
         return f"COULDN'T COMPARE: the script fails on the old version{why}"
     if any(run.stdout is None for run in old):
-        return "COULDN'T COMPARE: the script printed too much on the old version"
+        return _too_much("old")
     return None
+
+
+def _too_much(side):
+    return f"COULDN'T COMPARE: the script printed or saved too much to read back on the {side} version"
 
 
 def _mask(data):
@@ -106,14 +117,16 @@ def _steady(values):
 
 
 def _compare_files(old, new):
-    changed, unsteady = [], []
+    changed, unsteady, same = [], [], []
     for name in sorted({name for run in old + new for name in run.files}):
         before, after = ([run.files.get(name) for run in runs] for runs in (old, new))
         if not (_steady(before) and _steady(after)):
             unsteady.append(name)
         elif before[0] != after[0]:
             changed.append(name)
-    return changed, unsteady
+        else:
+            same.append(name)
+    return changed, unsteady, same
 
 
 def _errors(old, new):
@@ -138,6 +151,7 @@ def _difference(old, new, most=60):
     while same < min(len(old), len(new)) and old[same] == new[same]:
         same += 1
     start = max(0, same - 2)
+    cut = max(len(old), len(new)) > start + MOST_COMPARED
     old, new = (side[start:start + MOST_COMPARED] for side in (old, new))
     lines = []
     for kind, a1, a2, b1, b2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
@@ -154,6 +168,8 @@ def _difference(old, new, most=60):
     shown = [f"  {printable(line)}" for line in lines[:most]]
     if len(lines) > most:
         shown.append(f"  and {len(lines) - most} more lines")
+    if cut:
+        shown.append(f"  Only {MOST_COMPARED} lines from there on were compared. The full output is saved")
     return shown
 
 

@@ -89,7 +89,8 @@ set `BLAST_RADIUS_CA_BUNDLE`.
 - Results are read from a size-capped stream, and links in it are ignored. Text
   from the sandbox is stripped of control characters before it is shown.
 - Containers are removed when a run ends or is stopped. If the helper is killed
-  outright, they stop by themselves one minute after their time limit.
+  outright, they normally stop by themselves one minute after their time limit.
+  Code that sets out to prevent that can, so run `blast-radius clean` as well.
 
 Known limits: tests that need the internet fail on both sides, builds that
 download from anywhere but PyPI fail, and a malicious project could forge its
