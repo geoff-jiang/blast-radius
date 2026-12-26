@@ -326,3 +326,13 @@ def test_nohup_is_respected():
     finally:
         for name, handler in before.items():
             signal.signal(name, handler)
+
+
+@pytest.mark.parametrize("folder", ["../up", "/abs", "a/../../b", "a b", 3, ""])
+def test_folder_must_stay_inside_the_source(folder):
+    data = {"library": {"name": "lib", "old": "1", "new": "2"},
+            "dependent": {"name": "dep", "source": {"pypi": "dep", "version": "1"}, "folder": "packages/dep"}}
+    assert parse_spec(data).folder == "packages/dep"
+    data["dependent"]["folder"] = folder
+    with pytest.raises(SpecError):
+        parse_spec(data)

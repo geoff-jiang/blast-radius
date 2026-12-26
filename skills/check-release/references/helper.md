@@ -23,6 +23,7 @@ How to describe a comparison, and how to read what comes back.
 | `python` | Default `3.12` |
 | `exclude_newer` | Ignore packages published after this time. Defaults to just after the later of the two releases, or now for local builds |
 | `dependent.source` | `{"pypi", "version"}`, `{"github": "owner/repo", "commit": "<full hash>"}` or `{"path"}` for a folder or source archive |
+| `dependent.folder` | The project's folder inside its source, such as `packages/name`, if the repository holds several. Only that folder is used |
 | `dependent.extras`, `groups`, `requirements_files`, `extra_requirements` | Where its test dependencies come from |
 | `dependent.install` | `editable` (default) or `regular` |
 | `dependent.ignore_limits` | Default `false`. `true` installs both versions of the library even if this project, or something it depends on, does not allow them. It shows what will break once the limit is raised, not what users have today |
@@ -64,6 +65,7 @@ verdict covers only tests that disagreed or were run more than once.
 
 `needed_network` counts the tests that failed on both versions with a message that
 shows they wanted the internet. A test can hide that, so there may be more.
+`skipped` counts the tests that were skipped on the new version.
 `limits_ignored` is true if the spec set `ignore_limits`.
 
 Tests that passed before and did not run on the new version are listed under
@@ -108,7 +110,7 @@ blast-radius script spec.json try.py
 ```
 
 This installs both sides in the same way, runs your Python script five times on
-each, with no network, and compares what it printed, its exit code, and any files
+each, with no network, in the project's folder (`/work/src`), and compares what it printed, its exit code, and any files
 it wrote to `/out/files/`:
 
 | Answer | Meaning |
@@ -144,17 +146,22 @@ folder, add `--new-version`, so that version limits can be checked.
 
 1. It compares the Python code of the two versions: what is gone, what takes other
    arguments, which defaults and which bodies changed. Comments, docstrings and
-   layout do not count. It also notes requirements that were dropped, except when
-   the new version is a local file.
+   layout do not count. It also lists requirements that changed, except when the new
+   version is a local file.
 2. It takes the packages that depend on the library among the 5,000 most
-   downloaded ones on PyPI (`--top` for another number, `--add NAME` for others),
-   and reads the published code of up to 300 of them.
+   downloaded ones on PyPI, or among 15,000 if that gives fewer than 20. `--top`
+   sets the number and `--add NAME` adds others. It reads the published code of up
+   to 300 of them.
 3. It lists what each one uses that changed, with the file and line, and orders
-   the projects by the worst of these, then by downloads. Projects whose limits rule
-   out the new version come after those that allow it.
+   the projects by the worst of these, then by downloads.
 4. It chooses 12 (`--count`): first one project for each change that is in use, then
-   the next in order. Two places go to popular projects that use the library but
-   nothing that changed. If one of those breaks, this analysis missed something.
+   the next in order. A quarter of the places go to projects whose limits rule out the
+   new version, if there are any. Up to two go to popular projects that use the library
+   but nothing that changed. If one of those breaks, this analysis missed something.
+5. It writes a draft spec for each one, `NAME.json`, with its source from PyPI. If the
+   project names a GitHub repository that has a tag for its version, there is also
+   `NAME-tests.json` with that commit, because PyPI archives often lack the tests. Its
+   test packages and command still need your attention.
 
 | Kind | Meaning |
 |---|---|
@@ -166,7 +173,8 @@ folder, add `--new-version`, so that version limits can be checked.
 
 `plan.json` holds every project with its evidence, chosen or not. A use with
 `"by_name": true` was matched by the name of a method only, so it can be another
-object's. The code is read inside the sandbox and never run.
+object's. `same_code_as` names a package that has the same code under another name.
+The code is read inside the sandbox and never run.
 
 The plan says where a break could be, not that there is one. It cannot see code
 that is not Python, names that are built while running, or uses in a project's

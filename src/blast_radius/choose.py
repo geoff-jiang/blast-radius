@@ -14,7 +14,7 @@ from . import dependents
 from .behavior import FROM_PROJECT, printable
 from .runner import normalize
 from .sandbox import SandboxError, Session, build_image, require_gvisor, work_directory
-from .sources import SourceError, download, pack_directory, pypi_release
+from .sources import SourceError, download, pack_directory, pypi_release, tagged_commit
 from .spec import NAME, VERSION, Limits, SpecError
 
 # From worst to least, as scan.py names them.
@@ -28,6 +28,8 @@ KINDS = {
 MOST_READ = 300  # dependents, by downloads
 MAX_ARCHIVE = 40 * 1024 * 1024
 CONTROLS = 2
+TEST_EXTRAS = ("test", "tests", "testing", "dev")
+BLOCKED = 4  # one place in this many is for projects that do not allow the new version yet
 
 
 def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle, progress):
@@ -51,6 +53,7 @@ def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle,
         if not old_archive or not new_archive:
             raise SourceError(f"{library} has no archive that can be read for one of the versions")
         dropped = {} if local else dropped_requirements(library, old, new, folder)
+        requirements = [] if local else requirement_changes(library, old, new)
 
         found, unread, total = dependents.find(library, top, progress)
         for name in extra:
@@ -95,15 +98,22 @@ def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle,
     plan = {
         "library": library, "old": old, "new": str(local) if local else new, "new_version": new_version,
         "looked_through": total, "unread": unread, "depend_on_it": len(found),
-        "changes": scan["changes"], "dropped_requirements": sorted(dropped),
+        "changes": scan["changes"], "dropped_requirements": sorted(dropped), "requirement_changes": requirements,
         "projects": rank(read, scan["projects"], count),
         "not_read": [project["name"] for project in found if project not in read],
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
-    for project in plan["projects"]:
-        if project["chosen"]:
-            (out / f"{normalize(project['name'])}.json").write_text(json.dumps(draft_spec(plan, project), indent=2) + "\n")
+    chosen = [project for project in plan["projects"] if project["chosen"]]
+    with ThreadPoolExecutor(8) as pool:
+        tagged = list(pool.map(lambda p: tagged_commit(p["links"], p["name"], p["version"]), chosen))
+    for project, source in zip(chosen, tagged):
+        name = normalize(project["name"])
+        for path, spec in ((out / f"{name}.json", draft_spec(plan, project)),
+                           (out / f"{name}-tests.json", source and draft_spec(plan, project, source))):
+            path.unlink(missing_ok=True)  # from an earlier plan
+            if spec:
+                path.write_text(json.dumps(spec, indent=2) + "\n")
     return plan
 
 
@@ -111,7 +121,8 @@ def rank(read, scanned, count, controls=CONTROLS):
     """Order projects by the worst change they use, then by downloads, and choose the ones to test.
 
     First, one project for each change that anyone uses, so that twelve projects do
-    not all test the same thing. Then the rest in order. The last places go to
+    not all test the same thing. Then the rest in order. A quarter of these places is
+    for projects that do not allow the new version yet. The last places go to
     popular projects that use the library but nothing that changed: if those break,
     this analysis missed something.
     """
@@ -124,38 +135,32 @@ def rank(read, scanned, count, controls=CONTROLS):
         projects.append({
             "name": project["name"], "version": project["version"], "rank": project["rank"],
             "requirements": project["requirements"], "links": project["links"],
+            "extras": project.get("extras", []),
             "has_source": any(f["packagetype"] == "sdist" for f in project["files"]),
             "worst": worst, "uses": uses, "allows_new": result.get("allows_new"),
             "uses_library": result.get("uses_library"), "error": result.get("error"),
-            "chosen": None,
+            "chosen": None, "same_code_as": None,
             # Projects that can upgrade come before those whose limits say no, and certain
             # uses before those matched by name only.
             "_key": (result.get("allows_new") is False, order.index(worst) if uses else len(order),
                      bool(uses and uses[0].get("by_name")), project["rank"] or 0, place),
         })
     projects.sort(key=lambda project: project["_key"])
-    affected = [project for project in projects if project["worst"]]
+    # Two packages can be one project under two names.
+    first = {}
+    for project in projects:
+        if project["worst"]:
+            twin = first.setdefault(json.dumps(project["uses"], sort_keys=True), project["name"])
+            project["same_code_as"] = twin if twin != project["name"] else None
+    affected = [project for project in projects if project["worst"] and not project["same_code_as"]]
     calm = [project for project in projects if project["uses_library"] and not project["worst"]]
     calm = calm[:min(controls, count)]
-    room = count - len(calm)
-
-    users = defaultdict(list)
-    for project in affected:
-        for use in project["uses"]:
-            users[use["what"]].append((order.index(use["kind"]), project))
-    covered, chosen = set(), 0
-    for _, _, what in sorted((min(kind for kind, _ in used), -len(used), what) for what, used in users.items()):
-        if chosen >= room:
-            break
-        if what not in covered:
-            project = min(users[what], key=lambda used: (used[1]["_key"][0], used[0], used[1]["_key"]))[1]
-            project["chosen"] = f"covers {what}"
-            covered |= {use["what"] for use in project["uses"]}
-            chosen += 1
-    for project in affected:
-        if chosen < room and not project["chosen"]:
-            project["chosen"] = "next in order"
-            chosen += 1
+    blocked = [project for project in affected if project["allows_new"] is False]
+    able = [project for project in affected if project["allows_new"] is not False]
+    places = count - len(calm)
+    for_blocked = max(places - len(able), min(len(blocked), places // BLOCKED))
+    _cover(able, places - for_blocked, order)
+    _cover(blocked, for_blocked, order)
     for project in calm:
         project["chosen"] = "control: uses nothing that changed"
     for project in projects:
@@ -163,16 +168,38 @@ def rank(read, scanned, count, controls=CONTROLS):
     return projects
 
 
-def draft_spec(plan, project):
-    """A starting point. The source on PyPI often has no tests, so GitHub is usually better."""
+def _cover(projects, room, order):
+    """Choose up to `room` of these: one for each change in use, then the next in order."""
+    users = defaultdict(list)
+    for project in projects:
+        for use in project["uses"]:
+            users[use["what"]].append((order.index(use["kind"]), project))
+    covered, chosen = set(), 0
+    for _, _, what in sorted((min(kind for kind, _ in used), -len(used), what) for what, used in users.items()):
+        if chosen >= room:
+            break
+        if what not in covered:
+            project = min(users[what], key=lambda used: (used[0], used[1]["_key"]))[1]
+            project["chosen"] = f"covers {what}"
+            covered |= {use["what"] for use in project["uses"]}
+            chosen += 1
+    for project in projects:
+        if chosen < room and not project["chosen"]:
+            project["chosen"] = "next in order"
+            chosen += 1
+
+
+def draft_spec(plan, project, tagged=None):
+    """A starting point. From PyPI it suits scripts. From GitHub, if `tagged`, it suits the project's tests."""
     extras = sorted({extra for line in project["requirements"] for extra in re.findall(r"extra == ['\"]([\w.-]+)['\"]", line)})
     return {
         "library": {"name": plan["library"], "old": plan["old"],
                     "new": plan["new"] if plan["new"] == plan["new_version"] else {"path": plan["new"]}},
         "dependent": {
             "name": normalize(project["name"]),
-            "source": {"pypi": project["name"], "version": project["version"]},
-            "extras": extras[:1],
+            "source": {"github": tagged[0], "commit": tagged[1]} if tagged else
+                      {"pypi": project["name"], "version": project["version"]},
+            "extras": extras[:1] + ([extra for extra in TEST_EXTRAS if extra in project["extras"]][:1] if tagged else []),
             "extra_requirements": ["pytest"],
             **({"ignore_limits": True} if project["allows_new"] is False else {}),
         },
@@ -188,6 +215,8 @@ def explain(plan, most=25):
                  + f". {sum(bool(p['worst']) for p in plan['projects'])} use something that changed.")
     if plan["dropped_requirements"]:
         lines.append(f"No longer required: {', '.join(plan['dropped_requirements'])}")
+    if plan["requirement_changes"]:
+        lines.append(f"Requirements that changed: {printable('; '.join(plan['requirement_changes']), 1000)}")
     gone = [change["what"] for change in changes if change["kind"] == "removed" and not
             any(part.startswith("_") for part in change["what"].split("."))]
     if gone:
@@ -202,7 +231,8 @@ def explain(plan, most=25):
         for use in project["uses"][:3]:
             guess = ", matched by name only" if use.get("by_name") else ""
             lines.append(printable(f"       {KINDS[use['kind']]}: {use['what']} at {use['where']}{guess}"))
-    rest = [project for project in plan["projects"] if project["worst"] and not project["chosen"]]
+    rest = [project for project in plan["projects"]
+            if project["worst"] and not project["chosen"] and not project["same_code_as"]]
     if rest:
         lines += ["", f"Also use something that changed, but were not chosen: {printable(', '.join(p['name'] for p in rest), 1500)}"]
     unknown = [project for project in plan["projects"] if project["error"]]
@@ -243,6 +273,13 @@ def version_in_name(path):
         return None
     parts = re.sub(r"\.(whl|zip|tar\.gz)$", "", path.name).split("-")
     return parts[1] if len(parts) > 1 and VERSION.fullmatch(parts[1]) else None
+
+
+def requirement_changes(library, old, new):
+    """What each version asks for that the other does not, extras included."""
+    before, after = (set(dependents.fetch_json(f"https://pypi.org/pypi/{library}/{version}/json")["info"]["requires_dist"] or [])
+                     for version in (old, new))
+    return [f"was {line}" for line in sorted(before - after)] + [f"now {line}" for line in sorted(after - before)]
 
 
 def dropped_requirements(library, old, new, folder):

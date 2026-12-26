@@ -49,7 +49,7 @@ def run(status, cmd):
         raise StageFailed(status)
 
 
-def unpack(archive):
+def unpack(archive, folder):
     if archive.endswith(".zip"):
         with zipfile.ZipFile(archive) as z:
             z.extractall("/work/unpacked")
@@ -60,6 +60,7 @@ def unpack(archive):
     root = "/work/unpacked"
     if len(entries) == 1 and os.path.isdir(os.path.join(root, entries[0])):
         root = os.path.join(root, entries[0])
+    root = os.path.join(root, folder)
     subprocess.check_call(["cp", "-a", root + "/.", SRC + "/"])
 
 
@@ -77,7 +78,7 @@ def main():
 
     try:
         try:
-            unpack("/input/" + job["archive"])
+            unpack("/input/" + job["archive"], job.get("folder") or "")
         except Exception as exc:
             print("could not unpack source: %r" % exc, flush=True)
             raise StageFailed("source_failed")

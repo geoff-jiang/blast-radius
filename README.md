@@ -26,7 +26,7 @@ Then ask: "Check qrcode 9.0rc3 against the projects that use it."
 |---|---|
 | **You give it** | A library and a version, released or not |
 | **It does** | Works out what changed, picks about 12 projects that use it, runs each on both versions |
-| **You get** | Issues: yes, no or not sure. For each issue: whom it hits, the cause in your code, the proof and the next step |
+| **You get** | Issues found: yes, only expected ones, no, or not sure. For each issue: whom it hits, the cause in your code, the proof and the next step |
 | **Takes** | About an hour, using Claude the whole time |
 | **Posts anything?** | No. It drafts a message to a maintainer if you ask |
 | **Can it miss a break?** | Yes. "Nothing found" is not proof that a release is safe |
@@ -40,12 +40,12 @@ Then ask: "Check qrcode 9.0rc3 against the projects that use it."
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
 | Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 197, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| This repository's own tests | 212, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
-The first three rows measure the sandbox helper on projects chosen in advance, which
-were run on the helper's first version, and
-the current version gives the saved results the same labels. Projects are picked
-because they are likely to break, so the share that broke is not a rate.
+The first three rows measure the sandbox helper on projects chosen in advance, and were
+run on its first version. The current version gives the saved results the same labels.
+`choose` also points to projects that turned out fine: it says where to look, and
+running them says what breaks. So the share of projects that broke is not a rate.
 
 ---
 

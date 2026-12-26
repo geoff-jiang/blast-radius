@@ -60,6 +60,8 @@ def explain(verdict, most=5):
         lines.append(f"  {FROM_PROJECT} {first_line(verdict['detail'], 400)}")
     if verdict.get("limits_ignored"):
         lines.append("  This project's own version limits were ignored, so its users may not be able to get the new version yet.")
+    if verdict.get("skipped"):
+        lines.append(f"  Skipped, so what they cover was not checked: {labels._tests(verdict['skipped'])}.")
     if verdict.get("needed_network"):
         lines.append(f"  At least {verdict['needed_network']} of the tests that fail on both versions need the internet, "
                      "which the sandbox does not have. What they cover was not checked.")
@@ -131,8 +133,9 @@ def main(argv=None):
     pick.add_argument("--old", required=True, help="the version people have now")
     pick.add_argument("--new", required=True, help="the new version, or the path of a local wheel, source archive or folder")
     pick.add_argument("--new-version", help="the new version's number, if --new is a folder")
-    pick.add_argument("--top", type=int, default=5000,
-                      help="how many of the most downloaded packages to look through, up to 15000 (default: 5000)")
+    pick.add_argument("--top", type=int,
+                      help="how many of the most downloaded packages to look through, up to 15000 "
+                           "(default: 5000, and the rest if fewer than 20 of those use the library)")
     pick.add_argument("--add", action="append", default=[], metavar="NAME", help="also look at this PyPI package; can be repeated")
     pick.add_argument("--count", type=int, default=12, help="how many projects to choose (default: 12)")
     pick.add_argument("--out", default="plan", help="folder for plan.json and a draft spec for each project (default: plan)")

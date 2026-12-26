@@ -3,13 +3,16 @@
 ## 0.3.0 (not released yet)
 
 - The skill is now written for maintainers who are about to release. It answers
-  "issues found: yes, no or not sure", and gives the cause and the next step for each.
+  "issues found: yes, only expected ones, no, or not sure", and gives the cause and
+  the next step for each.
 - Added `blast-radius choose`, which works out what a release changed and which popular
   projects to test because of it, with the line where each one uses a change. Fixed
   rules make the choice, not Claude.
 - Added `ignore_limits` to specs, to see what will break once a project allows the
   new version. Such projects could not be tested before.
-- `run` says how many failing tests needed the internet, which the sandbox lacks.
+- `run` says how many tests were skipped, and how many failed because the sandbox has no
+  internet.
+- Added `folder` to specs, for a repository that holds several projects.
 - Fixed the example in the README and the helper reference, which left out test
   packages that Flask-Login needs and so ended in `could_not_test`.
 

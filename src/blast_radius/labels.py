@@ -97,6 +97,8 @@ def label(result, tests):
         verdict["confirmed"] = min(len(side.reports) + len(side.rechecks) for side in (old, new)) > 1
         verdict["counts"] = {kind: len(found) for kind, found in compared.items()}
         verdict["tests"] = {kind: found for kind, found in compared.items() if kind != "passing"}
+        verdict["skipped"] = sum(seen["state"] == "skipped" and set(seen["outcomes"]) == {"skipped"}
+                                 for seen in _outcomes(new.reports).values())
         # A project can catch the error and fail differently, so this is a lower bound.
         verdict["needed_network"] = sum(
             bool(NO_NETWORK.search(test["message"] or "")) for test in compared["already_failing"])
