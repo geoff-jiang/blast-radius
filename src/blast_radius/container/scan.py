@@ -23,6 +23,30 @@ COMMON = {name for kind in (str, bytes, dict, list, set, int, type, type(open), 
 COMMON |= set(dir(builtins)) | {"read", "write", "close", "open", "run", "name", "path", "send", "start", "stop", "flush", "save", "load"}
 
 
+COMPILED = (".so", ".pyd", ".dylib")
+COMPILED_SOURCE = (".pyx", ".rs", ".c", ".cc", ".cpp", ".cxx", ".f", ".f90")
+
+
+def compiled_files(path):
+    """The files in an archive whose code cannot be compared here: extension modules, or what they are built from."""
+    if path.endswith((".whl", ".zip")):
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+    else:
+        with tarfile.open(path) as t:
+            names = [info.name for info in t if info.isreg()]
+    return sorted(name for name in names if name.endswith(COMPILED)
+                  or (not path.endswith(".whl") and name.endswith(COMPILED_SOURCE)
+                      and not NOT_SHIPPED & set(PurePosixPath(name).parts)))
+
+
+def compiled_imports(names):
+    """What a wheel's extension modules are imported as, for a library that has no Python file of its own."""
+    first = {PurePosixPath(name).parts[0].split(".")[0] for name in names if name.endswith(COMPILED)
+             and not PurePosixPath(name).parts[0].endswith((".libs", ".dylibs", ".data"))}
+    return {name for name in first if name.isidentifier()}
+
+
 def python_files(path):
     """Yield (path, source) for the Python files in a wheel or source archive."""
     total = 0
@@ -227,6 +251,34 @@ class Library:
             return None
         return None
 
+    def used(self, dotted):
+        """Like resolve, for code outside the library, which gets a package's own name before a module called the same.
+
+        After "from .thing import thing" in lib/__init__.py, lib.thing is the class and not the module.
+        """
+        found = self.resolve(dotted)
+        if found and found[1]:
+            return found
+        parts = dotted.split(".")
+        for cut in range(len(parts) - 1, 0, -1):
+            module, name, rest = ".".join(parts[:cut]), parts[cut], parts[cut + 1:]
+            if module not in self.modules or f"{module}.{name}" not in self.modules:
+                continue
+            alias = self.aliases.get((module, name))
+            sources = [alias] if alias else [f"{star}.{name}" for star in self.stars.get(module, [])]
+            hiding = (module, name, tuple(rest)) if (module, name) in self.names else next(filter(None, (
+                self.resolve(".".join([source, *rest])) for source in sources if source != f"{module}.{name}")), None)
+            if hiding and hiding[1] and self._has(*hiding):
+                return hiding
+        return found
+
+    def _has(self, module, name, rest):
+        """Whether a class seems to have the member that is asked of it. Other things have none that we know of."""
+        if not rest:
+            return True
+        members = self.names[module, name].get("members")
+        return members is not None and (rest[0] in members or inherited(self, (module, name), rest[0]))
+
     def serves(self, dotted, depth=0):
         """Whether a module with its own __getattr__ seems to provide this, as for old names that still work."""
         parts = dotted.split(".")
@@ -333,7 +385,7 @@ def affected(library, changes, steps=2):
 
 
 def uses(tree, tops):
-    """Yield (dotted, line) for each mention of the library in one file."""
+    """Yield (dotted, line, whether it must be a module) for each mention of the library in one file."""
     bound = {}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -341,19 +393,19 @@ def uses(tree, tops):
                 if alias.name.split(".")[0] in tops:
                     bound[alias.asname or alias.name.split(".")[0]] = \
                         alias.name if alias.asname else alias.name.split(".")[0]
-                    yield alias.name, node.lineno
+                    yield alias.name, node.lineno, True
         elif isinstance(node, ast.ImportFrom) and not node.level and node.module and node.module.split(".")[0] in tops:
-            yield node.module, node.lineno
+            yield node.module, node.lineno, True
             for alias in node.names:
                 if alias.name != "*":
                     bound[alias.asname or alias.name] = f"{node.module}.{alias.name}"
-                    yield f"{node.module}.{alias.name}", node.lineno
+                    yield f"{node.module}.{alias.name}", node.lineno, False
     if bound:
         for node in ast.walk(tree):
             if isinstance(node, ast.Attribute):
                 first, _, rest = (chain(node) or "").partition(".")
                 if first in bound:
-                    yield f"{bound[first]}.{rest}", node.lineno
+                    yield f"{bound[first]}.{rest}", node.lineno, False
 
 
 def look(files, tops, old, new, changes, indirect, dropped):
@@ -380,7 +432,7 @@ def look(files, tops, old, new, changes, indirect, dropped):
         if not tree:
             continue
         for name, package in dropped.items():
-            for dotted, line in uses(tree, {name}):
+            for _, line, _ in uses(tree, {name}):
                 note(f"{package} (no longer required)", "removed", path, line)
         mentions = sorted(set(uses(tree, tops)))
         if not mentions:
@@ -390,9 +442,11 @@ def look(files, tops, old, new, changes, indirect, dropped):
         for node in ast.walk(tree):
             if isinstance(node, ast.Attribute):
                 attributes.setdefault(node.attr, node.lineno)
-        for dotted, line in mentions:
-            before = old.resolve(dotted)
-            gone = not new.resolve(dotted) and not new.serves(dotted)
+        for dotted, line, module in mentions:
+            before = old.resolve(dotted) if module else old.used(dotted)
+            after = new.resolve(dotted) if module else new.used(dotted)
+            # A class that is gone can leave behind the module that had its name.
+            gone = (not after or bool(before and before[1] and not after[1])) and not new.serves(dotted)
             if not before:
                 if gone and old.serves(dotted):
                     note(dotted, "removed", path, line)
@@ -436,7 +490,10 @@ def main(folder="/input", out="/out/scan.json"):
         path = f"{folder}/{job[side]}"
         sides[side] = modules(python_files(path), path.endswith(".whl"))
     old, new = Library(sides["old"]), Library(sides["new"])
+    compiled = {side: compiled_files(f"{folder}/{job[side]}") for side in ("old", "new")}
     tops = {module.split(".")[0] for module in sides["old"]}
+    if job["old"].endswith(".whl"):
+        tops |= compiled_imports(compiled["old"])
     changes = compare(old, new)
     indirect = affected(old, changes)
     dropped = {}
@@ -465,7 +522,8 @@ def main(folder="/input", out="/out/scan.json"):
                and not new.resolve(f"{module}.{name}") and not new.serves(f"{module}.{name}")]
     listed += [{"what": module, "kind": "removed", "members": {}} for module in sorted(old.modules - new.modules)]
     with open(out, "w") as f:
-        json.dump({"modules": len(sides["old"]), "imports": sorted(tops), "changes": listed, "projects": projects}, f)
+        json.dump({"modules": len(sides["old"]), "imports": sorted(tops), "changes": listed,
+                   "compiled": sorted({*compiled["old"], *compiled["new"]}), "projects": projects}, f)
 
 
 if __name__ == "__main__":

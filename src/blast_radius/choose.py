@@ -4,8 +4,12 @@ The choice is made by rules, not by a model: what did the release change, which
 popular projects use those things, and which few of them cover the most changes.
 The same inputs always give the same plan.
 """
+import email
 import json
 import re
+import tarfile
+import tomllib
+import zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -27,6 +31,7 @@ KINDS = {
 }
 MOST_READ = 300  # dependents, by downloads
 MAX_ARCHIVE = 40 * 1024 * 1024
+MAX_METADATA = 1024 * 1024
 CONTROLS = 2
 TEST_EXTRAS = ("test", "tests", "testing", "dev")
 BLOCKED = 4  # one place in this many is for projects that do not allow the new version yet
@@ -39,7 +44,8 @@ def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle,
     local = Path(new).resolve() if Path(new).exists() else None
     if not local and not VERSION.fullmatch(new):
         raise SpecError(f"{new} is neither a version nor a file")
-    new_version = new_version or (version_in_name(local) if local else new)
+    found_version, new_requires = read_local(local) if local else (new, None)
+    new_version = new_version or found_version
     out = Path(out)
     with work_directory() as tmp:
         folder = Path(tmp, "input")
@@ -52,8 +58,11 @@ def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle,
         new_archive = copy_local(local, folder / "new") if local else fetch(new_release, folder / "new")
         if not old_archive or not new_archive:
             raise SourceError(f"{library} has no archive that can be read for one of the versions")
-        dropped = {} if local else dropped_requirements(library, old, new, folder)
-        requirements = [] if local else requirement_changes(library, old, new)
+        old_requires = published_requirements(library, old)
+        if not local:
+            new_requires = published_requirements(library, new)
+        dropped = {} if new_requires is None else dropped_requirements(old_requires, new_requires, folder)
+        requirements = [] if new_requires is None else requirement_changes(old_requires, new_requires)
 
         found, unread, total = dependents.find(library, top, progress)
         for name in extra:
@@ -99,7 +108,8 @@ def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle,
         "library": library, "old": old, "new": str(local) if local else new, "new_version": new_version,
         "looked_through": total, "unread": unread, "depend_on_it": len(found),
         "changes": scan["changes"], "dropped_requirements": sorted(dropped), "requirement_changes": requirements,
-        "projects": rank(read, scan["projects"], count),
+        "requirements_compared": new_requires is not None, "compiled": scan["compiled"],
+        "projects": rank(read, scan["projects"], count, compiled=bool(scan["compiled"])),
         "not_read": [project["name"] for project in found if project not in read],
     }
     out.mkdir(parents=True, exist_ok=True)
@@ -117,14 +127,16 @@ def make_plan(library, old, new, new_version, top, extra, count, out, ca_bundle,
     return plan
 
 
-def rank(read, scanned, count, controls=CONTROLS):
+def rank(read, scanned, count, controls=CONTROLS, compiled=False):
     """Order projects by the worst change they use, then by downloads, and choose the ones to test.
 
     First, one project for each change that anyone uses, so that twelve projects do
     not all test the same thing. Then the rest in order. A quarter of these places is
     for projects that do not allow the new version yet. The last places go to
     popular projects that use the library but nothing that changed: if those break,
-    this analysis missed something.
+    this analysis missed something. If part of the library is `compiled`, nobody can say
+    that a project uses nothing that changed, so popular projects fill every place that
+    is left, and none is called a control.
     """
     order = list(KINDS)
     projects = []
@@ -154,7 +166,10 @@ def rank(read, scanned, count, controls=CONTROLS):
             project["same_code_as"] = twin if twin != project["name"] else None
     affected = [project for project in projects if project["worst"] and not project["same_code_as"]]
     calm = [project for project in projects if project["uses_library"] and not project["worst"]]
-    calm = calm[:min(controls, count)]
+    kept = min(controls, count)
+    if compiled:
+        kept = max(kept, count - len(affected))
+    calm = calm[:kept]
     blocked = [project for project in affected if project["allows_new"] is False]
     able = [project for project in affected if project["allows_new"] is not False]
     places = count - len(calm)
@@ -162,7 +177,8 @@ def rank(read, scanned, count, controls=CONTROLS):
     _cover(able, places - for_blocked, order)
     _cover(blocked, for_blocked, order)
     for project in calm:
-        project["chosen"] = "control: uses nothing that changed"
+        project["chosen"] = ("popular: may use compiled code, which was not compared" if compiled
+                             else "control: uses nothing that changed")
     for project in projects:
         del project["_key"]
     return projects
@@ -208,11 +224,19 @@ def draft_spec(plan, project, tagged=None):
 
 def explain(plan, most=25):
     changes = plan["changes"]
-    lines = [f"{plan['library']} {plan['old']} to {plan['new_version'] or plan['new']}: {len(changes)} things changed"]
+    lines = [f"{plan['library']} {plan['old']} to {plan['new_version'] or plan['new']}: {len(changes)} things changed"
+             + (" in its Python code" if plan["compiled"] else "")]
     used = {use["what"] for project in plan["projects"] for use in project["uses"]}
     lines.append(f"{plan['depend_on_it']} of the {plan['looked_through']} most downloaded packages depend on it"
                  + (f" ({plan['unread']} could not be read)" if plan["unread"] else "")
                  + f". {sum(bool(p['worst']) for p in plan['projects'])} use something that changed.")
+    if plan["compiled"]:
+        lines.append(f"Not compared: compiled code ({len(plan['compiled'])} files), such as {printable(plan['compiled'][0])}. "
+                     "What changed in them is unknown, so the list of changes is incomplete.")
+    if not plan["requirements_compared"]:
+        lines.append("Not compared: what the library requires, because the local copy does not list it. Build a wheel and use that.")
+    if not plan["new_version"]:
+        lines.append("Not checked: which projects' limits rule out the new version. Give its number with --new-version.")
     if plan["dropped_requirements"]:
         lines.append(f"No longer required: {', '.join(plan['dropped_requirements'])}")
     if plan["requirement_changes"]:
@@ -267,6 +291,46 @@ def copy_local(path, stem):
     raise SpecError(f"{path.name} is not a wheel, a source archive or a folder")
 
 
+def read_local(path):
+    """The version and the requirements of a local copy, each None if it does not say.
+
+    Only its metadata is read, as text. Nothing is unpacked or run.
+    """
+    try:
+        if path.is_dir():
+            project = tomllib.loads((path / "pyproject.toml").read_text(encoding="utf-8")).get("project", {})
+            extras = project.get("optional-dependencies", {})
+            listed = "name" in project and not {"dependencies", "optional-dependencies"} & set(project.get("dynamic", []))
+            requires = [*project.get("dependencies", []),
+                        *(_with_extra(line, extra) for extra, lines in extras.items() for line in lines)]
+            return project.get("version"), requires if listed else None
+        wheel = path.name.endswith(".whl")
+        metadata = email.message_from_bytes(_metadata(path, wheel))
+    except (OSError, ValueError, KeyError, AttributeError, TypeError, EOFError, tarfile.TarError, zipfile.BadZipFile):
+        return version_in_name(path), None
+    # Before version 2.2, a source archive did not have to say that its list is unfinished.
+    fixed = wheel or (tuple(map(int, re.findall(r"\d+", metadata["Metadata-Version"] or "0"))) >= (2, 2)
+                      and "requires-dist" not in {field.lower() for field in metadata.get_all("Dynamic", [])})
+    return metadata["Version"], (metadata.get_all("Requires-Dist") or []) if fixed else None
+
+
+def _metadata(path, wheel):
+    wanted = re.compile(r"[^/]+\.dist-info/METADATA" if wheel else r"[^/]+/PKG-INFO")
+    if path.name.endswith((".whl", ".zip")):
+        with zipfile.ZipFile(path) as z, z.open(next((n for n in z.namelist() if wanted.fullmatch(n)), "METADATA")) as f:
+            return f.read(MAX_METADATA)
+    with tarfile.open(path) as t:
+        for info in t:
+            if info.isreg() and wanted.fullmatch(info.name):
+                return t.extractfile(info).read(MAX_METADATA)
+    raise KeyError("no metadata")
+
+
+def _with_extra(line, extra):
+    requirement, _, marker = line.partition(";")
+    return f"{requirement.strip()}; " + (f"({marker.strip()}) and " if marker else "") + f'extra == "{extra}"'
+
+
 def version_in_name(path):
     """The version in the name of a wheel or source archive, or None for a folder."""
     if path.is_dir():
@@ -275,26 +339,41 @@ def version_in_name(path):
     return parts[1] if len(parts) > 1 and VERSION.fullmatch(parts[1]) else None
 
 
-def requirement_changes(library, old, new):
-    """What each version asks for that the other does not, extras included."""
-    before, after = (set(dependents.fetch_json(f"https://pypi.org/pypi/{library}/{version}/json")["info"]["requires_dist"] or [])
-                     for version in (old, new))
-    return [f"was {line}" for line in sorted(before - after)] + [f"now {line}" for line in sorted(after - before)]
-
-
-def dropped_requirements(library, old, new, folder):
-    """Download what the old version always required and the new one does not mention as required."""
-    def required(version):
-        info = dependents.fetch_json(f"https://pypi.org/pypi/{library}/{version}/json")["info"]
-        return {normalize(match[1]) for line in info["requires_dist"] or []
-                if "extra ==" not in line and (match := dependents.REQUIREMENT.match(line))}
-
+def published_requirements(library, version):
     try:
-        gone = sorted(required(old) - required(new))
-        archives = {}
-        for number, name in enumerate(gone):
+        return dependents.fetch_json(f"https://pypi.org/pypi/{library}/{version}/json")["info"]["requires_dist"] or []
+    except (*dependents.UNREADABLE, KeyError) as exc:
+        raise SourceError(f"could not read the requirements of {library}: {exc}") from exc
+
+
+def _same(line):
+    """A requirement without the differences in writing that change nothing."""
+    requirement, _, marker = line.partition(";")
+    name = dependents.REQUIREMENT.match(requirement)
+    rest = re.sub(r"[\s()]", "", requirement[name.end():] if name else requirement)
+    extras, bracket, limits = rest.rpartition("]")
+    return (normalize(name[1]) if name else "", extras + bracket, tuple(sorted(limits.split(","))),
+            re.sub(r"[\s()]", "", marker).replace("'", '"'))
+
+
+def requirement_changes(old, new):
+    """What each version asks for that the other does not, extras included."""
+    before, after = ({_same(line): line for line in lines} for lines in (old, new))
+    return ([f"was {before[key]}" for key in sorted(before.keys() - after.keys())]
+            + [f"now {after[key]}" for key in sorted(after.keys() - before.keys())])
+
+
+def dropped_requirements(old, new, folder):
+    """Download what the old version always required and the new one does not mention as required."""
+    def required(lines):
+        return {normalize(match[1]) for line in lines
+                if not re.search(r"extra\s*==", line) and (match := dependents.REQUIREMENT.match(line))}
+
+    archives = {}
+    try:
+        for number, name in enumerate(sorted(required(old) - required(new))):
             files = dependents.fetch_json(f"https://pypi.org/pypi/{name}/json")["urls"]
             archives[name] = fetch(files, folder / f"dropped-{number}")
     except (*dependents.UNREADABLE, KeyError) as exc:
-        raise SourceError(f"could not compare the requirements of {library}: {exc}") from exc
+        raise SourceError(f"could not read a requirement that was dropped: {exc}") from exc
     return {name: archive for name, archive in archives.items() if archive}

@@ -44,7 +44,7 @@ Then ask, for example:
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
 | Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 212, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| This repository's own tests | 233, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
 The first three rows measure the sandbox helper on projects chosen in advance, and were
 run on its first version. The current version gives the saved results the same labels.
@@ -97,7 +97,7 @@ they look for skills, and install the helper as below.
 ### Use the helper by itself
 
 ```sh
-pipx install git+https://github.com/geoff-jiang/blast-radius@v0.3.0    # or pip, in a virtual environment
+pipx install git+https://github.com/geoff-jiang/blast-radius@v0.3.1    # or pip, in a virtual environment
 blast-radius doctor                     # run hostile code in the sandbox and check that it stays there
 blast-radius choose qrcode --old 8.2 --new 9.0rc3    # what changed, and which projects to test
 blast-radius dependents werkzeug        # list popular packages that use a library

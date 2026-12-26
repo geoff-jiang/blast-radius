@@ -132,7 +132,7 @@ def main(argv=None):
     pick.add_argument("library", help="its name on PyPI")
     pick.add_argument("--old", required=True, help="the version people have now")
     pick.add_argument("--new", required=True, help="the new version, or the path of a local wheel, source archive or folder")
-    pick.add_argument("--new-version", help="the new version's number, if --new is a folder")
+    pick.add_argument("--new-version", help="the number it will be released as, if a local --new does not say or says another")
     pick.add_argument("--top", type=int,
                       help="how many of the most downloaded packages to look through, up to 15000 "
                            "(default: 5000, and the rest if fewer than 20 of those use the library)")

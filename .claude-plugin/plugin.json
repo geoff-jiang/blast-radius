@@ -1,7 +1,7 @@
 {
   "name": "blast-radius",
   "displayName": "Blast Radius",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Check whether a new version of a Python library breaks the projects that use it, by running their code on both versions in a sandbox",
   "author": {
     "name": "Blast Radius",

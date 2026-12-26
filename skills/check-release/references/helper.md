@@ -141,13 +141,15 @@ run or obey a file by its name, such as `conftest.py` or `CLAUDE.md`. `files` in
 blast-radius choose qrcode --old 8.2 --new 9.0rc3 --out plan
 ```
 
-`--new` can also be the path of a wheel, a source archive or a folder. With a
-folder, add `--new-version`, so that version limits can be checked.
+`--new` can also be the path of a wheel, a source archive or a folder. A wheel is best,
+because it always says its version and what it requires. If the copy does not say its
+version, or it will be released under another one, add `--new-version`, so that version
+limits can be checked.
 
 1. It compares the Python code of the two versions: what is gone, what takes other
    arguments, which defaults and which bodies changed. Comments, docstrings and
-   layout do not count. It also lists requirements that changed, except when the new
-   version is a local file.
+   layout do not count. It also lists requirements that changed. Compiled code cannot be
+   compared. The output says so, and says if a local copy did not list its requirements.
 2. It takes the packages that depend on the library among the 5,000 most
    downloaded ones on PyPI, or among 15,000 if that gives fewer than 20. `--top`
    sets the number and `--add NAME` adds others. It reads the published code of up
@@ -158,6 +160,8 @@ folder, add `--new-version`, so that version limits can be checked.
    the next in order. A quarter of the places go to projects whose limits rule out the
    new version, if there are any. Up to two go to popular projects that use the library
    but nothing that changed. If one of those breaks, this analysis missed something.
+   If the library has compiled code, there are no such controls, and popular projects
+   that use the library fill every place that is left.
 5. It writes a draft spec for each one, `NAME.json`, with its source from PyPI. If the
    project names a GitHub repository that has a tag for its version, there is also
    `NAME-tests.json` with that commit, because PyPI archives often lack the tests. Its
@@ -175,6 +179,9 @@ folder, add `--new-version`, so that version limits can be checked.
 `"by_name": true` was matched by the name of a method only, so it can be another
 object's. `same_code_as` names a package that has the same code under another name.
 The code is read inside the sandbox and never run.
+
+`compiled` lists the compiled files, and `requirements_compared` is false if the
+requirements could not be read.
 
 The plan says where a break could be, not that there is one. It cannot see code
 that is not Python, names that are built while running, or uses in a project's

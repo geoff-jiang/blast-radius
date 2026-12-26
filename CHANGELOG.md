@@ -1,11 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 (not released yet)
 
+- `choose` now sees uses of a class or function that shares its name with the module it is
+  in, as in `from croniter import croniter`. It used to miss them, and could offer such
+  projects as controls that use nothing that changed.
+- `choose` says when a library has compiled code, which it cannot compare. It then picks
+  popular projects and calls none of them a control.
+- `choose` compares the requirements of a local wheel, source archive or folder, and says so
+  if it cannot. It also says when version limits were not checked.
+- The skill no longer counts controls toward the answer "no".
 - Added an icon, a privacy page, and a list in the README of what the plugin
   runs, sends and fetches.
 
-## 0.3.0 (not released yet)
+## 0.3.0 (2026-12-26)
 
 - The skill is now written for maintainers who are about to release. It answers
   "issues found: yes, only expected ones, no, or not sure", and gives the cause and
