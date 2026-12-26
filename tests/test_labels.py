@@ -100,6 +100,23 @@ def test_numbers_in_parameters_are_not_addresses():
     assert [t["id"] for t in result["tests"]["broke"]] == ["m::f[0x10]"]
 
 
+def test_skipped_tests_are_counted():
+    found = run({"m::a": P, "m::b": "skipped"})
+    result = verdict([found], [found])
+    assert (result["label"], result["skipped"]) == ("unaffected", 1)
+    assert "not checked: 1 test." in explain(result)
+
+
+def test_tests_that_wanted_the_internet_are_counted():
+    def side():
+        found = run({"m::a": F, "m::b": F, "m::ok": P})
+        found[1][0]["message"] = "ConnectError: [Errno -3] Temporary failure in name resolution"
+        return [found]
+    result = verdict(side(), side())
+    assert (result["label"], result["needed_network"], result["skipped"]) == ("already_failing", 1, 0)
+    assert "At least 1 of the tests" in explain(result)
+
+
 def test_changed_parameters_fall_back_to_the_function():
     assert by_test({"m::a[lib-1]": "PP"}, {"m::a[lib-2]": "FF"})["label"] == "broke"
     assert by_test({"m::a[lib-1]": "FF"}, {"m::a[lib-2]": "FF"})["label"] == "could_not_test"

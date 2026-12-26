@@ -120,12 +120,14 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
                     progress(f"{side}: installing")
                     job = {
                         "archive": archive,
+                        "folder": spec.folder,
                         "library": spec.library,
                         "library_requirement": pins[side][0],
                         "extras": spec.extras, "groups": spec.groups,
                         "requirements_files": spec.requirements_files,
                         "extra_requirements": spec.extra_requirements,
                         "install": spec.install,
+                        "ignore_limits": spec.ignore_limits,
                         "exclude_newer": cutoff,
                         "seed_lock": locks.get("old"),
                     }

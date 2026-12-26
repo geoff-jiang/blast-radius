@@ -32,6 +32,7 @@ class Spec:
     new: str | dict
     dependent: str
     source: dict
+    folder: str | None = None
     python: str = "3.12"
     exclude_newer: str | None = None
     extras: list[str] = field(default_factory=list)
@@ -39,6 +40,7 @@ class Spec:
     requirements_files: list[str] = field(default_factory=list)
     extra_requirements: list[str] = field(default_factory=list)
     install: str = "editable"
+    ignore_limits: bool = False
     test_command: list[str] = field(default_factory=lambda: ["python", "-m", "pytest"])
     env: dict[str, str] = field(default_factory=dict)
     limits: Limits = field(default_factory=Limits)
@@ -108,8 +110,8 @@ def parse_spec(data, base=Path(".")):
     library = _take(data["library"], "library", ["name", "old", "new"], [])
     dependent = _take(
         data["dependent"], "dependent", ["name", "source"],
-        ["extras", "groups", "requirements_files", "extra_requirements",
-         "install", "test_command", "env"])
+        ["folder", "extras", "groups", "requirements_files", "extra_requirements",
+         "install", "ignore_limits", "test_command", "env"])
     for where, name in (("library", library["name"]), ("dependent", dependent["name"])):
         if not isinstance(name, str) or not NAME.fullmatch(name):
             raise SpecError(f"{where}.name is not a valid project name")
@@ -127,6 +129,13 @@ def parse_spec(data, base=Path(".")):
     install = dependent.get("install", "editable")
     if install not in ("editable", "regular"):
         raise SpecError("dependent.install must be editable or regular")
+    ignore_limits = dependent.get("ignore_limits", False)
+    if not isinstance(ignore_limits, bool):
+        raise SpecError("dependent.ignore_limits must be true or false")
+    folder = dependent.get("folder")
+    if folder is not None and not (isinstance(folder, str) and re.fullmatch(r"[\w.-]+(/[\w.-]+)*", folder, re.ASCII)
+                                   and ".." not in folder.split("/")):
+        raise SpecError("dependent.folder must be a folder inside the source, like packages/name")
     command = _strings(dependent, "test_command") or ["python", "-m", "pytest"]
     env = dependent.get("env", {})
     if not isinstance(env, dict) or not all(
@@ -141,6 +150,7 @@ def parse_spec(data, base=Path(".")):
         new=_version(library["new"], base, "library.new"),
         dependent=dependent["name"],
         source=_source(dependent["source"], base),
+        folder=folder,
         python=python,
         exclude_newer=cutoff,
         extras=_strings(dependent, "extras"),
@@ -148,6 +158,7 @@ def parse_spec(data, base=Path(".")):
         requirements_files=_strings(dependent, "requirements_files"),
         extra_requirements=_strings(dependent, "extra_requirements"),
         install=install,
+        ignore_limits=ignore_limits,
         test_command=command,
         env=env,
         limits=Limits(**limits),

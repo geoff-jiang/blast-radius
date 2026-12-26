@@ -10,7 +10,7 @@ To do its work, the helper downloads public files from these services:
 | Service | What for |
 |---|---|
 | PyPI (`pypi.org`, `files.pythonhosted.org`) | Package details, packages, and the `uv` installer |
-| GitHub (`codeload.github.com`) | Source of the projects it tests |
+| GitHub (`github.com`, `codeload.github.com`) | Release tags and source of the projects it tests |
 | Docker Hub | The official `python` image |
 | `hugovk.dev` | The list of popular packages |
 

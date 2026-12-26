@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import platform
+import re
 import shutil
 import tarfile
 import urllib.error
@@ -109,6 +110,30 @@ def fetch_dependent(source, dest_dir):
             filename = "dependent.zip" if f["filename"].endswith(".zip") else "dependent.tar"
             return filename, download(f["url"], dest_dir / filename, f["digests"]["sha256"])
     raise SourceError(f"{source['pypi']} {source['version']} has no source archive on PyPI")
+
+
+def tagged_commit(links, name, version):
+    """The GitHub repository a package names, and the commit it tagged for this version, or None."""
+    order = sorted(links, key=lambda label: (not re.search("source|repo|code|github", label, re.IGNORECASE), label))
+    for label in order:
+        match = re.match(r"https?://(?:www\.)?github\.com/([\w-]+/[\w.-]+)", str(links[label]), re.ASCII)
+        if match and not match[1].startswith("sponsors/"):
+            break
+    else:
+        return None
+    repository = match[1].removesuffix(".git")
+    try:
+        # What "git ls-remote" asks for. A line is a length, a commit and a name.
+        with _open(f"https://github.com/{repository}/info/refs?service=git-upload-pack") as reply:
+            answer = reply.read(32 * 1024 * 1024).decode(errors="replace")
+    except (SourceError, OSError):
+        return None
+    tags = {tag: commit for commit, tag in re.findall(r"([0-9a-f]{40}) refs/tags/(\S+)", answer)}
+    for tag in (f"v{version}", version, f"{name}-{version}", f"{name}-v{version}", f"{name}@{version}",
+                f"{name}/v{version}", f"{name}=={version}", f"release-{version}", f"release/{version}"):
+        if tag in tags:
+            return repository, tags.get(tag + "^{}", tags[tag])  # an annotated tag points to its commit
+    return None
 
 
 def library_requirement(name, version, dest_dir):
