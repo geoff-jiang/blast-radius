@@ -5,6 +5,14 @@
 - Added the `check-release` skill, and packaged it as a Claude Code plugin.
 - Added `blast-radius script`, which runs one script on both versions and
   compares the output. It finds breaks that raise no error and that tests miss.
+- Added `blast-radius dependents`, which lists popular packages that use a library.
+- Added `blast-radius clean`. Stopping the command now removes its containers, and
+  containers stop by themselves if it is killed.
+- A project where nothing passes on the old version is now `could_not_test`, not
+  `already_failing`. So is one where more tests stopped running on the new
+  version than still pass, which used to be `unaffected`.
+- An untrusted network certificate is now explained instead of failing the install.
+- Text from the sandbox can no longer fake the command's own output.
 - Added `blast-radius --version`.
 - Removed `blast-radius report`. The skill has Claude write the report.
 

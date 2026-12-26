@@ -80,7 +80,19 @@ def test_file_that_stops_importing_is_a_break():
 
 def test_file_that_never_imported_is_not_a_break():
     result = by_test({"::tests.test_x": "EE"}, {"::tests.test_x": "EE"})
-    assert (result["label"], result["baseline"]) == ("already_failing", "none")
+    assert (result["label"], result["reason"], result["baseline"]) == ("could_not_test", "no_passing_tests", "none")
+
+
+def test_suite_that_mostly_stopped_running_is_not_unaffected():
+    old = {f"m::t{n}": "P" for n in range(5)}
+    result = by_test(old, {"m::t0": "P", "m::t1": "P"})
+    assert (result["label"], result["reason"]) == ("could_not_test", "tests_missing_on_new")
+    assert "did not run on the new one: m::t2" in explain(result)
+    kept = by_test(old, {f"m::t{n}": "P" for n in range(4)})
+    assert kept["label"] == "unaffected" and "did not run on the new one: m::t4" in explain(kept)
+    # Only the names changed, because they contain the library's version.
+    renamed = by_test({"m::a[1.0]": "P", "m::b[1.0]": "P", "m::c": "P"}, {"m::a[2.0]": "P", "m::b[2.0]": "P", "m::c": "P"})
+    assert renamed["label"] == "unaffected"
 
 
 def test_changed_parameters_fall_back_to_the_function():
@@ -101,8 +113,8 @@ GOOD = run({"m::a": P})
     ([GOOD] * 2, [no_report()] * 2, "broke", "suite_fails"),
     ([GOOD] * 2, [no_report(), GOOD], "flaky", "suite_unsteady"),
     ([no_report(), GOOD], [no_report()] * 2, "flaky", "suite_unsteady"),
-    ([no_report()] * 2, [no_report()] * 2, "already_failing", "suite_fails_on_old"),
-    ([run({"m::a": F})] * 2, [no_report()] * 2, "already_failing", "no_passing_tests"),
+    ([no_report()] * 2, [no_report()] * 2, "could_not_test", "suite_fails_on_old"),
+    ([run({"m::a": F})] * 2, [no_report()] * 2, "could_not_test", "no_passing_tests"),
     ([no_report(0)], [no_report(0)], "unaffected", "suite_passes"),
     ([no_report(0)], [no_report(1)], "broke", "suite_fails"),
     ([GOOD], [run({}, exit_code=5)], "could_not_test", "no_tests_on_new"),

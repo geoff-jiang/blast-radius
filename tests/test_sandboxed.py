@@ -2,16 +2,20 @@
 import json
 import os
 import shutil
+import signal
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
 
 from blast_radius import doctor
-from blast_radius.cli import explain_script
+from blast_radius.behavior import explain_script
 from blast_radius.labels import label_directory
 from blast_radius.runner import compare, compare_script
-from blast_radius.sandbox import SandboxError, docker, require_gvisor
-from blast_radius.spec import load_spec
+from blast_radius.sandbox import SandboxError, Session, build_image, clean, docker, require_gvisor
+from blast_radius.spec import Limits, load_spec
 
 TOY = Path(__file__).parent.parent / "examples" / "toy"
 CA = os.environ.get("BLAST_RADIUS_CA_BUNDLE")
@@ -114,11 +118,50 @@ def test_finished_run_that_never_exits_is_stopped(tmp_path):
 
 
 def test_script_shows_what_differs(tmp_path):
-    out, result, outputs = compare_script(load_spec(TOY / "breaks.json"), TOY / "try_it.py", tmp_path, repeats=2, ca_bundle=CA)
-    assert outputs["old"] == ["['greet', 'shout']\nHello, Ada!\nexit code 0\n"] * 2
-    assert outputs["new"] == ["['greet']\nHello, Ada!\nexit code 0\n"] * 2
-    assert explain_script(result, outputs).startswith("DIFFERENT")
-    assert "shout" in (out / "old" / "script" / "1" / "output.log").read_text()
+    script = tmp_path / "try_it.py"
+    script.write_text((TOY / "try_it.py").read_text()
+                      + "\nimport sys\nprint('careful', file=sys.stderr)\nopen('/out/files/a.txt', 'w').write('kept')\n")
+    out, result, ran = compare_script(load_spec(TOY / "breaks.json"), script, tmp_path, repeats=2, ca_bundle=CA)
+    assert [run.stdout for run in ran["old"]] == [b"['greet', 'shout']\nHello, Ada!\n"] * 2
+    assert [run.stdout for run in ran["new"]] == [b"['greet']\nHello, Ada!\n"] * 2
+    assert {run.stderr for run in ran["old"] + ran["new"]} == {b"careful\n"}
+    answer = explain_script(result, ran)
+    assert answer.startswith("DIFFERENT") and "standard error" not in answer
+    assert "shout" in (out / "old" / "script" / "1" / "stdout.log").read_text()
+    assert (out / "new" / "script" / "2" / "files" / "a.txt").read_text() == "kept"
+
+
+def leftovers(pid):
+    label = f"label=blast-radius.pid={pid}"
+    return [docker(*what, "--filter", label) for what in (("ps", "-aq"), ("volume", "ls", "-q"), ("network", "ls", "-q"))]
+
+
+@pytest.mark.parametrize("how", [signal.SIGTERM, signal.SIGKILL])
+def test_nothing_is_left_running_when_the_helper_is_stopped(tmp_path, how):
+    script = tmp_path / "wait.py"
+    script.write_text("import time; time.sleep(600)")
+    helper = subprocess.Popen([sys.executable, "-m", "blast_radius", "script", str(TOY / "breaks.json"),
+                               str(script), "--out", str(tmp_path / "out")], stderr=subprocess.PIPE, text=True)
+    for line in helper.stderr:
+        if "running the script" in line:
+            break
+    while not docker("ps", "-q", "--filter", f"label=blast-radius.pid={helper.pid}"):
+        time.sleep(0.2)
+    clean()
+    assert all(leftovers(helper.pid)[:2])  # it is still in use
+    helper.send_signal(how)
+    helper.stderr.read()
+    helper.wait(60)
+    if how == signal.SIGKILL:
+        clean()
+    assert leftovers(helper.pid) == ["", "", ""]
+
+
+def test_container_stops_itself_if_nobody_does(monkeypatch, tmp_path):
+    monkeypatch.setattr("blast_radius.sandbox.GRACE_SECONDS", -590)
+    with Session(build_image("3.12"), Limits(), tmp_path) as session:
+        done = session.run("forgotten", ["sleep", "600"], seconds=600)
+    assert done.seconds < 60 and done.exit_code == 124
 
 
 def test_isolation_holds_and_nothing_is_left_behind():

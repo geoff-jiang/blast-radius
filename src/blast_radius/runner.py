@@ -5,7 +5,6 @@ the only thing asked of it here is whether another run is worth making.
 """
 import json
 import re
-import tempfile
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -13,9 +12,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import labels, sources
+from .behavior import ScriptRun
 from .results import count_outcomes, environment_changes, parse_freeze, parse_junit
-from .sandbox import RUNTIME, SandboxError, Session, build_image, docker, require_gvisor
-from .spec import SpecError
+from .sandbox import RUNTIME, SandboxError, Session, build_image, docker, require_gvisor, work_directory
+from .spec import VERSION, SpecError
 
 SCHEMA_VERSION = 1
 SIDES = ("old", "new")
@@ -23,6 +23,8 @@ SIDES = ("old", "new")
 FIXED_ENV = {"PYTHONHASHSEED": "0", "TZ": "UTC", "LANG": "C.UTF-8"}
 RECHECK_PLUGIN = "blast_radius_recheck"
 SCRIPT = "script.py"
+# What prepare.py can report. Installed code could have written that report, so nothing else is accepted.
+PREPARED = {"ok", "source_failed", "resolve_conflict", "resolve_failed", "install_failed"}
 
 
 def normalize(name):
@@ -73,7 +75,7 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
         "sides": {},
     }
 
-    with tempfile.TemporaryDirectory(prefix="blast-radius-") as tmp:
+    with work_directory() as tmp:
         input_dir = Path(tmp)
         input_dir.chmod(0o755)
         progress("fetching source")
@@ -187,7 +189,7 @@ def compare(spec, out_root, repeats=1, ca_bundle=None, progress=lambda message: 
 
 
 def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=lambda message: None):
-    """Run one Python script `repeats` times on each side. Returns (out, result, outputs by side).
+    """Run one Python script `repeats` times on each side. Returns (out, result, runs by side).
 
     This is for behavior that a project's own tests do not cover.
     """
@@ -195,25 +197,42 @@ def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=l
     if not script.is_file():
         raise SpecError(f"{script} is not a file")
     source = script.read_bytes()
-    outputs = {side: [] for side in SIDES}
+    ran = {side: [] for side in SIDES}
     with installed(spec, out_root, ca_bundle, progress, {SCRIPT: source}) as both:
         save(both.out, SCRIPT, source)
         for number in range(1, repeats + 1):
             for side, volumes in both.volumes.items():
                 progress(f"{side}: running the script ({number} of {repeats})")
-                done = run_command(both.session, spec, f"{side}-script-{number}", ["python", f"/input/{SCRIPT}"], volumes)
-                save(both.out / side / "script" / str(number), "output.log", done.log)
+                done = run_command(both.session, spec, f"{side}-script-{number}", ["python", f"/input/{SCRIPT}"], volumes, capture=True)
+                where = both.out / side / "script" / str(number)
+                run = ScriptRun(done.status, done.exit_code, done.files.pop("stdout", None),
+                                done.files.pop("stderr", None),
+                                {name.removeprefix("files/"): data for name, data in done.files.items()})
+                save(where, "stdout.log", run.stdout or b"")
+                save(where, "stderr.log", run.stderr or b"")
+                for name, data in run.files.items():
+                    save(where / "files", name, data)
                 both.result["sides"][side].setdefault("script", []).append(
-                    {"status": done.status, "exit_code": done.exit_code, "seconds": done.seconds})
-                # Memory addresses differ on every run, so they say nothing about the versions.
-                text = labels.ADDRESS.sub("0x", done.log.decode(errors="replace"))
-                outputs[side].append(f"{text.rstrip()}\nexit code {done.exit_code}\n")
-    return both.out, both.result, outputs
+                    {"status": done.status, "exit_code": done.exit_code, "seconds": done.seconds,
+                     "files": sorted(run.files)})
+                ran[side].append(run)
+    return both.out, both.result, ran
 
 
 def save(directory, name, data):
     directory.mkdir(parents=True, exist_ok=True)
     (directory / name).write_bytes(data)
+
+
+def read_prepared(data):
+    report = json.loads(data)
+    status, version = report["status"], report.get("library_version")
+    if status not in PREPARED:
+        raise ValueError("unknown status")
+    if not (isinstance(version, str) and len(version) <= 100 and VERSION.fullmatch(version)):
+        version = None
+    return {"status": status, "library_version": version,
+            "stage_seconds": {str(stage): float(seconds) for stage, seconds in report["stage_seconds"].items()}}
 
 
 def prepare(session, spec, side, volumes, cache, network, mirror):
@@ -232,10 +251,8 @@ def prepare(session, spec, side, volumes, cache, network, mirror):
     prepared = {"status": done.status, "seconds": done.seconds}
     if done.status == "completed":
         try:
-            report = json.loads(files.pop("prepare.json"))
-            prepared.update(status=str(report["status"]), stage_seconds=report["stage_seconds"],
-                            library_version=report.get("library_version"))
-        except (KeyError, TypeError, ValueError):
+            prepared.update(read_prepared(files.pop("prepare.json")))
+        except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
             prepared["status"] = "install_failed"
     files.pop("prepare.json", None)
     if prepared["status"] == "ok" and not {"lock.txt", "freeze.txt"} <= files.keys():
@@ -243,18 +260,19 @@ def prepare(session, spec, side, volumes, cache, network, mirror):
     return prepared, files
 
 
-def run_command(session, spec, name, command, volumes, recheck=False):
+def run_command(session, spec, name, command, volumes, recheck=False, capture=False):
     """Run a command in one side's environment, on a fresh copy of the source and with no network."""
     venv, src = volumes
     env = {**FIXED_ENV, **spec.env, "PATH": "/venv/bin:/usr/local/bin:/usr/bin:/bin", "VIRTUAL_ENV": "/venv"}
     if recheck:
         env["PYTHONPATH"] = ":".join(filter(None, [env.get("PYTHONPATH"), "/opt/blast-radius/plugin"]))
     done = session.run(
-        name, ["/usr/local/bin/python", "-I", "/opt/blast-radius/run_tests.py", *command],
+        name, ["/usr/local/bin/python", "-I", "/opt/blast-radius/run_tests.py",
+               *(["--capture"] if capture else []), *command],
         seconds=spec.limits.test_seconds,
         env=env,
         mounts=[f"type=volume,src={venv},dst=/venv,readonly", f"type=volume,src={src},dst=/template,readonly"],
-        outputs=["junit.xml"])
+        outputs=["stdout", "stderr"] if capture else ["junit.xml"], folder="files" if capture else None)
     if done.exit_code == 97 and not done.files:
         raise SandboxError("could not copy the prepared source into the test sandbox")
     return done

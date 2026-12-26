@@ -15,7 +15,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-VERDICT_VERSION = 1
+VERDICT_VERSION = 2
 BROKE = "broke"
 FLAKY = "flaky"
 ALREADY_FAILING = "already_failing"
@@ -80,9 +80,7 @@ def label(result, tests):
         "runs": {"old": len(old.runs), "new": len(new.runs)},
         "confirmed": len(old.runs) > 1 and len(new.runs) > 1,
         # If anything else moved too, the library may not be the direct cause.
-        "other_packages_changed": sorted(
-            name for name in result.get("environment_changes", {})
-            if _normalize(name) != _normalize(spec["library"])),
+        "other_packages_changed": other_packages(result),
         "counts": {},
         "tests": {},
     }
@@ -95,6 +93,11 @@ def label(result, tests):
         verdict["counts"] = {kind: len(found) for kind, found in compared.items()}
         verdict["tests"] = {kind: found for kind, found in compared.items() if kind != "passing"}
     return verdict
+
+
+def other_packages(result):
+    library = _normalize(result["spec"]["library"])
+    return sorted(name for name in result.get("environment_changes", {}) if _normalize(name) != library)
 
 
 def needs_rerun(verdict):
@@ -152,7 +155,7 @@ def _decide(old, new, spec, rechecked):
         kind = sorted(old.kinds)[0]
         return COULD_NOT_TEST, f"old_{kind}", f"The test suite {STOPPED[kind]} on the old version.", None
     if old.kinds == {"crashed"}:
-        return (ALREADY_FAILING, "suite_fails_on_old",
+        return (COULD_NOT_TEST, "suite_fails_on_old",
                 "The test suite fails without reporting any tests, even on the old version.", None)
     steady_old = old.kinds in ({"tests"}, {"passed"})
 
@@ -165,7 +168,7 @@ def _decide(old, new, spec, rechecked):
         if not steady_old:
             return FLAKY, "suite_unsteady", "The test suite does not finish reliably on the old version.", None
         if not works:
-            return ALREADY_FAILING, "no_passing_tests", "No test passes reliably on the old version.", None
+            return COULD_NOT_TEST, "no_passing_tests", "No test passes reliably on the old version.", None
         if "timeout" in new.kinds and max(old.seconds) * 2 > spec["limits"]["test_seconds"]:
             return (COULD_NOT_TEST, "new_timeout", "The test suite ran out of time on the new version, "
                     "and was already close to the limit on the old one.", None)
@@ -196,19 +199,30 @@ def _decide_by_test(old, new, steady, rechecked):
     if count["no_baseline"]:
         return (COULD_NOT_TEST, "failures_without_baseline",
                 f"{_tests(count['no_baseline'])} failed on the new version but did not run on the old one.", compared)
+    if not count["passing"] and (count["already_failing"] or count["fixed"]):
+        return (COULD_NOT_TEST, "no_passing_tests",
+                "No test passes on both versions, so a break could not show.", compared)
+    vanished = _vanished(new, compared)
+    if vanished > count["passing"] > 0:
+        return (COULD_NOT_TEST, "tests_missing_on_new",
+                f"{_tests(vanished)} passed on the old version but did not run on the new one. "
+                f"Only {_tests(count['passing'])} passed on both.", compared)
     if count["already_failing"]:
         return (ALREADY_FAILING, "same_failures",
                 f"{_tests(count['already_failing'])} failed on both versions, and nothing new failed. "
                 f"{_tests(count['passing'])} passed on both.", compared)
     if not count["passing"]:
-        if count["fixed"]:
-            return (ALREADY_FAILING, "no_passing_tests",
-                    "No test passes on the old version, so a break could not show.", compared)
         return (COULD_NOT_TEST, "nothing_in_common", "No test ran on both versions.", compared)
     summary = f"{_tests(count['passing'])} passed on both versions."
     if count["not_compared"]:
         summary += f" {_tests(count['not_compared'])} passed on the old version but did not run on the new one."
     return UNAFFECTED, "tests_pass", summary, compared
+
+
+def _vanished(new, compared):
+    """How many tests passed before and are gone, not counting those that only have a new name."""
+    still_there = {_function(name) for name, seen in _outcomes(new.reports).items() if seen["state"] == "pass"}
+    return sum(_function(test["id"]) not in still_there for test in compared["not_compared"])
 
 
 def _compare_tests(old_side, new_side, rechecked):

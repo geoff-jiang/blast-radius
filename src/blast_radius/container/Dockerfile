@@ -7,10 +7,10 @@ COPY prepare.py run_tests.py package_mirror.py probe.py /opt/blast-radius/
 COPY blast_radius_recheck.py /opt/blast-radius/plugin/
 # New volumes copy the ownership of the directory they are mounted over, which
 # is how the unprivileged user gets writable volumes without a chown.
-RUN useradd --uid 10001 --create-home runner \
+RUN useradd --uid 10001 --create-home blast-radius \
  && mkdir -p /venv /work/src /template /cache /out /input \
- && chown runner:runner /venv /work /work/src /cache /out \
+ && chown blast-radius:blast-radius /venv /work /work/src /cache /out \
  && chmod 755 /usr/local/bin/uv /opt/blast-radius/* \
  && chmod 644 /opt/blast-radius/plugin/*
-USER runner
+USER blast-radius
 WORKDIR /work

@@ -10,6 +10,7 @@ import re
 import shutil
 import ssl
 import sys
+import time
 
 ROUTES = [
     (re.compile(r"/simple/[A-Za-z0-9._-]+/"), "pypi.org"),
@@ -45,7 +46,7 @@ class Mirror(http.server.BaseHTTPRequestHandler):
         try:
             conn.request(self.command, self.path, headers=headers)
             reply = conn.getresponse()
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             conn.close()
             print("upstream error: %r" % exc, flush=True)
             self.send_error(502)
@@ -82,7 +83,29 @@ class Mirror(http.server.BaseHTTPRequestHandler):
             shutil.copyfileobj(reply, self.wfile, 1 << 16)
 
 
+def check():
+    """Return what is wrong with the way to PyPI, or None."""
+    for attempt in range(3):
+        time.sleep(attempt)
+        conn = http.client.HTTPSConnection("pypi.org", timeout=20, context=TLS)
+        try:
+            conn.request("HEAD", "/simple/pip/", headers={"User-Agent": "package-mirror"})
+            conn.getresponse().read()
+            return None
+        except ssl.SSLCertVerificationError as exc:
+            return "certificate not trusted: %s" % exc
+        except (OSError, http.client.HTTPException) as exc:
+            problem = "unreachable: %r" % exc
+        finally:
+            conn.close()
+    return problem
+
+
 if __name__ == "__main__":
+    wrong = check()
+    if wrong:
+        print(wrong, flush=True)
+        sys.exit(1)
     server = http.server.ThreadingHTTPServer(("0.0.0.0", 8080), Mirror)
     print("ready", flush=True)
     server.serve_forever()

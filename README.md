@@ -34,8 +34,8 @@ Then ask, for example: "Check docstring_parser 1.0.0a1 against the projects that
 use it." For other agents that support [Agent Skills](https://agentskills.io),
 copy `skills/check-release/` to where they look for skills.
 
-A check of about 12 projects can take an hour or more and uses Claude the whole
-time. Claude drafts messages to maintainers if you ask, but posts nothing.
+A check of about 12 projects takes about an hour and uses Claude the whole time.
+Claude drafts messages to maintainers if you ask, but posts nothing.
 
 **What to expect.** Read the report before you act on it. Claude chooses which
 projects to test, so it can miss breaks, and two runs may not find the same ones.
@@ -44,10 +44,12 @@ It picks projects that are likely to break, so the share that broke is not a rat
 ## Use the helper by itself
 
 ```sh
-pip install git+https://github.com/geoff-jiang/blast-radius@v0.2.0
-blast-radius doctor           # runs hostile code in the sandbox and checks it stays there
-blast-radius run spec.json    # run a project's tests on both versions
+pipx install git+https://github.com/geoff-jiang/blast-radius@v0.2.0    # or pip, in a virtual environment
+blast-radius doctor                     # run hostile code in the sandbox and check that it stays there
+blast-radius dependents werkzeug        # list popular packages that use a library
+blast-radius run spec.json              # run a project's tests on both versions
 blast-radius script spec.json try.py    # run your script on both, and compare the output
+blast-radius clean                      # remove what a killed run left behind
 ```
 
 A spec names the library, its two versions and one project:
@@ -84,7 +86,10 @@ set `BLAST_RADIUS_CA_BUNDLE`.
 - Tests have no network. Builds can reach only a read-only PyPI mirror that
   accepts `GET` for package pages and files. They get no tunnel to the outside.
 - No host directory is mounted except a read-only one holding that run's inputs.
-- Results are read from a size-capped stream, and links in it are ignored.
+- Results are read from a size-capped stream, and links in it are ignored. Text
+  from the sandbox is stripped of control characters before it is shown.
+- Containers are removed when a run ends or is stopped. If the helper is killed
+  outright, they stop by themselves one minute after their time limit.
 
 Known limits: tests that need the internet fail on both sides, builds that
 download from anywhere but PyPI fail, and a malicious project could forge its
@@ -97,6 +102,7 @@ See [SECURITY.md](SECURITY.md) to report a way out of the sandbox.
 
 ```sh
 git clone https://github.com/geoff-jiang/blast-radius && cd blast-radius
+python3 -m venv .venv && . .venv/bin/activate
 pip install -e . pytest
 pytest                  # tests that need Docker and gVisor are skipped without them
 blast-radius run examples/toy/breaks.json

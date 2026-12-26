@@ -3,22 +3,39 @@
 Everything here was written by untrusted code, so files are read out of a tar
 stream (never opened by path on the host) and are capped in size.
 """
+import math
+import re
 import tarfile
 import xml.etree.ElementTree as ET
 
 MAX_FILE = 64 * 1024 * 1024
+MAX_STREAM = 1024 * 1024 * 1024  # stop reading here, so a huge sparse file cannot keep us busy
+MAX_FOLDER_FILES = 200
+SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 
 
-def read_output_files(stream, wanted):
-    """Pick regular files named in `wanted` out of a `docker cp out -` tar stream."""
-    found = {}
+def read_output_files(stream, wanted, folder=None):
+    """Pick regular files out of a `docker cp out -` tar stream.
+
+    Those named in `wanted`, and up to MAX_FOLDER_FILES directly inside `folder`
+    that have plain names. The latter are returned as "folder/name".
+    """
+    found, extra = {}, 0
     try:
         with tarfile.open(fileobj=stream, mode="r|") as tar:
             for member in tar:
+                if member.offset_data + member.size > MAX_STREAM:
+                    break
                 name = member.name.removeprefix("out/")
-                if name in wanted and member.isreg() and member.size <= MAX_FILE:
+                if not member.isreg() or member.size > MAX_FILE:
+                    continue
+                if name in wanted:
                     found[name] = tar.extractfile(member).read()
-                if len(found) == len(wanted):
+                elif folder and extra < MAX_FOLDER_FILES and name.startswith(folder + "/") \
+                        and SAFE_NAME.fullmatch(name.removeprefix(folder + "/")):
+                    found[name] = tar.extractfile(member).read()
+                    extra += 1
+                if not folder and len(found) == len(wanted):
                     break
     except tarfile.TarError:
         pass
@@ -26,11 +43,13 @@ def read_output_files(stream, wanted):
 
 
 def _read_xml(data):
-    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
-        return None
     try:
-        return ET.fromstring(data)
-    except ET.ParseError:
+        # Decoded here, so that the report cannot choose an encoding that hides something from us.
+        text = data.decode("utf-8-sig")
+        if "<!DOCTYPE" in text or "<!ENTITY" in text:
+            return None
+        return ET.fromstring(text)
+    except (ET.ParseError, ValueError):
         return None
 
 
@@ -61,6 +80,8 @@ def parse_junit(data):
         try:
             seconds = float(case.get("time", 0))
         except ValueError:
+            seconds = 0.0
+        if not math.isfinite(seconds):
             seconds = 0.0
         tests.append({
             "id": _test_id(case),

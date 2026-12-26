@@ -2,11 +2,10 @@
 import json
 import os
 import socket
-import tempfile
 import threading
 from pathlib import Path
 
-from .sandbox import Session, build_image, require_gvisor
+from .sandbox import Session, build_image, require_gvisor, work_directory
 from .spec import Limits
 
 CANARY = "blast-radius-canary"
@@ -67,7 +66,7 @@ def run(python="3.12", ca_bundle=None):
     image = build_image(python)
     os.environ["BLAST_RADIUS_CANARY"] = CANARY
     checks = []
-    with tempfile.TemporaryDirectory() as tmp, socket.create_server(("0.0.0.0", 0)) as listener:
+    with work_directory() as tmp, socket.create_server(("0.0.0.0", 0)) as listener:
         port = listener.getsockname()[1]
         threading.Thread(target=_accept, args=(listener,), daemon=True).start()
         secret, inputs = Path(tmp, "secret"), Path(tmp, "input")
