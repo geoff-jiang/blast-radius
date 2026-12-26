@@ -11,16 +11,12 @@ import xml.etree.ElementTree as ET
 MAX_FILE = 64 * 1024 * 1024
 MAX_STREAM = 1024 * 1024 * 1024  # stop reading here, so a huge sparse file cannot keep us busy
 MAX_FOLDER_FILES = 200
+# A small report can need a hundred times its size in memory once parsed.
+MAX_ELEMENTS = 500_000
+MAX_ATTRIBUTES = 2_000_000
 MAX_FOLDER_BYTES = 128 * 1024 * 1024
 # Each part starts with a letter or digit, so a name cannot lead outside its folder.
 SAFE_NAME = re.compile(r"([A-Za-z0-9][A-Za-z0-9 ._+-]{0,99}/){0,8}[A-Za-z0-9][A-Za-z0-9 ._+-]{0,99}")
-
-# Coding agents load files with these names as instructions, from any folder they read in.
-AGENT_INSTRUCTIONS = re.compile(r"(claude|agents|gemini|copilot-instructions|skill)(\..*)?\.md", re.IGNORECASE)
-
-
-def _may_keep(name):
-    return SAFE_NAME.fullmatch(name) and not any(AGENT_INSTRUCTIONS.fullmatch(part) for part in name.split("/"))
 
 
 def read_output_files(stream, wanted, folder=None):
@@ -44,7 +40,7 @@ def read_output_files(stream, wanted, folder=None):
                 elif in_folder and not member.isdir():
                     if member.isreg() and member.size <= MAX_FILE and taken < MAX_FOLDER_FILES \
                             and size + member.size <= MAX_FOLDER_BYTES \
-                            and _may_keep(name.removeprefix(folder + "/")):
+                            and SAFE_NAME.fullmatch(name.removeprefix(folder + "/")):
                         found[name] = tar.extractfile(member).read()
                         taken, size = taken + 1, size + member.size
                     elif len(skipped) < MAX_FOLDER_FILES:
@@ -57,6 +53,8 @@ def read_output_files(stream, wanted, folder=None):
 
 
 def _read_xml(data):
+    if data.count(b"<") - data.count(b"</") > MAX_ELEMENTS or data.count(b"=") > MAX_ATTRIBUTES:
+        return None
     try:
         # Decoded here, so that the report cannot choose an encoding that hides something from us.
         text = data.decode("utf-8-sig")

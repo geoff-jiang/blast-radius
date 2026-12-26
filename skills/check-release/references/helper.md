@@ -21,7 +21,7 @@ How to describe a comparison, and how to read what comes back.
 | `library.old`, `library.new` | A PyPI version, or `{"path": ...}` for a local directory, wheel or sdist such as an unreleased build |
 | `python` | Default `3.12` |
 | `exclude_newer` | Ignore packages published after this time. Defaults to just after the later of the two releases, or now for local builds |
-| `dependent.source` | `{"pypi", "version"}`, `{"github": "owner/repo", "commit": "<full hash>"}` or `{"path"}` |
+| `dependent.source` | `{"pypi", "version"}`, `{"github": "owner/repo", "commit": "<full hash>"}` or `{"path"}` for a folder or source archive |
 | `dependent.extras`, `groups`, `requirements_files`, `extra_requirements` | Where its test dependencies come from |
 | `dependent.install` | `editable` (default) or `regular` |
 | `dependent.test_command` | Default `["python", "-m", "pytest"]` |
@@ -120,11 +120,12 @@ version, such as a PDF with a time in it, are named and not compared.
 Each run is saved in `<side>/script/<n>/` as `stdout.log`, `stderr.log` and
 `files/`. A run can print up to 16 MB and keep up to 200 files, at most 64 MB each
 and 128 MB in total. Names may hold ASCII letters, digits, spaces and `._+-`. Any
-other file, and any that a coding agent would load as instructions, such as
-`CLAUDE.md`, is named as not compared, and then the answer is never `SAME`.
+other file is named as not compared, and then the answer is never `SAME`.
 
-The files were written by strangers' code, so do not run them or open them in a
-program that would. A `script` run has no `verdict.json`.
+Files are saved under numbers, such as `001.png` or `002.data`, because tools can
+run or obey a file by its name, such as `conftest.py` or `CLAUDE.md`. `files` in
+`result.json` gives the real names. Do not rename them back or run them. A
+`script` run has no `verdict.json`.
 
 ## Find projects to test
 

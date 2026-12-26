@@ -112,9 +112,9 @@ def clean():
         found = docker(*listing, "--filter", f"label={LABEL}",
                        "--format", f'{{{{.Label "{LABEL}"}}}} {{{{.Label "{OWNER}"}}}} {{{{.Label "{HOST}"}}}}')
         for line in found.splitlines():
-            session, owner, host = line.split(" ")
-            if owner.isdigit() and host == socket.gethostname():
-                sessions[session] = owner
+            fields = line.split(" ")
+            if len(fields) == 3 and fields[1].isdigit() and fields[2] == socket.gethostname():
+                sessions[fields[0]] = fields[1]
     count = sum(_remove(f"{LABEL}={session}") for session, owner in sessions.items() if not is_running(owner))
     for path in Path(tempfile.gettempdir()).glob("blast-radius-run-*"):
         ours = WORK_DIRECTORY.fullmatch(path.name)

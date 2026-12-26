@@ -90,6 +90,8 @@ set `BLAST_RADIUS_CA_BUNDLE`.
 - No host directory is mounted except a read-only one holding that run's inputs.
 - Results are read from a size-capped stream, and links in it are ignored. Text
   from the sandbox is stripped of control characters before it is shown.
+- Files that a script saves are kept under numbers, never under names that a tool
+  on the host might run or obey.
 - Containers are removed when a run ends or is stopped. If the helper is killed
   outright, they normally stop by themselves one minute after their time limit.
   Code that sets out to prevent that can, so run `blast-radius clean` as well.

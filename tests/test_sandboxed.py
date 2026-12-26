@@ -120,7 +120,7 @@ def test_finished_run_that_never_exits_is_stopped(tmp_path):
 def test_script_shows_what_differs(tmp_path):
     script = tmp_path / "try_it.py"
     script.write_text((TOY / "try_it.py").read_text()
-                      + "\nimport sys\nprint('careful', file=sys.stderr)\nopen('/out/files/a.txt', 'w').write('kept')\n")
+                      + "\nimport sys\nprint('careful', file=sys.stderr)\nfor name in ('a.txt', 'conftest.py'): open('/out/files/' + name, 'w').write('kept')\n")
     out, result, ran = compare_script(load_spec(TOY / "breaks.json"), script, tmp_path, repeats=2, ca_bundle=CA)
     assert [run.stdout for run in ran["old"]] == [b"['greet', 'shout']\nHello, Ada!\n"] * 2
     assert [run.stdout for run in ran["new"]] == [b"['greet']\nHello, Ada!\n"] * 2
@@ -128,7 +128,10 @@ def test_script_shows_what_differs(tmp_path):
     answer = explain_script(result, ran)
     assert answer.startswith("DIFFERENT") and "standard error" not in answer
     assert "shout" in (out / "old" / "script" / "1" / "stdout.log").read_text()
-    assert (out / "new" / "script" / "2" / "files" / "a.txt").read_text() == "kept"
+    # A file such as conftest.py would run if someone used pytest in the results' folder.
+    saved = out / "new" / "script" / "2" / "files"
+    assert sorted(path.name for path in saved.iterdir()) == ["001.txt", "002.data"]
+    assert result["sides"]["new"]["script"][1]["files"] == {"001.txt": "a.txt", "002.data": "conftest.py"}
 
 
 def leftovers(pid):
