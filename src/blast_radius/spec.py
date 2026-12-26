@@ -1,5 +1,6 @@
 """The description of one comparison: a library, two versions, one dependent."""
 import json
+import math
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
@@ -59,6 +60,8 @@ def _take(data, where, required, optional):
 
 
 def _local_path(value, base, where):
+    if not isinstance(value, str):
+        raise SpecError(f"{where}: path must be a string")
     path = (base / value).resolve()
     if not path.exists():
         raise SpecError(f"{where}: {path} does not exist")
@@ -130,7 +133,7 @@ def parse_spec(data, base=Path(".")):
             isinstance(v, str) and re.fullmatch(r"[A-Za-z_]\w*", k, re.ASCII) for k, v in env.items()):
         raise SpecError("dependent.env must map names to strings")
     limits = _take(data.get("limits", {}), "limits", [], Limits.__dataclass_fields__)
-    if not all(type(v) in (int, float) and v > 0 for v in limits.values()):
+    if not all(type(v) in (int, float) and 0 < v < math.inf for v in limits.values()):
         raise SpecError("limits must be positive numbers")
     return Spec(
         library=library["name"],

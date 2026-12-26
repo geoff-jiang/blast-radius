@@ -44,6 +44,7 @@ def test_spec_defaults():
     {"extra_requirements": ["pytest\n--index-url http://evil"]},
     {"env": {"A": 1}},
     {"install": "wheel"},
+    {"source": {"path": 1}},
 ])
 def test_spec_rejects(change):
     with pytest.raises(SpecError):
@@ -53,6 +54,11 @@ def test_spec_rejects(change):
 def test_spec_rejects_cutoff_without_time_zone():
     with pytest.raises(SpecError):
         parse_spec({**spec(), "exclude_newer": "2024-01-01"})
+
+
+def test_spec_rejects_endless_limit():
+    with pytest.raises(SpecError):
+        parse_spec({**spec(), "limits": {"test_seconds": float("inf")}})
 
 
 def test_junit_outcomes():
@@ -73,6 +79,10 @@ def test_junit_rejects_unusable_reports(data):
     assert parse_junit(data) is None
 
 
+def test_junit_refuses_a_report_that_would_fill_memory():
+    assert parse_junit(b"<t>" + b"<testcase/>" * 600_000 + b"</t>") is None
+
+
 def test_junit_ignores_a_made_up_encoding():
     data = b'<?xml version="1.0" encoding="no-such"?><testsuites><testcase name="a" time="nan"/></testsuites>'
     assert parse_junit(data) == [{"id": "::a", "outcome": "passed", "seconds": 0.0, "message": None}]
@@ -81,14 +91,13 @@ def test_junit_ignores_a_made_up_encoding():
 def test_output_folder_takes_only_plain_names():
     stream = io.BytesIO()
     with tarfile.open(fileobj=stream, mode="w") as tar:
-        for name in ("out/files/a.svg", "out/files/../b", "out/files/c/d e", "out/files/\x1b[2J",
-                     "out/files/CLAUDE.md", "out/files/a/agents.override.md", "out/stdout"):
+        for name in ("out/files/a.svg", "out/files/../b", "out/files/c/d e", "out/files/\x1b[2J", "out/stdout"):
             info = tarfile.TarInfo(name)
             info.size = 1
             tar.addfile(info, io.BytesIO(b"x"))
     stream.seek(0)
     assert read_output_files(stream, {"stdout"}, "files") == (
-        {"files/a.svg": b"x", "files/c/d e": b"x", "stdout": b"x"}, ["../b", "\x1b[2J", "CLAUDE.md", "a/agents.override.md"])
+        {"files/a.svg": b"x", "files/c/d e": b"x", "stdout": b"x"}, ["../b", "\x1b[2J"])
 
 
 def test_output_files_ignore_links_and_strangers():

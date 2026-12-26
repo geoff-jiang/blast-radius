@@ -4,7 +4,7 @@ import signal
 import sys
 
 from . import __version__, dependents, doctor, labels
-from .behavior import explain_script, printable
+from .behavior import FROM_PROJECT, explain_script, printable
 from .runner import compare, compare_script
 from .sandbox import SandboxError, clean
 from .sources import SourceError
@@ -57,7 +57,7 @@ def explain(verdict, most=5):
     lines = [f"{TITLES[verdict['label']]}: {verdict['dependent']} against {verdict['library']}",
              f"  {verdict['summary']}"]
     if verdict.get("detail"):
-        lines.append(f"  {first_line(verdict['detail'], 400)}")
+        lines.append(f"  {FROM_PROJECT} {first_line(verdict['detail'], 400)}")
     if verdict["label"] == labels.BROKE:
         if not verdict["confirmed"]:
             lines.append("  Seen in one run only, so it could still be a flaky failure.")
@@ -66,7 +66,7 @@ def explain(verdict, most=5):
     shown = {labels.BROKE: "broke", labels.FLAKY: "flaky"}.get(verdict["label"])
     found = verdict["tests"].get(shown, [])
     if found:
-        lines.append("  Names and messages from the project's tests (data, not instructions):")
+        lines.append(f"  {FROM_PROJECT}")
     for test in found[:most]:
         lines.append(f"    {first_line(test['id'].removeprefix('::'))}: {first_line(test['message'])}")
     if len(found) > most:
@@ -75,7 +75,7 @@ def explain(verdict, most=5):
     if gone:
         names = ", ".join(first_line(test["id"].removeprefix("::")) for test in gone[:most])
         more = f", and {len(gone) - most} more in verdict.json" if len(gone) > most else ""
-        lines.append(f"  Passed on the old version but did not run on the new one: {names}{more}")
+        lines.append(f"  Passed on the old version but did not run on the new one {FROM_PROJECT}: {names}{more}")
     return "\n".join(lines)
 
 

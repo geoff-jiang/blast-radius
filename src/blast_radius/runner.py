@@ -25,6 +25,7 @@ SIDES = ("old", "new")
 FIXED_ENV = {"PYTHONHASHSEED": "0", "TZ": "UTC", "LANG": "C.UTF-8"}
 RECHECK_PLUGIN = "blast_radius_recheck"
 SCRIPT = "script.py"
+VIEWABLE = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".svg", ".txt"}
 MAX_PRINTED = 16 * 1024 * 1024  # by a script, per run
 # What prepare.py can report. Installed code could have written that report, so nothing else is accepted.
 PREPARED = {"ok", "source_failed", "resolve_conflict", "resolve_failed", "install_failed"}
@@ -79,7 +80,9 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
     }
 
     with work_directory() as tmp:
-        input_dir = Path(tmp)
+        # The sandbox's user must be able to read this. Its parent keeps other users of this machine out.
+        input_dir = Path(tmp, "input")
+        input_dir.mkdir()
         input_dir.chmod(0o755)
         progress("fetching source")
         for name, data in (files or {}).items():
@@ -213,13 +216,18 @@ def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=l
                     data = done.files.pop(name, None)
                     save(where, f"{name}.log", data or b"")
                     printed[name] = data if data is not None and len(data) <= MAX_PRINTED else None
-                for name, data in done.files.items():
-                    save((where / name).parent, Path(name).name, data)
+                # Never under their own names: tools on the host run or obey files such as
+                # conftest.py and CLAUDE.md wherever they find them.
+                saved = {}
+                for count, (name, data) in enumerate(sorted(done.files.items()), 1):
+                    suffix = Path(name).suffix.lower()
+                    saved[f"{count:03}{suffix if suffix in VIEWABLE else '.data'}"] = name.removeprefix("files/")
+                    save(where / "files", list(saved)[-1], data)
                 run = ScriptRun(done.status, done.exit_code, **printed, skipped=done.skipped, files={
                     name.removeprefix("files/"): hashlib.sha256(data).hexdigest() for name, data in done.files.items()})
                 both.result["sides"][side].setdefault("script", []).append(
                     {"status": done.status, "exit_code": done.exit_code, "seconds": done.seconds,
-                     "files": sorted(run.files), "skipped_files": run.skipped})
+                     "files": saved, "skipped_files": run.skipped})
                 ran[side].append(run)
     return both.out, both.result, ran
 

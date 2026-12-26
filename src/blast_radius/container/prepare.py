@@ -42,7 +42,9 @@ def run(status, cmd):
         tail = tail[-400:] + [line]
     sys.stdout.flush()
     if proc.wait() != 0:
-        if status == "resolve_failed" and "No solution found" in "".join(tail):
+        said = "".join(tail)
+        # A build that fails can print anything, including the resolver's words.
+        if status == "resolve_failed" and "No solution found" in said and "ailed to build" not in said:
             status = "resolve_conflict"
         raise StageFailed(status)
 

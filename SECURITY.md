@@ -18,6 +18,8 @@ project or script that shows it. Only the latest version gets fixes.
 - The helper has no dependencies and runs from the plugin's own folder. On first
   use it downloads `uv`, checked against a checksum in the source, and the
   official `python` image from Docker Hub, which is trusted by name.
+- Plugins follow the main branch of this repository, not a tag. Claude Code keeps
+  the version you installed until the version number changes and you update.
 - It sends nothing about you anywhere. It reads package lists and files from
   PyPI, GitHub and hugovk.dev.
 
@@ -25,8 +27,9 @@ project or script that shows it. Only the latest version gets fixes.
 
 Claude reads changelogs, source and test output that strangers wrote, and some of
 it could be written to steer Claude. The skill tells Claude to treat it as data,
-to unpack it outside your project, and to delete files that Claude Code would load
-as instructions. The helper refuses to save such files. None of this is certain to
+to work outside your project, and to delete files that Claude Code would load as
+instructions. The helper saves files from the sandbox under numbers, and marks text
+from projects in its output. Saved logs are not marked or cleaned. None of this is certain to
 work, so keep Claude's permission prompts on, and read a command before you allow it.
 
 ## What the sandbox promises
