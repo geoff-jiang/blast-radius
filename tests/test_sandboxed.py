@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from blast_radius import doctor
+from blast_radius import choose, dependents, doctor
 from blast_radius.behavior import explain_script
 from blast_radius.labels import label_directory
 from blast_radius.runner import compare, compare_script
@@ -101,6 +101,29 @@ def test_version_cap_is_recorded_and_baseline_still_runs(tmp_path):
     verdict = label_directory(out)
     assert (verdict["reason"], verdict["baseline"]) == ("version_limits", "clean")
     assert "br-toylib" in verdict["detail"]
+
+
+def test_limits_can_be_ignored_to_see_what_would_break(tmp_path):
+    spec = load_spec(TOY / "capped.json")
+    spec.ignore_limits = True
+    out, result = compare(spec, tmp_path, ca_bundle=CA)
+    assert [result["sides"][side]["prepare"]["library_version"] for side in ("old", "new")] == ["1.0", "2.0"]
+    verdict = label_directory(out)
+    assert verdict["label"] == "unaffected" and verdict["limits_ignored"]
+
+
+def test_choosing_projects_for_a_real_release(tmp_path, monkeypatch):
+    def fixed(library, name):
+        release = dependents.fetch_json(f"https://pypi.org/pypi/{name}/1.8.1/json")
+        return {"name": name, "version": "1.8.1", "links": {}, "files": release["urls"],
+                "requirements": dependents.requirements_on(library, release["info"]["requires_dist"])}
+    monkeypatch.setattr(dependents, "look", fixed)
+    monkeypatch.setattr(dependents, "find", lambda *args: ([], 0, 0))
+    plan = choose.make_plan("qrcode", "8.2", "9.0rc3", None, 0, ["django-otp"], 5, tmp_path, CA, lambda message: None)
+    (project,) = plan["projects"]
+    assert project["chosen"] and project["allows_new"]
+    assert {"qrcode.main.make", "qrcode.image.svg.SvgImage"} <= {use["what"] for use in project["uses"]}
+    assert load_spec(tmp_path / "django-otp.json").extras == ["qrcode"]
 
 
 def test_finished_run_that_never_exits_is_stopped(tmp_path):
