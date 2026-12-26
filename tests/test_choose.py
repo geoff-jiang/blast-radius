@@ -106,6 +106,32 @@ def test_a_project_without_the_library_uses_nothing():
     assert used("import lib\ndef") == ([], False)
 
 
+SAME_NAME = {"lib": "from .thing import thing", "lib__thing": "class thing:\n def go(self): return 1\ndef other(): pass"}
+
+
+@pytest.mark.parametrize("source, expected", [
+    ("from lib import thing\nthing()", {("lib.thing.thing", "code")}),
+    ("import lib\nlib.thing.go(1)", {("lib.thing.thing", "code"), ("lib.thing.thing.go", "code")}),
+    ("from lib.thing import thing", {("lib.thing.thing", "code")}),
+    ("from lib.thing import other", {("lib.thing.other", "removed")}),
+    ("import lib.thing", set()),
+])
+@pytest.mark.parametrize("export", ["from .thing import thing", "from .thing import *"])
+def test_class_that_shares_its_name_with_its_module(source, expected, export):
+    old = library(**{**SAME_NAME, "lib": export})
+    new = library(lib=export, lib__thing="class thing:\n def go(self): return 2")
+    changes = scan.compare(old, new)
+    found, _ = scan.look([("app.py", source.encode())], {"lib"}, old, new, changes, scan.affected(old, changes), {})
+    assert {(use["what"], use["kind"]) for use in found} == expected
+
+
+def test_class_that_is_gone_but_left_its_module():
+    old, new = library(**SAME_NAME), library(lib="", lib__thing="def other(): pass")
+    changes = scan.compare(old, new)
+    found, _ = scan.look([("app.py", b"from lib import thing")], {"lib"}, old, new, changes, {}, {})
+    assert [(use["what"], use["kind"]) for use in found] == [("lib.thing", "removed")]
+
+
 def test_dropped_requirement_is_found_even_without_the_library():
     assert used("import nacl", {"nacl": "pynacl"})[0] == [("pynacl (no longer required)", "removed", "1")]
 
@@ -211,10 +237,76 @@ def test_draft_specs_are_valid_and_lift_limits_only_when_needed(tmp_path):
 def test_plan_is_explained_without_terminal_codes():
     read, result = project("a", 7, ("lib.\x1b[2J", "removed"))
     plan = {"library": "lib", "old": "1", "new": "2", "new_version": "2", "looked_through": 10, "unread": 0,
-            "depend_on_it": 1, "dropped_requirements": ["dep"], "requirement_changes": ["was dep"], "projects": choose.rank([read], {"a": result}, 3),
+            "depend_on_it": 1, "dropped_requirements": ["dep"], "requirement_changes": ["was dep"], "compiled": [],
+            "requirements_compared": True, "projects": choose.rank([read], {"a": result}, 3),
             "changes": [{"what": "lib.gone", "kind": "removed", "members": {}}]}
     text = choose.explain(plan)
     assert "\x1b" not in text and "number 7 by downloads" in text and "Removed: lib.gone" in text
+
+
+def test_compiled_library_has_no_controls():
+    projects = [project(name, rank) for name, rank in (("a", 1), ("b", 2), ("c", 3), ("d", 4))]
+    results = {read["name"]: {"uses": [], "uses_library": True, "allows_new": True} for read, _ in projects}
+    for compiled, places in ((False, 2), (True, 3)):
+        chosen = [p["chosen"] for p in choose.rank([read for read, _ in projects], results, 3, compiled=compiled) if p["chosen"]]
+        assert len(chosen) == places and all(("control" in why) is not compiled for why in chosen)
+
+
+def test_what_was_not_compared_is_said():
+    plan = {"library": "lib", "old": "1", "new": "/lib", "new_version": None, "looked_through": 10, "unread": 0,
+            "depend_on_it": 0, "dropped_requirements": [], "requirement_changes": [], "projects": [], "changes": [],
+            "compiled": ["lib/core.abi3.so"], "requirements_compared": False}
+    text = choose.explain(plan)
+    assert "compiled code (1 files), such as lib/core.abi3.so" in text and "in its Python code" in text and "what the library requires" in text
+    assert "--new-version" in text
+
+
+def test_compiled_files_are_noticed(tmp_path):
+    names = ["lib/__init__.py", "lib/core.cpython-312-x86_64-linux-gnu.so", "only.abi3.so", "lib.libs/libz.so", "tests/x.c", "src/y.rs"]
+    for name in ("a.whl", "a.zip"):
+        with zipfile.ZipFile(tmp_path / name, "w") as z:
+            for path in names:
+                z.writestr(path, "")
+    wheel = scan.compiled_files(str(tmp_path / "a.whl"))
+    assert "src/y.rs" not in wheel and scan.compiled_imports(wheel) == {"lib", "only"}
+    source = scan.compiled_files(str(tmp_path / "a.zip"))
+    assert "src/y.rs" in source and "tests/x.c" not in source
+
+
+METADATA = "Metadata-Version: {}\nName: lib\nVersion: 2.0.dev1\n{}Requires-Dist: dep>=1\n\nAbout\n"
+
+
+@pytest.mark.parametrize("name, metadata, requires", [
+    ("lib-2-py3-none-any.whl", ("2.1", ""), ["dep>=1"]),
+    ("lib-2.zip", ("2.2", ""), ["dep>=1"]),
+    ("lib-2.zip", ("2.1", ""), None),
+    ("lib-2.zip", ("2.4", "Dynamic: Requires-Dist\n"), None),
+])
+def test_local_archive_says_what_it_requires(tmp_path, name, metadata, requires):
+    inside = "lib-2.dist-info/METADATA" if name.endswith(".whl") else "lib-2/PKG-INFO"
+    with zipfile.ZipFile(tmp_path / name, "w") as z:
+        z.writestr(inside, METADATA.format(*metadata))
+    assert choose.read_local(tmp_path / name) == ("2.0.dev1", requires)
+    with zipfile.ZipFile(tmp_path / name, "w"):
+        pass
+    assert choose.read_local(tmp_path / name)[1] is None
+
+
+@pytest.mark.parametrize("project, expected", [
+    ('version = "2"\ndependencies = ["dep>=1"]\n[project.optional-dependencies]\nx = ["more; os_name == \'nt\'"]',
+     ("2", ["dep>=1", "more; (os_name == 'nt') and extra == \"x\""])),
+    ('dynamic = ["version", "dependencies"]', (None, None)),
+])
+def test_local_folder_says_what_it_requires(tmp_path, project, expected):
+    assert choose.read_local(tmp_path) == (None, None)
+    (tmp_path / "pyproject.toml").write_text(f'[project]\nname = "lib"\n{project}\n')
+    assert choose.read_local(tmp_path) == expected
+
+
+def test_requirements_are_compared_by_meaning():
+    old = ["Dep_a<3,>=1", "more; (os_name == 'nt') and extra == 'x'", "gone"]
+    new = ["dep-a (>=1, <3)", 'more ; os_name == "nt" and extra == "x"', "dep[y]>=2"]
+    assert choose.requirement_changes(old, new) == ["was gone", "now dep[y]>=2"]
 
 
 def test_scan_reads_archives_and_survives_a_broken_one(tmp_path):

@@ -4,7 +4,7 @@ description: Tell the maintainer of a Python library whether a new version will 
 license: MIT
 compatibility: Needs Linux, Python 3.11+, Docker 28+ with gVisor (runsc), and network access to PyPI, GitHub, Docker Hub and hugovk.dev.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Check a release against the projects that use it
@@ -77,8 +77,10 @@ Then settle the two versions:
 
 - **New:** what the user is about to release. If you are in the library's own
   repository, build a wheel from it as the project does (for example
-  `python -m build --wheel --outdir <work folder>`) and use its path. Otherwise use
-  the version they name, or the latest pre-release.
+  `python -m build --wheel --outdir <work folder>`) and use its path. If its number is
+  not the one it will be released as, pass that with `--new-version` in step 2, because
+  projects' limits are checked against it. Otherwise use the version they name, or the
+  latest pre-release.
 - **Old:** what people have now, which is the latest stable release before the new
   one, unless the user says otherwise.
 
@@ -98,6 +100,10 @@ project's GitHub commit for its tests.
 
 - It sees only packages on PyPI that name the library as a requirement. Add ones
   that the user cares about, or that you find on the web, with `--add NAME`.
+- Lines that start with "Not compared" or "Not checked" are gaps in the list of changes,
+  not good news. For compiled code, read the changelog and the source for what changed,
+  and cover it with scripts. If the requirements were not compared, build a wheel and run
+  `choose` on that. Put what stays open under "What was not checked".
 - Test the projects it chose. You may add one if you see a reason that it missed,
   such as a project that reads the library's output. Say in the report which ones you
   added and why. Do not drop one without saying so.
@@ -237,8 +243,11 @@ Choose the first line by these rules, not by feel:
 - **only expected ones:** there are confirmed breaks, but the changelog announces each
   one, and users get a clear error.
 - **no:** no confirmed break for users, and at least three quarters of the chosen
-  projects were compared. A project counts as compared if its tests passed on both
-  versions, or a script reached the line that uses the change.
+  projects were compared, leaving out the controls. A project counts as compared if its
+  tests passed on both versions, or a script reached the line that uses the change. If
+  `choose` could not compare compiled code, only a script that uses the library through
+  the project counts. If it chose only controls, all of them must have been compared,
+  and the report must say that no project found uses anything that changed.
 - **not sure:** anything else, such as too few projects that could be tested, or a
   difference whose cause you could not find. Say what would settle it. If
   something stopped you from running the code, this is the answer, because reading
