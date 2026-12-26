@@ -31,8 +31,10 @@ In Claude Code:
 ```
 
 Then ask, for example: "Check docstring_parser 1.0.0a1 against the projects that
-use it." For other agents that support [Agent Skills](https://agentskills.io),
-copy `skills/check-release/` to where they look for skills.
+use it." The plugin includes the helper, so it installs nothing else.
+
+For other agents that support [Agent Skills](https://agentskills.io), copy
+`skills/check-release/` to where they look for skills, and install the helper as below.
 
 A check of about 12 projects takes about an hour and uses Claude the whole time.
 Claude drafts messages to maintainers if you ask, but posts nothing.
@@ -110,8 +112,8 @@ blast-radius run examples/toy/breaks.json
 ```
 
 To release, set the same version in `pyproject.toml`, `.claude-plugin/plugin.json`,
-`SKILL.md` and this file (a test checks that they agree), update `CHANGELOG.md`,
-merge, and push a `v<version>` tag. The skill installs the helper from that tag.
+`src/blast_radius/__init__.py`, `SKILL.md` and this file (a test checks that they agree), update `CHANGELOG.md`,
+merge, and push a `v<version>` tag. Never move a tag: people install from it.
 
 ## License
 

@@ -35,11 +35,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install gVisor
+        env:
+          GVISOR_SHA512: 9936577ace87ed5e56bd3e07f8f6d3e5bb0d368795f6069117f996d0e742197cdeb6eb2d755278affe564751709c28514daab5f6d1c02b5f87f25d7f72fc39a0
         run: |
           cd "$(mktemp -d)"
-          url=https://storage.googleapis.com/gvisor/releases/release/latest/x86_64
-          curl -fsSO $url/gvisor.tar.bz2 -O $url/gvisor.tar.bz2.sha512
-          sha512sum -c gvisor.tar.bz2.sha512
+          # A fixed release with its checksum kept here, because this is installed as root.
+          curl -fsSO https://storage.googleapis.com/gvisor/releases/release/20261224/x86_64/gvisor.tar.bz2
+          echo "$GVISOR_SHA512  gvisor.tar.bz2" | sha512sum -c -
           tar xjf gvisor.tar.bz2
           sudo cp -r runsc containerd-shim-runsc-v1 gvisor-bin /usr/local/bin/
           sudo runsc install

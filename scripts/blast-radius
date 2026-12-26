@@ -1,0 +1,16 @@
+#!/usr/bin/env -S python3 -IB
+"""Run the helper from this folder, with nothing to install.
+
+-I keeps Python from importing modules out of the current folder, which may
+hold strangers' code.
+"""
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 11):
+    sys.exit("blast-radius needs Python 3.11 or newer")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from blast_radius.cli import main  # noqa: E402
+
+sys.exit(main())

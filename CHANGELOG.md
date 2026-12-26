@@ -13,6 +13,8 @@
   version than still pass, which used to be `unaffected`.
 - An untrusted network certificate is now explained instead of failing the install.
 - Text from the sandbox can no longer fake the command's own output.
+- The plugin includes the helper, so using the skill installs nothing else.
+- Files that a coding agent would load as instructions are never saved from the sandbox.
 - Added `blast-radius --version`.
 - Removed `blast-radius report`. The skill has Claude write the report.
 
