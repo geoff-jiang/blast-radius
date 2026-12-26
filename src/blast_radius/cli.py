@@ -1,18 +1,20 @@
 import argparse
-import difflib
 import os
+import signal
 import sys
 from importlib.metadata import version
 
-from . import doctor, labels
-from .runner import compare, compare_script, normalize
-from .sandbox import SandboxError
+from . import dependents, doctor, labels
+from .behavior import explain_script, printable
+from .runner import compare, compare_script
+from .sandbox import SandboxError, clean
 from .sources import SourceError
 from .spec import SpecError, load_spec
 
 
 def describe(side, data):
     prepared = data["prepare"]
+    version = prepared.get("library_version") or "(unknown version)"
     if prepared["status"] != "ok":
         return [f"  {side}: not tested ({prepared['status']})"]
     lines = []
@@ -20,75 +22,59 @@ def describe(side, data):
         counts = run["counts"]
         detail = ", ".join(f"{n} {k}" for k, n in counts.items() if n) if counts else run["status"]
         note = f" [{run['status']}]" if counts and run["status"] != "completed" else ""
-        lines.append(f"  {side} {prepared['library_version']} run {number}: "
+        lines.append(f"  {side} {version} run {number}: "
                      f"{detail or 'no tests'}{note} in {run['seconds']}s")
     again = data.get("rechecks")
     if again:
-        lines.append(f"  {side} {prepared['library_version']} repeated only the tests that disagreed, "
+        lines.append(f"  {side} {version} repeated only the tests that disagreed, "
                      f"{len(again)} time{'s' * (len(again) > 1)}, in {sum(run['seconds'] for run in again):.0f}s")
     return lines or [f"  {side}: installed, not tested"]
 
 
+STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 TITLES = {
     labels.BROKE: "BROKE", labels.FLAKY: "FLAKY", labels.ALREADY_FAILING: "ALREADY FAILING",
     labels.COULD_NOT_TEST: "COULDN'T TEST", labels.UNAFFECTED: "UNAFFECTED"}
 
 
-def printable(text, limit=160):
-    """Test names and messages come from strangers' code: keep them off the terminal's controls."""
-    return printable_line((text or "").strip().split("\n")[0], limit)
+def first_line(text, limit=160):
+    return printable((text or "").strip().split("\n")[0], limit)
 
 
-def printable_line(line, limit=300):
-    return "".join(c if c.isprintable() else "?" for c in line)[:limit]
+def same_version(result):
+    """Installing the wrong thing on one side would make every comparison agree."""
+    versions = {side["prepare"].get("library_version") for side in result["sides"].values()}
+    if len(result["sides"]) == 2 and len(versions) == 1 and None not in versions:
+        return (f"Note: both sides report {result['spec']['library']} {versions.pop()}. If that is not what you "
+                "meant, check the spec, and use SETUPTOOLS_SCM_PRETEND_VERSION only in its _FOR_<NAME> form.")
+    return None
+
+
+def other_changes(names):
+    return f"  Other packages changed too: {printable(', '.join(names))}"
 
 
 def explain(verdict, most=5):
     lines = [f"{TITLES[verdict['label']]}: {verdict['dependent']} against {verdict['library']}",
              f"  {verdict['summary']}"]
     if verdict.get("detail"):
-        lines.append(f"  {printable(verdict['detail'], 400)}")
+        lines.append(f"  {first_line(verdict['detail'], 400)}")
     if verdict["label"] == labels.BROKE:
         if not verdict["confirmed"]:
             lines.append("  Seen in one run only, so it could still be a flaky failure.")
         if verdict["other_packages_changed"]:
-            lines.append(f"  Other packages changed too: {printable(', '.join(verdict['other_packages_changed']))}")
+            lines.append(other_changes(verdict["other_packages_changed"]))
     shown = {labels.BROKE: "broke", labels.FLAKY: "flaky"}.get(verdict["label"])
     found = verdict["tests"].get(shown, [])
     for test in found[:most]:
-        lines.append(f"    {printable(test['id'].removeprefix('::'))}: {printable(test['message'])}")
+        lines.append(f"    {first_line(test['id'].removeprefix('::'))}: {first_line(test['message'])}")
     if len(found) > most:
         lines.append(f"    and {len(found) - most} more in verdict.json")
-    return "\n".join(lines)
-
-
-def explain_script(result, outputs, most=60):
-    """Say whether a script printed the same on both sides, and show the difference."""
-    for side in ("old", "new"):
-        if not outputs[side]:
-            return f"COULDN'T RUN: the {side} version is not installed ({result['sides'][side]['prepare']['status']})"
-        if any(run["status"] != "completed" for run in result["sides"][side]["script"]):
-            return f"COULDN'T COMPARE: the script did not finish on the {side} version"
-    if any(run["exit_code"] != 0 for run in result["sides"]["old"]["script"]):
-        # A script that is itself at fault can fail in the same way on both sides.
-        last = (outputs["old"][0].strip().splitlines() or [""])[-2:][0]
-        return f"COULDN'T COMPARE: the script fails on the old version: {printable(last)}"
-    for side in ("old", "new"):
-        if len(set(outputs[side])) > 1:
-            return f"UNSTEADY: the script's output changes between runs on the {side} version"
-    old, new = outputs["old"][0], outputs["new"][0]
-    times = f"{len(outputs['old'])} of {len(outputs['old'])} runs"
-    if old == new:
-        return f"SAME: both versions gave the same output in {times}"
-    diff = list(difflib.unified_diff(old.splitlines(), new.splitlines(), "old", "new", lineterm="", n=2))
-    lines = [f"DIFFERENT: the versions gave different output in {times}"]
-    lines += ["  " + printable_line(line) for line in diff[:most]]
-    if len(diff) > most:
-        lines.append(f"  and {len(diff) - most} more lines")
-    others = sorted(name for name in result["environment_changes"]
-                    if normalize(name) != normalize(result["spec"]["library"]))
-    if others:
-        lines.append(f"  Other packages changed too: {printable(', '.join(others))}")
+    gone = verdict["tests"].get("not_compared", [])
+    if gone:
+        names = ", ".join(first_line(test["id"].removeprefix("::")) for test in gone[:most])
+        more = f", and {len(gone) - most} more in verdict.json" if len(gone) > most else ""
+        lines.append(f"  Passed on the old version but did not run on the new one: {names}{more}")
     return "\n".join(lines)
 
 
@@ -96,7 +82,17 @@ def show(message):
     print(f"- {message}", file=sys.stderr, flush=True)
 
 
+def stop(number, frame):
+    """End as if by an error, so that containers and files are cleaned up."""
+    for name in STOP_SIGNALS:  # a second one must not interrupt that
+        signal.signal(name, signal.SIG_IGN)
+    print("stopping, and removing the containers", file=sys.stderr, flush=True)
+    sys.exit(128 + number)
+
+
 def main(argv=None):
+    for name in STOP_SIGNALS:
+        signal.signal(name, stop)
     parser = argparse.ArgumentParser(
         prog="blast-radius", description="Run a project's tests against two versions of a library it uses.")
     parser.add_argument("--version", action="version", version=version("blast-radius"))
@@ -118,6 +114,11 @@ def main(argv=None):
     relabel.add_argument("results", nargs="+", help="results directories")
     check = commands.add_parser("doctor", help="check that this machine isolates untrusted code")
     check.add_argument("--python", default="3.12")
+    find = commands.add_parser("dependents", help="list popular PyPI packages that depend on a library")
+    find.add_argument("library", help="its name on PyPI")
+    find.add_argument("--top", type=int, default=5000,
+                      help="how many of the most downloaded packages to read, up to 15000 (default: 5000)")
+    commands.add_parser("clean", help="remove containers and files left by a run that was killed")
     args = parser.parse_args(argv)
 
     try:
@@ -126,6 +127,16 @@ def main(argv=None):
             for name, ok, detail in checks:
                 print(f"{'ok  ' if ok else 'FAIL'} {name}" + ("" if ok else f"  ({detail})"))
             return 0 if all(ok for _, ok, _ in checks) else 1
+        if args.command == "clean":
+            print(f"removed {clean()} leftover containers, volumes, networks and folders")
+            return 0
+        if args.command == "dependents":
+            found, unread, total = dependents.find(args.library, args.top, show)
+            for rank, name, latest, requirements in found:
+                print(printable(f"{rank}  {name} {latest}  {' | '.join(requirements)}"))
+            print(f"{len(found)} of the {total} most downloaded packages depend on {args.library}"
+                  + (f"; {unread} could not be read" if unread else ""))
+            return 0
         if args.command == "label":
             for directory in args.results:
                 try:
@@ -137,19 +148,26 @@ def main(argv=None):
         if args.repeats < 1:
             parser.error("--repeats must be at least 1")
         if args.command == "script":
-            out, result, outputs = compare_script(
+            out, result, ran = compare_script(
                 load_spec(args.spec), args.script, args.out, args.repeats, args.ca_bundle, progress=show)
-            print(explain_script(result, outputs))
+            print(explain_script(result, ran))
+            others = labels.other_packages(result)
+            if others:
+                print(other_changes(others))
+            if note := same_version(result):
+                print(note)
             print(f"Results: {out}")
             return 0
         out, result = compare(load_spec(args.spec), args.out, args.repeats, args.ca_bundle,
                               progress=show, confirm=args.confirm)
-    except (SpecError, SourceError, SandboxError) as exc:
+    except (SpecError, SourceError, SandboxError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"{result['spec']['dependent']} against {result['spec']['library']}")
     for side in ("old", "new"):
         print("\n".join(describe(side, result["sides"][side])))
     print(explain(labels.label_directory(out)))
+    if note := same_version(result):
+        print(note)
     print(f"Results: {out}")
     return 0

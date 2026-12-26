@@ -115,8 +115,9 @@ def main():
         version = subprocess.check_output(
             ["/venv/bin/python", "-I", "-c",
              "import sys, importlib.metadata as m; print(m.version(sys.argv[1]))",
-             job["library"]], universal_newlines=True).strip()
-        result["library_version"] = version
+             job["library"]], universal_newlines=True)
+        # Installed packages can print too, as Python starts.
+        result["library_version"] = version.strip().split("\n")[-1]
         lap("install")
     except StageFailed as exc:
         result["status"] = exc.status

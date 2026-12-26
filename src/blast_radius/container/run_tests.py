@@ -2,7 +2,11 @@
 
 Some test suites finish and write their report, but a leftover thread or
 process keeps pytest from exiting. Give those a little time, then stop.
+
+With --capture, what the command prints is saved apart from its errors, and it
+can leave files in /out/files.
 """
+import os
 import subprocess
 import sys
 import time
@@ -25,7 +29,12 @@ def report_is_complete():
 def main():
     if subprocess.call(["cp", "-a", "/template/.", "/work/src/"]) != 0:
         return COPY_FAILED
-    tests = subprocess.Popen(sys.argv[1:], cwd="/work/src")
+    command, streams = sys.argv[1:], {}
+    if command[0] == "--capture":
+        del command[0]
+        os.mkdir("/out/files")
+        streams = {name: open("/out/" + name, "wb") for name in ("stdout", "stderr")}
+    tests = subprocess.Popen(command, cwd="/work/src", **streams)
     finished = None
     while True:
         try:

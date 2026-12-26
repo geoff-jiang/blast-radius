@@ -155,6 +155,8 @@ def load_spec(path):
     path = Path(path)
     try:
         data = json.loads(path.read_text())
-    except json.JSONDecodeError as exc:
+    except OSError as exc:
+        raise SpecError(f"could not read {path}: {exc.strerror}") from exc
+    except ValueError as exc:
         raise SpecError(f"{path} is not valid JSON: {exc}") from exc
     return parse_spec(data, path.resolve().parent)

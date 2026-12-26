@@ -1,5 +1,6 @@
 """Docker plumbing and the isolation rules every container gets."""
 import hashlib
+import math
 import os
 import shutil
 import socket
@@ -17,6 +18,9 @@ from .sources import UV_VERSION, fetch_uv
 
 RUNTIME = "runsc"
 LABEL = "blast-radius"
+OWNER = "blast-radius.pid"  # the process that will clean up, so that `clean` can tell when it is gone
+# How long a container may outlive its limit if the process watching it is killed.
+GRACE_SECONDS = 60
 # Docker copies proxy settings from the user's client config into containers
 # unless they are set explicitly. Those can hold credentials.
 NO_PROXY_ENV = {name: "" for upper in ("HTTP_PROXY", "HTTPS_PROXY", "FTP_PROXY", "ALL_PROXY", "NO_PROXY")
@@ -66,6 +70,51 @@ def build_image(python):
     return tag
 
 
+def is_running(pid):
+    try:
+        os.kill(int(pid), 0)
+    except (ProcessLookupError, ValueError):
+        return False
+    except OSError:
+        pass  # another user's process
+    return True
+
+
+def _remove(label):
+    """Remove every container, volume and network with this label. Returns how many there were."""
+    count = 0
+    for listing, removal in ((("ps", "-aq"), ("rm", "-f", "-v")),
+                             (("volume", "ls", "-q"), ("volume", "rm", "-f")),
+                             (("network", "ls", "-q"), ("network", "rm"))):
+        for item in docker(*listing, "--filter", f"label={label}", check=False).split():
+            docker(*removal, item, check=False)
+            count += 1
+    return count
+
+
+def work_directory():
+    """A temporary directory named after this process, for the same reason as OWNER."""
+    return tempfile.TemporaryDirectory(prefix=f"blast-radius-{os.getpid()}-")
+
+
+def clean():
+    """Remove what runs that were killed left behind. Returns how many things were removed."""
+    sessions = {}
+    for listing in (("ps", "-a"), ("volume", "ls"), ("network", "ls")):
+        found = docker(*listing, "--filter", f"label={LABEL}",
+                       "--format", f'{{{{.Label "{LABEL}"}}}} {{{{.Label "{OWNER}"}}}}')
+        for line in found.splitlines():
+            session, _, owner = line.partition(" ")
+            sessions[session] = owner
+    count = sum(_remove(f"{LABEL}={session}") for session, owner in sessions.items() if not is_running(owner))
+    for path in Path(tempfile.gettempdir()).glob("blast-radius-*-*"):
+        if path.is_dir() and not path.is_symlink() and path.stat().st_uid == os.getuid() \
+                and not is_running(path.name.split("-")[2]):
+            shutil.rmtree(path, ignore_errors=True)
+            count += 1
+    return count
+
+
 @dataclass
 class Finished:
     status: str  # completed, timeout, killed, disk_limit
@@ -85,26 +134,24 @@ class Session:
         self.ca_bundle = ca_bundle
         self.id = uuid.uuid4().hex[:12]
         self.label = f"{LABEL}={self.id}"
+        self.labels = ["--label", self.label, "--label", f"{OWNER}={os.getpid()}"]
 
     def __enter__(self):
         return self
 
     def __exit__(self, *exc):
-        for container in docker("ps", "-aq", "--filter", f"label={self.label}", check=False).split():
-            docker("rm", "-f", "-v", container, check=False)
-        for volume in docker("volume", "ls", "-q", "--filter", f"label={self.label}", check=False).split():
-            docker("volume", "rm", "-f", volume, check=False)
-        for network in docker("network", "ls", "-q", "--filter", f"label={self.label}", check=False).split():
-            docker("network", "rm", network, check=False)
+        _remove(self.label)
 
     def volume(self, name):
         full = f"br-{self.id}-{name}"
-        docker("volume", "create", "--label", self.label, full)
+        docker("volume", "create", *self.labels, full)
         return full
 
-    def _create(self, name, command, *, network, env, mounts, limits, extra=()):
+    def _create(self, name, command, *, seconds, network, env, mounts, limits, extra=()):
+        # We stop the container at its limit. If we are killed first, it stops itself.
+        command = ["timeout", "-k", "10", str(math.ceil(seconds) + GRACE_SECONDS), *command]
         args = [
-            "create", "--name", f"br-{self.id}-{name}", "--label", self.label,
+            "create", "--name", f"br-{self.id}-{name}", *self.labels,
             "--runtime", RUNTIME, "--network", network, "--hostname", "sandbox",
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
             "--memory", f"{limits.memory_mb}m", "--memory-swap", f"{limits.memory_mb}m",
@@ -122,7 +169,7 @@ class Session:
         """A network whose only other member is a read-only PyPI mirror. Yields (network, url)."""
         network = f"br-{self.id}"
         # "isolated" keeps the host itself off this network.
-        docker("network", "create", "--internal", "--label", self.label,
+        docker("network", "create", "--internal", *self.labels,
                "-o", "com.docker.network.bridge.gateway_mode_ipv4=isolated", network)
         command = ["python", "-I", "/opt/blast-radius/package_mirror.py"]
         mounts = []
@@ -136,13 +183,20 @@ class Session:
                 hosts += ["--add-host", f"{host}:{socket.gethostbyname(host)}"]
             except OSError as exc:
                 raise SandboxError(f"could not look up {host}: {exc}") from exc
-        container = self._create("mirror", command, network="bridge", env={}, mounts=mounts,
-                                 limits=self.limits, extra=hosts)
+        container = self._create("mirror", command, seconds=2 * self.limits.prepare_seconds, network="bridge",
+                                 env={}, mounts=mounts, limits=self.limits, extra=hosts)
         docker("network", "connect", network, container)
         docker("start", container)
-        for _ in range(60):
-            if "ready" in docker("logs", container):
+        for _ in range(240):
+            said = docker("logs", container)
+            if "ready" in said:
                 break
+            if "certificate" in said:
+                raise SandboxError(
+                    "PyPI's certificate is not trusted inside the sandbox. This network probably inspects TLS: "
+                    "set BLAST_RADIUS_CA_BUNDLE to the file with its CA certificate")
+            if "unreachable" in said:
+                raise SandboxError(f"the package mirror cannot reach PyPI: {said.splitlines()[-1]}")
             time.sleep(0.5)
         else:
             raise SandboxError("the package mirror did not start")
@@ -154,11 +208,15 @@ class Session:
             docker("rm", "-f", container, check=False)
             docker("network", "rm", network, check=False)
 
-    def run(self, name, command, *, seconds, network="none", env=None, mounts=(), outputs=()):
-        """Run untrusted code to completion, a limit, or a timeout."""
+    def run(self, name, command, *, seconds, network="none", env=None, mounts=(), outputs=(),
+            folder=None):
+        """Run untrusted code to completion, a limit, or a timeout.
+
+        Files named in `outputs`, and any in `folder`, are read back from /out.
+        """
         out = self.volume(f"{name}-out")
         container = self._create(
-            name, command, network=network, env=env or {}, limits=self.limits,
+            name, command, seconds=seconds, network=network, env=env or {}, limits=self.limits,
             mounts=[*mounts, f"type=volume,src={out},dst=/out",
                     f"type=bind,src={self.input_dir},dst=/input,readonly"])
         started = time.monotonic()
@@ -176,7 +234,7 @@ class Session:
         copy = subprocess.Popen(["docker", "cp", f"{container}:/out", "-"],
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         with copy:
-            files = read_output_files(copy.stdout, set(outputs))
+            files = read_output_files(copy.stdout, set(outputs), folder)
             copy.kill()
         docker("rm", "-f", container)
         docker("volume", "rm", "-f", out)
