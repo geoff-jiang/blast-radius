@@ -1,28 +1,16 @@
 # blast-radius
 
-Find out whether a new version of a Python library breaks the projects that use
-it, before it is released.
+[![Test](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml/badge.svg)](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)
 
-It has two parts:
+Check whether a new version of a Python library breaks the projects that use it.
 
-- **[A skill for Claude](skills/check-release/SKILL.md).** Claude reads what
-  changed in the release, finds projects that use those parts, and confirms each
-  break. This is where the judgement is.
-- **A sandbox helper**, the `blast-radius` command. It installs one project with
-  the old and the new version of a library, changes nothing else, and runs the
-  project's tests or a script of yours on both. Strangers' code stays contained,
-  and the same results always get the same label. It calls no model.
+**TL;DR:** a Claude skill that runs real projects on the old and the new version, in
+a sandbox, and reports what broke. In a test on 40 projects, its sandbox helper caught
+all 17 known breaks with no false alarms ([details](#proof)).
 
-## What you need
+## Quick start
 
-- Linux, Python 3.11+ and Docker 28+. On a Mac or Windows, use a Linux virtual machine.
-- [gVisor](https://gvisor.dev/docs/user_guide/install/) registered with Docker
-  (`sudo runsc install`, then reload Docker). The helper refuses to run a
-  project without it, because the projects are strangers' code.
-- About 4 GB of memory and 10 GB of disk for each project tested at the same time.
-
-## Use it with Claude
-
+Needs Linux, Python 3.11+, Docker 28+ and [gVisor](https://gvisor.dev/docs/user_guide/install/).
 In Claude Code:
 
 ```
@@ -30,20 +18,61 @@ In Claude Code:
 /plugin install blast-radius@blast-radius
 ```
 
-Then ask, for example: "Check docstring_parser 1.0.0a1 against the projects that
-use it." The plugin includes the helper, so it installs nothing else.
+Then ask: "Check qrcode 9.0rc3 against the projects that use it."
 
-For other agents that support [Agent Skills](https://agentskills.io), copy
-`skills/check-release/` to where they look for skills, and install the helper as below.
+## At a glance
 
-A check of about 12 projects takes about an hour and uses Claude the whole time.
-Claude drafts messages to maintainers if you ask, but posts nothing.
+| | |
+|---|---|
+| **You give it** | A library and a version, released or not |
+| **It does** | Finds about 12 projects, runs each on both versions, traces each break to its cause |
+| **You get** | A report: what broke, why, a small example, and what was not tested |
+| **Takes** | About an hour, using Claude the whole time |
+| **Posts anything?** | No. It drafts a message to a maintainer if you ask |
+| **Can it miss a break?** | Yes. "Nothing found" is not proof that a release is safe |
 
-**What to expect.** Read the report before you act on it. Claude chooses which
-projects to test, so it can miss breaks, and two runs may not find the same ones.
-It picks projects that are likely to break, so the share that broke is not a rate.
+## Proof
 
-## Use the helper by itself
+| Test | Result |
+|---|---|
+| 17 projects known to have broken on httpx 0.28.0, click 8.2.0 or werkzeug 3.0.0 | 17 caught |
+| 21 projects with no known break on those releases or packaging 25.0 | 0 false alarms |
+| 2 projects that do not allow the new version | 2 reported as "could not test" |
+| qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
+| This repository's own tests | 155, of which 11 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+
+The first three rows measure the sandbox helper on projects chosen in advance, not
+how well Claude chooses projects. They were run on the helper's first version, and
+the current version gives the saved results the same labels. Claude picks projects
+that are likely to break, so the share that broke is not a rate.
+
+---
+
+## Technical details
+
+### Requirements
+
+- Linux, Python 3.11+ and Docker 28+. On a Mac or Windows, use a Linux virtual machine.
+- [gVisor](https://gvisor.dev/docs/user_guide/install/) registered with Docker
+  (`sudo runsc install`, then reload Docker). The helper refuses to run a
+  project without it, because the projects are strangers' code.
+- About 4 GB of memory and 10 GB of disk for each project tested at the same time.
+
+### The two parts
+
+- **[A skill for Claude](skills/check-release/SKILL.md).** Claude reads what
+  changed in the release, finds projects that use those parts, and confirms each
+  break. This is where the judgement is.
+- **A sandbox helper**, the `blast-radius` command. It installs one project with
+  the old and the new version of a library, changes nothing else, and runs the
+  project's tests or a script of yours on both. The same results always get the
+  same label. It calls no model.
+
+The Claude Code plugin includes both. For other agents that support
+[Agent Skills](https://agentskills.io), copy `skills/check-release/` to where
+they look for skills, and install the helper as below.
+
+### Use the helper by itself
 
 ```sh
 pipx install git+https://github.com/geoff-jiang/blast-radius@v0.2.0    # or pip, in a virtual environment
@@ -72,7 +101,7 @@ The [helper reference](skills/check-release/references/helper.md) has every fiel
 label and result file. If your network inspects TLS, pass `--ca-bundle FILE` or
 set `BLAST_RADIUS_CA_BUNDLE`.
 
-## How the two sides stay the same
+### How the two sides stay the same
 
 - The old side is resolved first. The new side starts from those exact versions
   and changes one only if the new library requires it. Every difference is listed
@@ -80,7 +109,7 @@ set `BLAST_RADIUS_CA_BUNDLE`.
 - Both use the same image, Python, paths, environment variables, limits and date cutoff.
 - Each test run gets a fresh container and an untouched copy of the source.
 
-## How strangers' code is contained
+### How strangers' code is contained
 
 - All of it, including build steps, runs under gVisor as an unprivileged user
   with no capabilities and with limits on memory, processes and time.
@@ -103,7 +132,7 @@ quota for each run.
 
 See [SECURITY.md](SECURITY.md) to report a way out of the sandbox.
 
-## Develop
+### Develop
 
 ```sh
 git clone https://github.com/geoff-jiang/blast-radius && cd blast-radius
