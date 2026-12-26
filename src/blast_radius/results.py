@@ -38,17 +38,6 @@ def _test_id(case):
     return f"{case.get('classname', '')}::{case.get('name', '')}"
 
 
-def parse_tracebacks(data):
-    """Map the id of each failed test in a pytest report to its traceback."""
-    root = _read_xml(data)
-    found = {}
-    for case in root.iter("testcase") if root is not None else ():
-        for child in case:
-            if child.tag in ("failure", "error"):
-                found.setdefault(_test_id(case), child.text or "")
-    return found
-
-
 def parse_junit(data):
     """Return [{id, outcome, seconds, message}], or None if it is not a usable report."""
     root = _read_xml(data)

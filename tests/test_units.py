@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 import blast_radius
+from blast_radius.cli import explain_script
 from blast_radius.labels import ADDRESS
 from blast_radius.results import (count_outcomes, environment_changes, parse_freeze, parse_junit,
                                   read_output_files)
@@ -160,3 +161,31 @@ def test_other(): pass
     assert ids("-p", "blast_radius_recheck") == chosen
     wanted.write_text(json.dumps(["::tests.test_broken"]))
     assert ids("-p", "blast_radius_recheck") == {"::tests.test_broken"}
+
+
+def script_result(old=0, new=0, status="completed", changes=("lib",)):
+    return {
+        "spec": {"library": "lib"},
+        "environment_changes": {name: {} for name in changes},
+        "sides": {side: {"prepare": {"status": "ok"}, "script": [{"status": status, "exit_code": code}]}
+                  for side, code in (("old", old), ("new", new))},
+    }
+
+
+@pytest.mark.parametrize("result, old, new, answer", [
+    (script_result(), ["a"], ["a"], "SAME"),
+    (script_result(), ["a"], ["b"], "DIFFERENT"),
+    (script_result(new=1), ["a"], ["error"], "DIFFERENT"),
+    (script_result(), ["a", "b"], ["a", "a"], "UNSTEADY"),
+    (script_result(old=1, new=1), ["error"], ["error"], "COULDN'T COMPARE"),
+    (script_result(status="timeout"), ["a"], ["a"], "COULDN'T COMPARE"),
+    (script_result(), ["a"], [], "COULDN'T RUN"),
+])
+def test_script_answers(result, old, new, answer):
+    assert explain_script(result, {"old": old, "new": new}).startswith(answer + ":")
+
+
+def test_script_answer_shows_the_difference_safely():
+    text = explain_script(script_result(changes=("lib", "other")), {"old": ["same\nhelp"], "new": ["same\n\x1b[2J"]})
+    assert "-help" in text and "+?[2J" in text and "\x1b" not in text
+    assert "Other packages changed too: other" in text

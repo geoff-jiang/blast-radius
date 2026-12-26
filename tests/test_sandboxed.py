@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 
 from blast_radius import doctor
+from blast_radius.cli import explain_script
 from blast_radius.labels import label_directory
-from blast_radius.runner import compare
+from blast_radius.runner import compare, compare_script
 from blast_radius.sandbox import SandboxError, docker, require_gvisor
 from blast_radius.spec import load_spec
 
@@ -110,6 +111,14 @@ def test_finished_run_that_never_exits_is_stopped(tmp_path):
         assert run["status"] == "completed" and run["lingered"] and run["exit_code"] is None
         assert run["seconds"] < 120
         assert outcomes(out, side) == {"test_welcome": "passed"}
+
+
+def test_script_shows_what_differs(tmp_path):
+    out, result, outputs = compare_script(load_spec(TOY / "breaks.json"), TOY / "try_it.py", tmp_path, repeats=2, ca_bundle=CA)
+    assert outputs["old"] == ["['greet', 'shout']\nHello, Ada!\nexit code 0\n"] * 2
+    assert outputs["new"] == ["['greet']\nHello, Ada!\nexit code 0\n"] * 2
+    assert explain_script(result, outputs).startswith("DIFFERENT")
+    assert "shout" in (out / "old" / "script" / "1" / "output.log").read_text()
 
 
 def test_isolation_holds_and_nothing_is_left_behind():

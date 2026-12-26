@@ -2,9 +2,26 @@
 
 Test a Python release on the projects that use it.
 
-It takes one library, an old and a new version, and
-one project that depends on it. It runs the project's own tests against both
-versions, changing nothing else, saves the raw results, and labels what it saw.
+It has two parts:
+
+- **[Instructions for Claude](skills/check-release/SKILL.md)**, as a skill. Claude
+  reads what changed in the release, finds projects that use those parts, and
+  confirms each break. This is where the judgement is.
+- **A sandbox helper**, the `blast-radius` command. It installs one project with
+  the old and the new version of a library, changing nothing else, and runs the
+  project's tests or a script of yours on both. Strangers' code stays contained,
+  and the same results always get the same label. It calls no model.
+
+You can also use the helper by itself.
+
+## Use it with Claude
+
+Add `skills/check-release/` to your skills (for Claude Code, copy it to
+`~/.claude/skills/`), then ask for example: "Check docstring_parser 1.0.0a1
+against the projects that use it."
+
+Tests alone miss breaks that raise no error, so the instructions also have
+Claude use each project the way its users do and compare the output.
 
 ## Set up
 
@@ -113,47 +130,36 @@ them in `rechecked` and each side has a `rechecks` list in the same form as
 `runs`. In `verdict.json`, `rechecks` counts them, and a test that broke only as
 part of the whole suite has `"only_in_full_suite": true`.
 
-## Report on a release
+## Compare behavior that tests do not cover
 
 ```sh
-blast-radius report results/ --out report/
+blast-radius script examples/toy/breaks.json examples/toy/try_it.py
 ```
 
-This turns the saved results for one release into `report.md`, for its
-maintainer, and `report.json`, with the same facts as data. Pass results
-directories or a directory that contains them. If a project was tested more than
-once, the latest run counts. No model is called.
+This installs both sides in the same way, runs your Python script five times on
+each, with no network, and compares what it printed and its exit code:
 
-Failures with the same cause are grouped across projects, using the error
-message. The traceback then says where each one happened:
-
-| Where | Meaning |
+| Answer | Meaning |
 |---|---|
-| Its own code | The project's code called the library, or raised the error |
-| Through another package | A different package that uses the library failed, such as a mocking tool |
-| Its tests | A test, doc or example used something the library no longer accepts |
-| Can't tell | A test's own check failed, no traceback was saved, or the tests stopped before trying the project's code |
+| `SAME` | Both versions gave the same output every time |
+| `DIFFERENT` | Each version was consistent, and they disagree. The difference is shown |
+| `UNSTEADY` | The output changes between runs of one version, so print less |
+| `COULDN'T COMPARE`, `COULDN'T RUN` | The script fails on the old version or did not finish, or a side could not be installed |
 
-A project counts under its own code if any failure happened there. It counts as
-failing only in its tests if that is true of every failure. Tracebacks come from
-pytest, so other test commands always give "can't tell".
+The output is saved in `old/script/<n>/output.log` and `new/script/<n>/output.log`.
+A `script` run has no `verdict.json`.
 
-If the library's import name differs from its package name, pass `--module`.
+## Confirm a cause
 
-Explanations can be written separately and added with `--explanations FILE`:
+Undo one change in a copy of the new version's source, and give that copy as
+`library.new`:
 
 ```json
-{
-  "release": "httpx 0.28.0",
-  "written_by": "Claude",
-  "ai": true,
-  "explanations": {"argument-proxies": "Markdown text"}
-}
+"library": {"name": "werkzeug", "old": "2.3.7", "new": {"path": "werkzeug-patched"}}
 ```
 
-The keys are the cause ids in `report.json`. The report names the author, says
-if it is an AI, and rejects a file written for another release or an unknown
-cause. The text is included as it is, so only use files you trust.
+If the break goes away, that change caused it. Set `exclude_newer` to the value
+in the first run's `result.json`, so that every other package stays the same.
 
 ## How the two sides stay the same
 
