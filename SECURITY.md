@@ -1,0 +1,26 @@
+# Security
+
+Blast Radius runs strangers' code on purpose, so a way out of its sandbox is the
+most serious bug it can have.
+
+## Report a problem
+
+Use [private vulnerability reporting](https://github.com/geoff-jiang/blast-radius/security/advisories/new),
+not a public issue. Say what the code could reach, and include the smallest
+project or script that shows it. Only the latest version gets fixes.
+
+## What the sandbox promises
+
+The [README](README.md#how-strangers-code-is-contained) lists the rules and
+their known limits. `blast-radius doctor` checks them on your machine by running
+hostile code. In short, a tested project should not be able to read your files,
+credentials or environment, reach your network or the internet while its tests
+run, or become root.
+
+It does not promise that:
+
+- the results are honest: a malicious project can fake its own test report.
+- gVisor, Docker or the Linux kernel have no bugs. For code that you have reason
+  to distrust, use a machine that you can throw away.
+- Claude follows every instruction in the skill. The helper enforces the sandbox,
+  but Claude can also run other commands, so keep its permission prompts on.

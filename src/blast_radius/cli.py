@@ -2,6 +2,7 @@ import argparse
 import difflib
 import os
 import sys
+from importlib.metadata import version
 
 from . import doctor, labels
 from .runner import compare, compare_script, normalize
@@ -98,6 +99,7 @@ def show(message):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="blast-radius", description="Run a project's tests against two versions of a library it uses.")
+    parser.add_argument("--version", action="version", version=version("blast-radius"))
     parser.add_argument("--ca-bundle", default=os.environ.get("BLAST_RADIUS_CA_BUNDLE"),
                         help="extra CA file for the package mirror, if this machine's network inspects TLS")
     commands = parser.add_subparsers(dest="command", required=True)

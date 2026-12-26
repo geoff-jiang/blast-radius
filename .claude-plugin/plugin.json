@@ -1,0 +1,21 @@
+{
+  "name": "blast-radius",
+  "displayName": "Blast Radius",
+  "version": "0.2.0",
+  "description": "Check whether a new version of a Python library breaks the projects that use it, by running their code on both versions in a sandbox",
+  "author": {
+    "name": "Blast Radius",
+    "url": "https://github.com/geoff-jiang/blast-radius"
+  },
+  "homepage": "https://github.com/geoff-jiang/blast-radius#readme",
+  "repository": "https://github.com/geoff-jiang/blast-radius",
+  "license": "MIT",
+  "keywords": [
+    "python",
+    "pypi",
+    "dependencies",
+    "compatibility",
+    "testing",
+    "sandbox"
+  ]
+}
