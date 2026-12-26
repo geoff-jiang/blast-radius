@@ -39,7 +39,7 @@ Then ask: "Check qrcode 9.0rc3 against the projects that use it."
 | 21 projects with no known break on those releases or packaging 25.0 | 0 false alarms |
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 155, of which 11 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| This repository's own tests | 156, of which 11 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
 The first three rows measure the sandbox helper on projects chosen in advance, not
 how well Claude chooses projects. They were run on the helper's first version, and
