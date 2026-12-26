@@ -81,13 +81,14 @@ def test_junit_ignores_a_made_up_encoding():
 def test_output_folder_takes_only_plain_names():
     stream = io.BytesIO()
     with tarfile.open(fileobj=stream, mode="w") as tar:
-        for name in ("out/files/a.svg", "out/files/../b", "out/files/c/d e", "out/files/\x1b[2J", "out/stdout"):
+        for name in ("out/files/a.svg", "out/files/../b", "out/files/c/d e", "out/files/\x1b[2J",
+                     "out/files/CLAUDE.md", "out/files/a/agents.override.md", "out/stdout"):
             info = tarfile.TarInfo(name)
             info.size = 1
             tar.addfile(info, io.BytesIO(b"x"))
     stream.seek(0)
     assert read_output_files(stream, {"stdout"}, "files") == (
-        {"files/a.svg": b"x", "files/c/d e": b"x", "stdout": b"x"}, ["../b", "\x1b[2J"])
+        {"files/a.svg": b"x", "files/c/d e": b"x", "stdout": b"x"}, ["../b", "\x1b[2J", "CLAUDE.md", "a/agents.override.md"])
 
 
 def test_output_files_ignore_links_and_strangers():

@@ -120,7 +120,8 @@ version, such as a PDF with a time in it, are named and not compared.
 Each run is saved in `<side>/script/<n>/` as `stdout.log`, `stderr.log` and
 `files/`. A run can print up to 16 MB and keep up to 200 files, at most 64 MB each
 and 128 MB in total. Names may hold ASCII letters, digits, spaces and `._+-`. Any
-other file is named as not compared, and then the answer is never `SAME`.
+other file, and any that a coding agent would load as instructions, such as
+`CLAUDE.md`, is named as not compared, and then the answer is never `SAME`.
 
 The files were written by strangers' code, so do not run them or open them in a
 program that would. A `script` run has no `verdict.json`.

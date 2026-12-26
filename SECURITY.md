@@ -9,6 +9,26 @@ Use [private vulnerability reporting](https://github.com/geoff-jiang/blast-radiu
 not a public issue. Say what the code could reach, and include the smallest
 project or script that shows it. Only the latest version gets fixes.
 
+## What you install
+
+- The plugin is this repository and nothing more: one skill, its reference page
+  and the helper's Python source. It has no hooks, no MCP servers and no
+  background programs, and it asks for no permission in advance. A test in
+  `tests/test_release.py` fails if that changes.
+- The helper has no dependencies and runs from the plugin's own folder. On first
+  use it downloads `uv`, checked against a checksum in the source, and the
+  official `python` image from Docker Hub, which is trusted by name.
+- It sends nothing about you anywhere. It reads package lists and files from
+  PyPI, GitHub and hugovk.dev.
+
+## Text from strangers
+
+Claude reads changelogs, source and test output that strangers wrote, and some of
+it could be written to steer Claude. The skill tells Claude to treat it as data,
+to unpack it outside your project, and to delete files that Claude Code would load
+as instructions. The helper refuses to save such files. None of this is certain to
+work, so keep Claude's permission prompts on, and read a command before you allow it.
+
 ## What the sandbox promises
 
 The [README](README.md#how-strangers-code-is-contained) lists the rules and

@@ -15,6 +15,13 @@ MAX_FOLDER_BYTES = 128 * 1024 * 1024
 # Each part starts with a letter or digit, so a name cannot lead outside its folder.
 SAFE_NAME = re.compile(r"([A-Za-z0-9][A-Za-z0-9 ._+-]{0,99}/){0,8}[A-Za-z0-9][A-Za-z0-9 ._+-]{0,99}")
 
+# Coding agents load files with these names as instructions, from any folder they read in.
+AGENT_INSTRUCTIONS = re.compile(r"(claude|agents|gemini|copilot-instructions|skill)(\..*)?\.md", re.IGNORECASE)
+
+
+def _may_keep(name):
+    return SAFE_NAME.fullmatch(name) and not any(AGENT_INSTRUCTIONS.fullmatch(part) for part in name.split("/"))
+
 
 def read_output_files(stream, wanted, folder=None):
     """Pick regular files out of a `docker cp out -` tar stream.
@@ -37,7 +44,7 @@ def read_output_files(stream, wanted, folder=None):
                 elif in_folder and not member.isdir():
                     if member.isreg() and member.size <= MAX_FILE and taken < MAX_FOLDER_FILES \
                             and size + member.size <= MAX_FOLDER_BYTES \
-                            and SAFE_NAME.fullmatch(name.removeprefix(folder + "/")):
+                            and _may_keep(name.removeprefix(folder + "/")):
                         found[name] = tar.extractfile(member).read()
                         taken, size = taken + 1, size + member.size
                     elif len(skipped) < MAX_FOLDER_FILES:
