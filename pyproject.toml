@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blast-radius"
+version = "0.1.0"
+description = "Test a Python release on the projects that use it"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+blast-radius = "blast_radius.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+blast_radius = ["container/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: needs Docker with gVisor, and network access to PyPI"]

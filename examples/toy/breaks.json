@@ -1,0 +1,4 @@
+{
+  "library": {"name": "br-toylib", "old": {"path": "library-1.0"}, "new": {"path": "library-2.0"}},
+  "dependent": {"name": "breaks", "source": {"path": "breaks"}, "extras": ["test"]}
+}

@@ -1,0 +1,10 @@
+{
+  "library": {"name": "werkzeug", "old": "2.3.7", "new": "3.0.0"},
+  "python": "3.11",
+  "dependent": {
+    "name": "flask-login",
+    "source": {"pypi": "Flask-Login", "version": "0.6.2"},
+    "extra_requirements": ["pytest", "blinker", "asgiref", "semantic-version", "flask"],
+    "test_command": ["python", "-m", "pytest", "-W", "default"]
+  }
+}

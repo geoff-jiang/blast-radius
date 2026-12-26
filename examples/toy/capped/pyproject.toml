@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capped"
+version = "0.1"
+dependencies = ["br-toylib<2"]
+
+[project.optional-dependencies]
+test = ["pytest"]

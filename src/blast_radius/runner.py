@@ -1,0 +1,223 @@
+"""Run one dependent's tests against two versions of one library.
+
+This records what happened on each side. What it means is decided in labels.py;
+the only thing asked of it here is whether another run is worth making.
+"""
+import json
+import re
+import tempfile
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import labels, sources
+from .results import count_outcomes, environment_changes, parse_freeze, parse_junit
+from .sandbox import RUNTIME, SandboxError, Session, build_image, docker, require_gvisor
+
+SCHEMA_VERSION = 1
+SIDES = ("old", "new")
+# The same on both sides, so that neither time zone nor hash order can differ.
+FIXED_ENV = {"PYTHONHASHSEED": "0", "TZ": "UTC", "LANG": "C.UTF-8"}
+RECHECK_PLUGIN = "blast_radius_recheck"
+
+
+def normalize(name):
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def test_argv(command, recheck=False):
+    """Ask pytest for a machine-readable report; leave other commands alone.
+
+    By default one test file that cannot be loaded stops pytest from running any
+    of the others, which would hide everything else there is to compare.
+    """
+    if "pytest" in command:
+        at = command.index("pytest") + 1
+        ours = ["--junitxml=/out/junit.xml", "--continue-on-collection-errors"]
+        if recheck:
+            ours += ["-p", RECHECK_PLUGIN]
+        return [*command[:at], *ours, *command[at:]]
+    return list(command)
+
+
+def compare(spec, out_root, repeats=1, ca_bundle=None, progress=lambda message: None, confirm=0):
+    """Test each side `repeats` times, then up to `confirm` times while they disagree.
+
+    Only the tests that disagree are repeated. The whole suite is repeated when
+    that cannot settle it, for example because a test fails only after others.
+    """
+    require_gvisor()
+    started = datetime.now(timezone.utc)
+    run_id = f"{started:%Y%m%dT%H%M%SZ}-{normalize(spec.library)}-{normalize(spec.dependent)}-{uuid.uuid4().hex[:6]}"
+    out = Path(out_root) / run_id
+    out.mkdir(parents=True)
+    result = {
+        "schema_version": SCHEMA_VERSION,
+        "run_id": run_id,
+        "started": started.isoformat(timespec="seconds"),
+        "spec": spec.to_dict(),
+        "sides": {},
+    }
+
+    with tempfile.TemporaryDirectory(prefix="blast-radius-") as tmp:
+        input_dir = Path(tmp)
+        input_dir.chmod(0o755)
+        progress("fetching source")
+        archive, archive_sha = sources.fetch_dependent(spec.source, input_dir)
+        pins = {side: sources.library_requirement(spec.library, getattr(spec, side), input_dir / side)
+                for side in SIDES}
+        for path in input_dir.rglob("*"):
+            path.chmod(0o755 if path.is_dir() else 0o644)
+        cutoff = spec.exclude_newer or (
+            sources.just_after_releases(spec.library, [spec.old, spec.new])
+            if isinstance(spec.old, str) and isinstance(spec.new, str) else sources.now())
+
+        progress("building the sandbox image")
+        image = build_image(spec.python)
+        result["inputs"] = {
+            "exclude_newer": cutoff,
+            "dependent_sha256": archive_sha,
+            "library_sha256": {side: pins[side][1] for side in SIDES},
+        }
+        result["sandbox"] = {
+            "image": docker("image", "inspect", "-f", "{{.Id}}", image),
+            "runtime": RUNTIME,
+            "uv": sources.UV_VERSION,
+        }
+
+        with Session(image, spec.limits, input_dir, ca_bundle) as session:
+            cache = session.volume("cache")
+            volumes, locks, frozen = {}, {}, {}
+            with session.package_mirror() as (network, mirror):
+                for side in SIDES:
+                    if side == "new" and "old" not in frozen:
+                        result["sides"]["new"] = {"prepare": {"status": "skipped"}, "runs": []}
+                        break
+                    progress(f"{side}: installing")
+                    job = {
+                        "archive": archive,
+                        "library": spec.library,
+                        "library_requirement": pins[side][0],
+                        "extras": spec.extras, "groups": spec.groups,
+                        "requirements_files": spec.requirements_files,
+                        "extra_requirements": spec.extra_requirements,
+                        "install": spec.install,
+                        "exclude_newer": cutoff,
+                        "seed_lock": locks.get("old"),
+                    }
+                    (input_dir / "job.json").write_text(json.dumps(job))
+                    (input_dir / "job.json").chmod(0o644)
+                    volumes[side] = (session.volume(f"{side}-venv"), session.volume(f"{side}-src"))
+                    prepared, files = prepare(session, spec, side, volumes[side], cache, network, mirror)
+                    save(out / side, "prepare.log", files.pop("log"))
+                    for name, data in files.items():
+                        save(out / side, name, data)
+                    result["sides"][side] = {"prepare": prepared, "runs": []}
+                    if prepared["status"] == "ok":
+                        locks[side] = files["lock.txt"].decode(errors="replace")
+                        frozen[side] = parse_freeze(files["freeze.txt"].decode(errors="replace"))
+
+            if len(frozen) == 2:
+                result["environment_changes"] = environment_changes(frozen["old"], frozen["new"])
+            # The old side is still worth testing when the new one cannot be
+            # installed: it shows whether this dependent has a clean baseline.
+            total = max(repeats, confirm)
+
+            def verdict():
+                return labels.label(result, labels.load_tests(out, result))
+
+            def test_both(number, of, kind="runs"):
+                for side in frozen:
+                    what = "testing" if kind == "runs" else "repeating the tests that disagree"
+                    progress(f"{side}: {what} ({number} of {of})")
+                    result["sides"][side].setdefault(kind, []).append(
+                        run_tests(session, spec, side, number, volumes[side], out / side, kind))
+
+            for number in range(1, repeats + 1):
+                test_both(number, repeats)
+            settled = False
+            if total > repeats and "pytest" in spec.test_command and labels.needs_rerun(verdict()):
+                names = labels.names_to_recheck(result, labels.load_tests(out, result))
+                if names:
+                    result["rechecked"] = names
+                    (input_dir / "recheck.json").write_text(json.dumps(names))
+                    (input_dir / "recheck.json").chmod(0o644)
+                    for number in range(1, total - repeats + 1):
+                        test_both(number, total - repeats, "rechecks")
+                        if not labels.rechecks_usable(result, labels.load_tests(out, result)) \
+                                or not labels.needs_rerun(verdict()):
+                            break
+                    settled = labels.settled_by_rechecks(result, labels.load_tests(out, result))
+            if not settled:
+                for number in range(repeats + 1, total + 1):
+                    if not labels.needs_rerun(verdict()):
+                        break
+                    test_both(number, total)
+
+    result["finished"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    save(out, "result.json", json.dumps(result, indent=2).encode() + b"\n")
+    return out, result
+
+
+def save(directory, name, data):
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / name).write_bytes(data)
+
+
+def prepare(session, spec, side, volumes, cache, network, mirror):
+    venv, src = volumes
+    done = session.run(
+        f"{side}-prepare", ["python", "-I", "/opt/blast-radius/prepare.py"],
+        seconds=spec.limits.prepare_seconds, network=network,
+        env={**FIXED_ENV, **spec.env,
+             "UV_DEFAULT_INDEX": f"{mirror}/simple/", "PIP_INDEX_URL": f"{mirror}/simple/",
+             "PIP_TRUSTED_HOST": mirror.split("//")[1], "UV_CACHE_DIR": "/cache",
+             "UV_PYTHON_DOWNLOADS": "never", "UV_NO_PROGRESS": "1"},
+        mounts=[f"type=volume,src={venv},dst=/venv", f"type=volume,src={src},dst=/work/src",
+                f"type=volume,src={cache},dst=/cache"],
+        outputs=["prepare.json", "lock.txt", "freeze.txt"])
+    files = {"log": done.log, **done.files}
+    prepared = {"status": done.status, "seconds": done.seconds}
+    if done.status == "completed":
+        try:
+            report = json.loads(files.pop("prepare.json"))
+            prepared.update(status=str(report["status"]), stage_seconds=report["stage_seconds"],
+                            library_version=report.get("library_version"))
+        except (KeyError, TypeError, ValueError):
+            prepared["status"] = "install_failed"
+    files.pop("prepare.json", None)
+    if prepared["status"] == "ok" and not {"lock.txt", "freeze.txt"} <= files.keys():
+        prepared["status"] = "install_failed"
+    return prepared, files
+
+
+def run_tests(session, spec, side, number, volumes, out, kind="runs"):
+    """Run the whole suite, or for kind "rechecks" only the tests named in recheck.json."""
+    venv, src = volumes
+    recheck = kind == "rechecks"
+    env = {**FIXED_ENV, **spec.env, "PATH": "/venv/bin:/usr/local/bin:/usr/bin:/bin", "VIRTUAL_ENV": "/venv"}
+    if recheck:
+        env["PYTHONPATH"] = ":".join(filter(None, [env.get("PYTHONPATH"), "/opt/blast-radius/plugin"]))
+    done = session.run(
+        f"{side}-{'recheck' if recheck else 'test'}-{number}",
+        ["/usr/local/bin/python", "-I", "/opt/blast-radius/run_tests.py", *test_argv(spec.test_command, recheck)],
+        seconds=spec.limits.test_seconds,
+        env=env,
+        mounts=[f"type=volume,src={venv},dst=/venv,readonly", f"type=volume,src={src},dst=/template,readonly"],
+        outputs=["junit.xml"])
+    where = out / kind / str(number)
+    save(where, "output.log", done.log)
+    run = {"status": done.status, "exit_code": done.exit_code, "seconds": done.seconds, "counts": None}
+    if done.exit_code == 98 and done.files:  # finished, but never exited by itself
+        run["exit_code"], run["lingered"] = None, True
+    if done.exit_code == 97 and not done.files:
+        raise SandboxError("could not copy the prepared source into the test sandbox")
+    if "junit.xml" in done.files:
+        save(where, "junit.xml", done.files["junit.xml"])
+        tests = parse_junit(done.files["junit.xml"])
+        if tests is not None:
+            save(where, "tests.json", json.dumps(tests, indent=1).encode() + b"\n")
+            run["counts"] = count_outcomes(tests)
+    if run["status"] == "completed" and run["counts"] is None:
+        run["status"] = "no_report"
+    return run
