@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an icon, a privacy page, and a list in the README of what the plugin
+  runs, sends and fetches.
 - Fixed the example in the README and the helper reference, which left out test
   packages that Flask-Login needs and so ended in `could_not_test`.
 

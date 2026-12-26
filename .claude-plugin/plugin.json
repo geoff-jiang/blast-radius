@@ -9,6 +9,9 @@
   },
   "homepage": "https://github.com/geoff-jiang/blast-radius#readme",
   "repository": "https://github.com/geoff-jiang/blast-radius",
+  "documentationUrl": "https://github.com/geoff-jiang/blast-radius#readme",
+  "supportUrl": "https://github.com/geoff-jiang/blast-radius/issues",
+  "privacyPolicyUrl": "https://github.com/geoff-jiang/blast-radius/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "python",
