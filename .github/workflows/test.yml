@@ -1,0 +1,51 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  units:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . pytest
+      - run: pytest -m "not docker"
+
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install gVisor
+        run: |
+          cd "$(mktemp -d)"
+          url=https://storage.googleapis.com/gvisor/releases/release/latest/x86_64
+          curl -fsSO $url/gvisor.tar.bz2 -O $url/gvisor.tar.bz2.sha512
+          sha512sum -c gvisor.tar.bz2.sha512
+          tar xjf gvisor.tar.bz2
+          sudo cp -r runsc containerd-shim-runsc-v1 gvisor-bin /usr/local/bin/
+          sudo runsc install
+          sudo systemctl restart docker
+      - run: pip install -e . pytest
+      - name: Check the sandbox
+        run: blast-radius doctor
+      - name: Run the tests that need it
+        run: pytest -m docker

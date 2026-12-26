@@ -1,0 +1,15 @@
+{
+  "name": "blast-radius",
+  "description": "The Blast Radius plugin",
+  "owner": {
+    "name": "Blast Radius",
+    "url": "https://github.com/geoff-jiang/blast-radius"
+  },
+  "plugins": [
+    {
+      "name": "blast-radius",
+      "source": "./",
+      "description": "Check whether a new version of a Python library breaks the projects that use it, by running their code on both versions in a sandbox"
+    }
+  ]
+}

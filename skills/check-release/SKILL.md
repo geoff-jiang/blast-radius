@@ -1,6 +1,10 @@
 ---
 name: check-release
-description: Check whether a new or upcoming version of a Python library breaks the projects that use it, by running their code on the old and new version in a sandbox.
+description: Check whether a new or upcoming version of a Python library breaks the projects that use it, by running their code on the old and new version in a sandbox. Use when someone asks what a release, pre-release or release candidate will break downstream, or whether a Python library is safe to release or upgrade.
+license: MIT
+compatibility: Needs Linux, Python 3.11+, Docker 28+ with gVisor (runsc), and network access to PyPI, GitHub and Docker Hub.
+metadata:
+  version: "0.2.0"
 ---
 
 # Check a release against the projects that use it
@@ -31,9 +35,11 @@ Projects, their tests and their build scripts are strangers' code.
 ## 1. Set up the sandbox
 
 ```sh
-python3 -m venv ~/.blast-radius && ~/.blast-radius/bin/pip install git+https://github.com/geoff-jiang/blast-radius
+python3 -m venv ~/.blast-radius && ~/.blast-radius/bin/pip install git+https://github.com/geoff-jiang/blast-radius@v0.2.0
 ~/.blast-radius/bin/blast-radius doctor
 ```
+
+From here on, `blast-radius` means `~/.blast-radius/bin/blast-radius`.
 
 Every line from `doctor` must say `ok`. Do not go on until it does. It needs
 Linux, Python 3.11+, Docker 28+ and
@@ -65,8 +71,9 @@ version. Look especially for:
 
 ## 4. Compare the two versions
 
-Write one spec for each project. The fields are in the
-[README](https://github.com/geoff-jiang/blast-radius#describe-a-comparison).
+Write one spec for each project. The fields, labels and result files are in the
+[helper reference](references/helper.md). If that file is missing, read it
+[online](https://github.com/geoff-jiang/blast-radius/blob/v0.2.0/skills/check-release/references/helper.md).
 
 ```json
 {

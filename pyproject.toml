@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blast-radius"
-version = "0.1.0"
+version = "0.2.0"
 description = "Test a Python release on the projects that use it"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/geoff-jiang/blast-radius"
+Changelog = "https://github.com/geoff-jiang/blast-radius/blob/main/CHANGELOG.md"
 
 [project.scripts]
 blast-radius = "blast_radius.cli:main"
