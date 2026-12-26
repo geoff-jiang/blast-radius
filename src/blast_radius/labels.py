@@ -25,6 +25,10 @@ LABELS = (BROKE, FLAKY, ALREADY_FAILING, COULD_NOT_TEST, UNAFFECTED)
 
 BAD = {"failed", "error"}
 STOPPED = {"timeout": "ran out of time", "killed": "was killed, usually for running out of memory"}
+# What a test says when it needed the internet, which the sandbox does not have.
+NO_NETWORK = re.compile(
+    r"name resolution|Name or service not known|nodename nor servname|getaddrinfo failed|NameResolutionError|"
+    r"Network is unreachable|No address associated with hostname|Cannot connect to host|Could not resolve host", re.IGNORECASE)
 PYTEST_CRASH = "pytest::internal"  # how pytest reports its own crash
 ADDRESS = re.compile(r"\bat 0x[0-9a-fA-F]+")  # as Python prints them; other numbers mean something
 
@@ -81,6 +85,7 @@ def label(result, tests):
         "confirmed": len(old.runs) > 1 and len(new.runs) > 1,
         # If anything else moved too, the library may not be the direct cause.
         "other_packages_changed": other_packages(result),
+        "limits_ignored": spec.get("ignore_limits", False),
         "counts": {},
         "tests": {},
     }
@@ -92,6 +97,9 @@ def label(result, tests):
         verdict["confirmed"] = min(len(side.reports) + len(side.rechecks) for side in (old, new)) > 1
         verdict["counts"] = {kind: len(found) for kind, found in compared.items()}
         verdict["tests"] = {kind: found for kind, found in compared.items() if kind != "passing"}
+        # A project can catch the error and fail differently, so this is a lower bound.
+        verdict["needed_network"] = sum(
+            bool(NO_NETWORK.search(test["message"] or "")) for test in compared["already_failing"])
     return verdict
 
 

@@ -3,7 +3,7 @@ import os
 import signal
 import sys
 
-from . import __version__, dependents, doctor, labels
+from . import __version__, choose, dependents, doctor, labels
 from .behavior import FROM_PROJECT, explain_script, printable
 from .runner import compare, compare_script
 from .sandbox import SandboxError, clean
@@ -58,6 +58,11 @@ def explain(verdict, most=5):
              f"  {verdict['summary']}"]
     if verdict.get("detail"):
         lines.append(f"  {FROM_PROJECT} {first_line(verdict['detail'], 400)}")
+    if verdict.get("limits_ignored"):
+        lines.append("  This project's own version limits were ignored, so its users may not be able to get the new version yet.")
+    if verdict.get("needed_network"):
+        lines.append(f"  At least {verdict['needed_network']} of the tests that fail on both versions need the internet, "
+                     "which the sandbox does not have. What they cover was not checked.")
     if verdict["label"] == labels.BROKE:
         if not verdict["confirmed"]:
             lines.append("  Seen in one run only, so it could still be a flaky failure.")
@@ -120,6 +125,17 @@ def main(argv=None):
     find.add_argument("library", help="its name on PyPI")
     find.add_argument("--top", type=int, default=5000,
                       help="how many of the most downloaded packages to read, up to 15000 (default: 5000)")
+    pick = commands.add_parser(
+        "choose", help="work out what a release changed, and which popular projects to test because of it")
+    pick.add_argument("library", help="its name on PyPI")
+    pick.add_argument("--old", required=True, help="the version people have now")
+    pick.add_argument("--new", required=True, help="the new version, or the path of a local wheel, source archive or folder")
+    pick.add_argument("--new-version", help="the new version's number, if --new is a folder")
+    pick.add_argument("--top", type=int, default=5000,
+                      help="how many of the most downloaded packages to look through, up to 15000 (default: 5000)")
+    pick.add_argument("--add", action="append", default=[], metavar="NAME", help="also look at this PyPI package; can be repeated")
+    pick.add_argument("--count", type=int, default=12, help="how many projects to choose (default: 12)")
+    pick.add_argument("--out", default="plan", help="folder for plan.json and a draft spec for each project (default: plan)")
     commands.add_parser("clean", help="remove containers and files left by a run that was killed")
     args = parser.parse_args(argv)
 
@@ -132,10 +148,17 @@ def main(argv=None):
         if args.command == "clean":
             print(f"removed {clean()} leftover containers, volumes, networks and folders")
             return 0
+        if args.command == "choose":
+            plan = choose.make_plan(args.library, args.old, args.new, args.new_version, args.top, args.add,
+                                    args.count, args.out, args.ca_bundle, show)
+            print(choose.explain(plan))
+            print(f"Plan and draft specs: {args.out}")
+            return 0
         if args.command == "dependents":
             found, unread, total = dependents.find(args.library, args.top, show)
-            for rank, name, latest, requirements in found:
-                print(printable(f"{rank}  {name} {latest}  {' | '.join(requirements)}"))
+            for project in found:
+                print(printable(f"{project['rank']}  {project['name']} {project['version']}  "
+                                f"{' | '.join(project['requirements'])}"))
             print(f"{len(found)} of the {total} most downloaded packages depend on {args.library}"
                   + (f"; {unread} could not be read" if unread else ""))
             return 0

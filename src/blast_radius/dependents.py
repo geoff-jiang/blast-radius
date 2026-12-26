@@ -19,7 +19,7 @@ def requirements_on(library, requires_dist):
             if (match := REQUIREMENT.match(line)) and normalize(match[1]) == normalize(library)]
 
 
-def _fetch(url):
+def fetch_json(url):
     for last in (False, False, True):
         try:
             with _open(url) as reply:
@@ -29,28 +29,35 @@ def _fetch(url):
                 raise
 
 
+def look(library, name):
+    """What the latest version of one package says about itself, and about this library."""
+    release = fetch_json(f"https://pypi.org/pypi/{name}/json")
+    info = release["info"]
+    return {"name": name, "version": info["version"], "requirements": requirements_on(library, info["requires_dist"]),
+            "links": info.get("project_urls") or {}, "files": release["urls"]}
+
+
 def find(library, top, progress=lambda message: None):
-    """Return ([(rank, name, version, requirements)], number that could not be read, number tried)."""
+    """Return (the packages that depend on it, number that could not be read, number tried)."""
     try:
-        rows = _fetch(TOP_PACKAGES)["rows"][:top]
+        rows = fetch_json(TOP_PACKAGES)["rows"][:top]
     except (*UNREADABLE, KeyError) as exc:
         raise SourceError(f"could not read the list of popular packages: {exc!r}") from exc
     progress(f"reading the requirements of {len(rows)} packages")
 
-    def look(row):
+    def read(row):
         try:
-            info = _fetch(f"https://pypi.org/pypi/{row['project']}/json")["info"]
+            return look(library, row["project"])
         except (*UNREADABLE, KeyError):
             return None
-        return info["version"], requirements_on(library, info["requires_dist"])
 
     found, unread = [], 0
     with ThreadPoolExecutor(WORKERS) as pool:
-        for rank, (row, answer) in enumerate(zip(rows, pool.map(look, rows)), 1):
+        for rank, (row, answer) in enumerate(zip(rows, pool.map(read, rows)), 1):
             if rank % 1000 == 0:
                 progress(f"{rank} of {len(rows)} read, {len(found)} found")
             if answer is None:
                 unread += 1
-            elif answer[1]:
-                found.append((rank, row["project"], *answer))
+            elif answer["requirements"]:
+                found.append({"rank": rank, **answer})
     return found, unread, len(rows)

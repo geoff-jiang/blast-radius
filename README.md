@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml/badge.svg)](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)
 
-Check whether a new version of a Python library breaks the projects that use it.
+Before you release a Python library, find out whether it breaks the projects that use it.
 
 **TL;DR:** a Claude skill that runs real projects on the old and the new version, in
 a sandbox, and reports what broke. In a test on 40 projects, its sandbox helper caught
@@ -25,8 +25,8 @@ Then ask: "Check qrcode 9.0rc3 against the projects that use it."
 | | |
 |---|---|
 | **You give it** | A library and a version, released or not |
-| **It does** | Finds about 12 projects, runs each on both versions, traces each break to its cause |
-| **You get** | A report: what broke, why, a small example, and what was not tested |
+| **It does** | Works out what changed, picks about 12 projects that use it, runs each on both versions |
+| **You get** | Issues: yes, no or not sure. For each issue: whom it hits, the cause in your code, the proof and the next step |
 | **Takes** | About an hour, using Claude the whole time |
 | **Posts anything?** | No. It drafts a message to a maintainer if you ask |
 | **Can it miss a break?** | Yes. "Nothing found" is not proof that a release is safe |
@@ -38,13 +38,14 @@ Then ask: "Check qrcode 9.0rc3 against the projects that use it."
 | 17 projects known to have broken on httpx 0.28.0, click 8.2.0 or werkzeug 3.0.0 | 17 caught |
 | 21 projects with no known break on those releases or packaging 25.0 | 0 false alarms |
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
+| Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 156, of which 11 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| This repository's own tests | 197, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
-The first three rows measure the sandbox helper on projects chosen in advance, not
-how well Claude chooses projects. They were run on the helper's first version, and
-the current version gives the saved results the same labels. Claude picks projects
-that are likely to break, so the share that broke is not a rate.
+The first three rows measure the sandbox helper on projects chosen in advance, which
+were run on the helper's first version, and
+the current version gives the saved results the same labels. Projects are picked
+because they are likely to break, so the share that broke is not a rate.
 
 ---
 
@@ -60,12 +61,13 @@ that are likely to break, so the share that broke is not a rate.
 
 ### The two parts
 
-- **[A skill for Claude](skills/check-release/SKILL.md).** Claude reads what
-  changed in the release, finds projects that use those parts, and confirms each
-  break. This is where the judgement is.
+- **[A skill for Claude](skills/check-release/SKILL.md).** Claude uses each project
+  as its users do, traces each break to its cause, and says what to do about it. This
+  is where the judgement is.
 - **A sandbox helper**, the `blast-radius` command. It installs one project with
   the old and the new version of a library, changes nothing else, and runs the
-  project's tests or a script of yours on both. The same results always get the
+  project's tests or a script of yours on both. It also chooses the projects, from
+  what changed and who uses it. The same inputs always give the same choice and the
   same label. It calls no model.
 
 The Claude Code plugin includes both. For other agents that support
@@ -75,8 +77,9 @@ they look for skills, and install the helper as below.
 ### Use the helper by itself
 
 ```sh
-pipx install git+https://github.com/geoff-jiang/blast-radius@v0.2.0    # or pip, in a virtual environment
+pipx install git+https://github.com/geoff-jiang/blast-radius@v0.3.0    # or pip, in a virtual environment
 blast-radius doctor                     # run hostile code in the sandbox and check that it stays there
+blast-radius choose qrcode --old 8.2 --new 9.0rc3    # what changed, and which projects to test
 blast-radius dependents werkzeug        # list popular packages that use a library
 blast-radius run spec.json              # run a project's tests on both versions
 blast-radius script spec.json try.py    # run your script on both, and compare the output

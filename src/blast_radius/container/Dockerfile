@@ -2,7 +2,7 @@
 ARG PYTHON_VERSION
 FROM python:${PYTHON_VERSION}
 COPY uv /usr/local/bin/uv
-COPY prepare.py run_tests.py package_mirror.py probe.py /opt/blast-radius/
+COPY prepare.py run_tests.py package_mirror.py probe.py scan.py /opt/blast-radius/
 # In a directory of its own, because that directory goes on the tests' import path.
 COPY blast_radius_recheck.py /opt/blast-radius/plugin/
 # New volumes copy the ownership of the directory they are mounted over, which

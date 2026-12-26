@@ -103,6 +103,11 @@ def main():
         common = ["--exclude-newer", job["exclude_newer"]]
         compile_cmd = ["uv", "pip", "compile", "/work/requirements.in", "-o", LOCK,
                        "--no-header", "--no-annotate", "--python", sys.executable]
+        if job.get("ignore_limits"):
+            # The versions we ask for replace what anything else says about this library.
+            with open("/work/overrides.in", "w") as f:
+                f.write(job["library_requirement"] + "\n")
+            compile_cmd += ["--overrides", "/work/overrides.in"]
         for group in job["groups"]:
             compile_cmd += ["--group", SRC + "/pyproject.toml:" + group]
         run("resolve_failed", compile_cmd + common)

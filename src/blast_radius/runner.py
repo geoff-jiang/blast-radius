@@ -126,6 +126,7 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
                         "requirements_files": spec.requirements_files,
                         "extra_requirements": spec.extra_requirements,
                         "install": spec.install,
+                        "ignore_limits": spec.ignore_limits,
                         "exclude_newer": cutoff,
                         "seed_lock": locks.get("old"),
                     }

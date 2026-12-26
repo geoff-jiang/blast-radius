@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (not released yet)
 
+- The skill is now written for maintainers who are about to release. It answers
+  "issues found: yes, no or not sure", and gives the cause and the next step for each.
+- Added `blast-radius choose`, which works out what a release changed and which popular
+  projects to test because of it, with the line where each one uses a change. Fixed
+  rules make the choice, not Claude.
+- Added `ignore_limits` to specs, to see what will break once a project allows the
+  new version. Such projects could not be tested before.
+- `run` says how many failing tests needed the internet, which the sandbox lacks.
 - Fixed the example in the README and the helper reference, which left out test
   packages that Flask-Login needs and so ended in `could_not_test`.
 
