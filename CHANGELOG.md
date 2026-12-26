@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added an icon, a privacy page, and a list in the README of what the plugin
+  runs, sends and fetches.
+
 ## 0.3.0 (not released yet)
 
 - The skill is now written for maintainers who are about to release. It answers

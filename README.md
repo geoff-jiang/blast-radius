@@ -18,7 +18,11 @@ In Claude Code:
 /plugin install blast-radius@blast-radius
 ```
 
-Then ask: "Check qrcode 9.0rc3 against the projects that use it."
+Then ask, for example:
+
+- "Check qrcode 9.0rc3 against the projects that use it."
+- "Does Flask-Login 0.6.2 still work if werkzeug goes from 2.3.7 to 3.0.0?"
+- "Which projects did click 8.2.0 break, and why?"
 
 ## At a glance
 
@@ -58,6 +62,22 @@ running them says what breaks. So the share of projects that broke is not a rate
   (`sudo runsc install`, then reload Docker). The helper refuses to run a
   project without it, because the projects are strangers' code.
 - About 4 GB of memory and 10 GB of disk for each project tested at the same time.
+- Claude Code. The skill cannot run where there is no Docker, such as Claude chat.
+
+If a check will not start, run `blast-radius doctor`, or ask Claude to. It says what
+is missing. For anything else, open an [issue](https://github.com/geoff-jiang/blast-radius/issues).
+
+### What it runs, sends and fetches
+
+- **Runs:** Python and Docker on your machine, and the projects' code only inside the
+  sandbox. It has no hooks, no MCP servers and nothing that runs in the background.
+- **Fetches:** packages and the `uv` installer from PyPI, source from GitHub, the
+  official `python` image from Docker Hub, and a list of popular packages from
+  hugovk.dev. Claude also reads changelogs and source on the web.
+- **Sends:** only those download requests and searches. No analytics, and none of your
+  passwords, tokens or files. See [PRIVACY.md](PRIVACY.md).
+- **Keeps:** downloads, logs and reports in a temporary folder, and the sandbox images
+  in Docker, until you delete them.
 
 ### The two parts
 

@@ -10,6 +10,7 @@ from blast_radius import __version__
 
 ROOT = Path(__file__).parent.parent
 SKILL = ROOT / "skills" / "check-release"
+ICON = ".claude-plugin/icon.png"  # the only file that is not text
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
 
 
@@ -47,12 +48,13 @@ def test_plugin_adds_only_the_skill():
     """Claude Code runs or loads these by itself, so adding one must be a decision and not an accident."""
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
     assert set(manifest) <= {"name", "displayName", "version", "description", "author", "homepage",
-                             "repository", "license", "keywords"}
+                             "repository", "license", "keywords",
+                             "documentationUrl", "supportUrl", "privacyPolicyUrl"}
     (entry,) = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())["plugins"]
     assert set(entry) == {"name", "source", "description"} and entry["source"] == "./"
     assert {name.split("/")[0] for name in published()} <= {
-        ".claude-plugin", ".github", ".gitignore", "CHANGELOG.md", "LICENSE", "README.md", "SECURITY.md",
-        "examples", "pyproject.toml", "scripts", "skills", "src", "tests"}
+        ".claude-plugin", ".github", ".gitignore", "CHANGELOG.md", "LICENSE", "PRIVACY.md", "README.md",
+        "SECURITY.md", "examples", "pyproject.toml", "scripts", "skills", "src", "tests"}
     assert [name for name in published() if name.startswith("skills/")] == [
         "skills/check-release/SKILL.md", "skills/check-release/references/helper.md"]
 
@@ -69,6 +71,8 @@ def test_nothing_is_hidden_in_the_text():
     """Invisible or look-alike characters could show a reviewer one thing and Claude another."""
     for name in published():
         assert not (ROOT / name).is_symlink(), name
+        if name == ICON:
+            continue
         data = (ROOT / name).read_bytes()
         assert all(byte == 10 or 32 <= byte < 127 for byte in data), name
 
