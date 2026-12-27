@@ -45,7 +45,7 @@ Then ask, for example:
 | Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
 | Setup time for the 40 projects in the first three rows, when checked again | Median 10.8 s to 0.4 s, 95th percentile 17.2 s to 0.9 s. A first check takes as long as before |
-| This repository's own tests | 274, of which 24 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| This repository's own tests | 283, of which 24 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
 `batch` checked 33 of those 40 projects in 6.6 and 6.8 minutes with 4 workers, and in 16.8
 minutes one at a time: about 295 projects an hour instead of 118, or 2.5 times as fast. Every
