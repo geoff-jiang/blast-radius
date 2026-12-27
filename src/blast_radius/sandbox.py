@@ -1,4 +1,5 @@
 """Docker plumbing and the isolation rules every container gets."""
+import fcntl
 import hashlib
 import math
 import os
@@ -58,6 +59,15 @@ def require_gvisor():
         raise SandboxError("Docker 28 or newer is needed for networks the host is not attached to")
 
 
+@contextmanager
+def one_at_a_time(what):
+    """Hold a lock that this user's other processes on this machine respect."""
+    path = Path(tempfile.gettempdir(), f"blast-radius-{os.getuid()}-{what}.lock")
+    with open(os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def build_image(python):
     """Build the sandbox image for one Python version, unless it exists already."""
     container = resources.files("blast_radius") / "container"
@@ -66,8 +76,10 @@ def build_image(python):
     for name in sorted(files):
         digest.update(name.encode() + files[name])
     tag = f"blast-radius-sandbox:py{python}-{digest.hexdigest()[:12]}"
-    if not docker("image", "ls", "-q", tag):
-        with tempfile.TemporaryDirectory() as context:
+    if docker("image", "ls", "-q", tag):
+        return tag
+    with one_at_a_time("build"), tempfile.TemporaryDirectory() as context:
+        if not docker("image", "ls", "-q", tag):  # another check may have built it while we waited
             for name, data in files.items():
                 Path(context, name).write_bytes(data)
             fetch_uv(Path(context, "uv"))

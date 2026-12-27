@@ -62,7 +62,7 @@ class Installed:
 
 
 @contextmanager
-def installed(spec, out_root, ca_bundle, progress, files=None, fresh=False):
+def installed(spec, out_root, ca_bundle, progress, files=None, fresh=False, queued=None):
     """Install both sides, and save the result when the caller is done with them.
 
     `files` are extra inputs for the sandbox, by name. A side that an earlier run
@@ -78,7 +78,7 @@ def installed(spec, out_root, ca_bundle, progress, files=None, fresh=False):
         "run_id": run_id,
         "started": started.isoformat(timespec="seconds"),
         "spec": spec.to_dict(),
-        "step_seconds": {},  # what is done once for both sides
+        "step_seconds": {} if queued is None else {"queue": queued},  # what is done once for both sides
         "sides": {},
     }
     timer = time.monotonic()
@@ -190,13 +190,13 @@ def installed(spec, out_root, ca_bundle, progress, files=None, fresh=False):
 
 
 def compare(spec, out_root, repeats=1, ca_bundle=None, progress=lambda message: None, confirm=0,
-            fresh=False):
+            fresh=False, queued=None):
     """Test each side `repeats` times, then up to `confirm` times while they disagree.
 
     Only the tests that disagree are repeated. The whole suite is repeated when
     that cannot settle it, for example because a test fails only after others.
     """
-    with installed(spec, out_root, ca_bundle, progress, fresh=fresh) as both:
+    with installed(spec, out_root, ca_bundle, progress, fresh=fresh, queued=queued) as both:
         out, result, session, volumes, input_dir = both.out, both.result, both.session, both.volumes, both.input_dir
         # The old side is still worth testing when the new one cannot be
         # installed: it shows whether this dependent has a clean baseline.

@@ -22,6 +22,9 @@ file of yours. Each service handles what it sees under its own privacy policy:
 [Docker](https://www.docker.com/legal/privacy/).
 `hugovk.dev` is a personal website.
 
+If you choose to share work through a Redis server of yours (`batch --redis`), the specs
+and labels go there, and stay for up to a week. Nothing goes there otherwise.
+
 Claude also reads changelogs and source on the web, and may search the web and
 GitHub for projects. What you type, and what Claude reads, is handled by Claude
 under your agreement with Anthropic. That includes test output and source from a

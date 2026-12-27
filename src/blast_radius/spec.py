@@ -165,6 +165,14 @@ def parse_spec(data, base=Path(".")):
     )
 
 
+def dump_spec(spec):
+    """The JSON form of a spec, for parse_spec. Its paths are absolute."""
+    fields = {key: value for key, value in spec.to_dict().items() if value is not None}
+    top = {key: fields.pop(key) for key in ("python", "exclude_newer", "limits") if key in fields}
+    library = {"name": fields.pop("library"), "old": fields.pop("old"), "new": fields.pop("new")}
+    return {"library": library, "dependent": {"name": fields.pop("dependent"), **fields}, **top}
+
+
 def load_spec(path):
     path = Path(path)
     try:
