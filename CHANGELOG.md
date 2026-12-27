@@ -10,6 +10,11 @@
 - `choose` compares the requirements of a local wheel, source archive or folder, and says so
   if it cannot. It also says when version limits were not checked.
 - The skill no longer counts controls toward the answer "no".
+- Added `--telemetry URL`, which sends the timings and outcome of each check to an
+  OpenTelemetry endpoint of your own. It is off by default and needs the `telemetry`
+  extra. `examples/grafana` has a dashboard for it that runs on your machine.
+- `result.json` has `step_seconds`: how long it took to fetch the source, build the image
+  and start the package mirror.
 - Added an icon, a privacy page, and a list in the README of what the plugin
   runs, sends and fetches.
 

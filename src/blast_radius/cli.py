@@ -1,14 +1,18 @@
 import argparse
+import json
 import os
 import signal
 import sys
+import time
+from pathlib import Path
 
-from . import __version__, choose, dependents, doctor, labels
+from . import __version__, choose, dependents, doctor, labels, telemetry
 from .behavior import FROM_PROJECT, explain_script, printable
 from .runner import compare, compare_script
 from .sandbox import SandboxError, clean
 from .sources import SourceError
 from .spec import SpecError, load_spec
+from .telemetry import TelemetryError
 
 
 def describe(side, data):
@@ -90,6 +94,25 @@ def show(message):
     print(f"- {message}", file=sys.stderr, flush=True)
 
 
+def report(send, url, *args):
+    """Send timings if asked to. The check is done by now, so a failure here must not spoil it."""
+    if url:
+        try:
+            send(url, *args)
+        except Exception as exc:
+            show(f"could not send timings to the --telemetry address: {first_line(str(exc), 300)}")
+
+
+def measured(url, spec, check):
+    """Run a check, and count it as an error if it stops without a result."""
+    started = time.monotonic()
+    try:
+        return check(spec)
+    except (SpecError, SourceError, SandboxError, OSError) as exc:
+        report(telemetry.send_error, url, spec, time.monotonic() - started, exc)
+        raise
+
+
 def stop(number, frame):
     """End as if by an error, so that containers and files are cleaned up."""
     for name in STOP_SIGNALS:  # a second one must not interrupt that
@@ -107,6 +130,9 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--ca-bundle", default=os.environ.get("BLAST_RADIUS_CA_BUNDLE"),
                         help="extra CA file for the package mirror, if this machine's network inspects TLS")
+    parser.add_argument("--telemetry", metavar="URL", default=os.environ.get("BLAST_RADIUS_TELEMETRY"),
+                        help="send the timings and outcome of each check to this OpenTelemetry (OTLP/HTTP) endpoint; "
+                             "off by default")
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="compare old and new for one dependent")
     run.add_argument("spec", help="path to a JSON spec")
@@ -143,6 +169,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
+        if args.telemetry and args.command in ("run", "script", "label"):
+            telemetry.require(args.telemetry)
         if args.command == "doctor":
             checks = doctor.run(args.python, args.ca_bundle)
             for name, ok, detail in checks:
@@ -168,16 +196,20 @@ def main(argv=None):
         if args.command == "label":
             for directory in args.results:
                 try:
-                    print(explain(labels.label_directory(directory)))
+                    verdict = labels.label_directory(directory)
+                    result = json.loads((Path(directory) / "result.json").read_text())
                 except (OSError, ValueError, KeyError) as exc:
                     print(f"error: {directory} is not a finished run: {exc!r}", file=sys.stderr)
                     return 2
+                print(explain(verdict))
+                report(telemetry.send, args.telemetry, result, verdict)
             return 0
         if args.repeats < 1:
             parser.error("--repeats must be at least 1")
         if args.command == "script":
-            out, result, ran = compare_script(
-                load_spec(args.spec), args.script, args.out, args.repeats, args.ca_bundle, progress=show)
+            out, result, ran = measured(args.telemetry, load_spec(args.spec), lambda spec: compare_script(
+                spec, args.script, args.out, args.repeats, args.ca_bundle, progress=show))
+            report(telemetry.send, args.telemetry, result)
             print(explain_script(result, ran))
             others = labels.other_packages(result)
             if others:
@@ -186,16 +218,18 @@ def main(argv=None):
                 print(note)
             print(f"Results: {out}")
             return 0
-        out, result = compare(load_spec(args.spec), args.out, args.repeats, args.ca_bundle,
-                              progress=show, confirm=args.confirm)
-    except (SpecError, SourceError, SandboxError, OSError) as exc:
+        out, result = measured(args.telemetry, load_spec(args.spec), lambda spec: compare(
+            spec, args.out, args.repeats, args.ca_bundle, progress=show, confirm=args.confirm))
+    except (SpecError, SourceError, SandboxError, TelemetryError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"{result['spec']['dependent']} against {result['spec']['library']}")
     for side in ("old", "new"):
         print("\n".join(describe(side, result["sides"][side])))
-    print(explain(labels.label_directory(out)))
+    verdict = labels.label_directory(out)
+    print(explain(verdict))
     if note := same_version(result):
         print(note)
     print(f"Results: {out}")
+    report(telemetry.send, args.telemetry, result, verdict)
     return 0

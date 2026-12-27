@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import re
+import time
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -76,8 +77,16 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
         "run_id": run_id,
         "started": started.isoformat(timespec="seconds"),
         "spec": spec.to_dict(),
+        "step_seconds": {},  # what is done once for both sides
         "sides": {},
     }
+    timer = time.monotonic()
+
+    def lap(step):
+        nonlocal timer
+        now = time.monotonic()
+        result["step_seconds"][step] = round(now - timer, 2)
+        timer = now
 
     with work_directory() as tmp:
         # The sandbox's user must be able to read this. Its parent keeps other users of this machine out.
@@ -95,9 +104,11 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
         cutoff = spec.exclude_newer or (
             sources.just_after_releases(spec.library, [spec.old, spec.new])
             if isinstance(spec.old, str) and isinstance(spec.new, str) else sources.now())
+        lap("fetch")
 
         progress("building the sandbox image")
         image = build_image(spec.python)
+        lap("image")
         result["inputs"] = {
             "exclude_newer": cutoff,
             "dependent_sha256": archive_sha,
@@ -113,6 +124,7 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
             cache = session.volume("cache")
             volumes, locks, frozen = {}, {}, {}
             with session.package_mirror() as (network, mirror):
+                lap("mirror")
                 for side in SIDES:
                     if side == "new" and "old" not in frozen:
                         result["sides"]["new"] = {"prepare": {"status": "skipped"}, "runs": []}
