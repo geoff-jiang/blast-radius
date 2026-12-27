@@ -1,0 +1,85 @@
+{
+ "setuptools": [
+  "setuptools",
+  "pkg_resources"
+ ],
+ "pytest": [
+  "pytest",
+  "_pytest"
+ ],
+ "starlette": [
+  "starlette"
+ ],
+ "platformdirs": [
+  "platformdirs"
+ ],
+ "pathspec": [
+  "pathspec"
+ ],
+ "rich": [
+  "rich"
+ ],
+ "tenacity": [
+  "tenacity"
+ ],
+ "openai": [
+  "openai"
+ ],
+ "importlib-metadata": [
+  "importlib_metadata"
+ ],
+ "huggingface-hub": [
+  "huggingface_hub"
+ ],
+ "cachetools": [
+  "cachetools"
+ ],
+ "requests-oauthlib": [
+  "requests_oauthlib"
+ ],
+ "more-itertools": [
+  "more_itertools"
+ ],
+ "redis": [
+  "redis"
+ ],
+ "cloudpickle": [
+  "cloudpickle"
+ ],
+ "flask": [
+  "flask"
+ ],
+ "chardet": [
+  "chardet"
+ ],
+ "langchain-core": [
+  "langchain_core"
+ ],
+ "transformers": [
+  "transformers"
+ ],
+ "ipython": [
+  "IPython"
+ ],
+ "xmltodict": [
+  "xmltodict"
+ ],
+ "paramiko": [
+  "paramiko"
+ ],
+ "marshmallow": [
+  "marshmallow"
+ ],
+ "termcolor": [
+  "termcolor"
+ ],
+ "ipykernel": [
+  "ipykernel"
+ ],
+ "importlib-resources": [
+  "importlib_resources"
+ ],
+ "datasets": [
+  "datasets"
+ ]
+}

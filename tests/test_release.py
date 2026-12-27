@@ -54,7 +54,7 @@ def test_plugin_adds_only_the_skill():
     assert set(entry) == {"name", "source", "description"} and entry["source"] == "./"
     assert {name.split("/")[0] for name in published()} <= {
         ".claude-plugin", ".github", ".gitignore", "CHANGELOG.md", "LICENSE", "PRIVACY.md", "README.md",
-        "SECURITY.md", "examples", "pyproject.toml", "scripts", "skills", "src", "tests"}
+        "SECURITY.md", "benchmark", "examples", "pyproject.toml", "scripts", "skills", "src", "tests"}
     assert [name for name in published() if name.startswith("skills/")] == [
         "skills/check-release/SKILL.md", "skills/check-release/references/helper.md"]
 

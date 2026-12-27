@@ -1,0 +1,38 @@
+[
+ {
+  "id": "importlib-resources-7.0.0/cwe2",
+  "release": "importlib-resources-7.0.0",
+  "project": "cwe2",
+  "version": "3.0.0"
+ },
+ {
+  "id": "importlib-resources-7.0.0/earthaccess",
+  "release": "importlib-resources-7.0.0",
+  "project": "earthaccess",
+  "version": "0.17.0"
+ },
+ {
+  "id": "importlib-resources-7.0.0/icd-mappings",
+  "release": "importlib-resources-7.0.0",
+  "project": "icd-mappings",
+  "version": "0.5.0"
+ },
+ {
+  "id": "importlib-resources-7.0.0/kubernetes-validate",
+  "release": "importlib-resources-7.0.0",
+  "project": "kubernetes-validate",
+  "version": "1.35.0"
+ },
+ {
+  "id": "importlib-resources-7.0.0/pysigma-backend-secops",
+  "release": "importlib-resources-7.0.0",
+  "project": "pysigma-backend-secops",
+  "version": "1.0.0"
+ },
+ {
+  "id": "ipykernel-7.0.0/hdijupyterutils",
+  "release": "ipykernel-7.0.0",
+  "project": "hdijupyterutils",
+  "version": "0.23.0"
+ }
+]
