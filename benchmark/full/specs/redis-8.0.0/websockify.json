@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "redis",
+    "old": "7.4.0",
+    "new": "8.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-28T12:45:12.697858+00:00",
+  "dependent": {
+    "name": "websockify",
+    "source": {
+      "github": "novnc/websockify",
+      "commit": "e81894751365afc19fe64fc9d0e5c6fc52655c36"
+    },
+    "requirements_files": [
+      "test-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

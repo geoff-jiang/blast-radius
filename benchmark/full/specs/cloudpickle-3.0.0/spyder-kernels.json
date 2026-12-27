@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "cloudpickle",
+    "old": "2.2.1",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-10-16T12:51:25.415831+00:00",
+  "dependent": {
+    "name": "spyder-kernels",
+    "source": {
+      "github": "spyder-ide/spyder-kernels",
+      "commit": "0c4ee29ef195d24ac66455fa7e253a4cd1ab1a8c"
+    },
+    "requirements_files": [
+      "requirements/tests.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

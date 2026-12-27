@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "marshmallow",
+    "old": "3.26.1",
+    "new": "4.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-04-17T02:25:54.375729+00:00",
+  "dependent": {
+    "name": "paramtools",
+    "source": {
+      "github": "hdoupe/ParamTools",
+      "commit": "81d19b421bb6199eca89a2449c7d40596058253e"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

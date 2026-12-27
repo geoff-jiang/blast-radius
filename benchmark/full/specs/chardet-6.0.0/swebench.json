@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "swebench",
+    "source": {
+      "github": "swe-bench/SWE-bench",
+      "commit": "726c5461e2ef52d83cf1ea2107870a8bb3328d57"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

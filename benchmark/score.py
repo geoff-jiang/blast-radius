@@ -50,6 +50,8 @@ def score(testset, tried, expected, truth, label, choices):
     broken = [i for i in ids if i in truth and truth[i]["real"]]
     lines = {"Projects": f"{len(ids)} on {len({p['release'] for p in testset})} releases",
              "Labels": ", ".join(f"{name} {count}" for name, count in Counter(label[i] for i in ids).most_common())}
+    lines["Real breaks found"] = ", ".join([f"{sum(truth[i]['real'] for i in alarms)}"] + [
+        f"{sum(truth[i]['real'] and truth[i].get('hits') == who for i in alarms)} that hit {who}" for who in ("users", "tests")])
     lines["Documented breaks caught"] = share(sum(label[i] == "broke" for i in documented), len(documented))
     for who in ("users", "tests"):
         some = [i for i in documented if expected[i]["hits"] == who]
@@ -70,6 +72,18 @@ def score(testset, tried, expected, truth, label, choices):
     return lines
 
 
+def table(testset, expected, truth, label):
+    """The counts of each release, as rows of a Markdown table."""
+    rows = ["| Release | Projects | Labelled broke | Real | Documented | Caught | Not tested |", "|---|---|---|---|---|---|---|"]
+    for release in dict.fromkeys(project["release"] for project in testset):
+        ids = [project["id"] for project in testset if project["release"] == release]
+        broke = {i for i in ids if label[i] == "broke"}
+        documented = {i for i in ids if expected[i]["expected"] == "breaks"}
+        rows.append(f"| {release} | {len(ids)} | {len(broke)} | {sum(truth[i]['real'] for i in broke)} | {len(documented)} "
+                    f"| {len(broke & documented)} | {sum(label[i] == 'could_not_test' for i in ids)} |")
+    return rows
+
+
 def main(folder, results, choices):
     read = lambda path: json.loads(Path(path).read_text())
     testset, runs = read(Path(folder, "testset.json")), read(Path(results, "new.json"))
@@ -78,10 +92,11 @@ def main(folder, results, choices):
         plan = read(Path(choices, f"{release}.json"))
         for project in plan["projects"]:
             said[f"{release}/{project['name']}"] = {"worst": project["worst"], "chosen": project["chosen"], "pool": plan["read"]}
-    found = score(testset, read(Path(folder, "tried.json")), read(Path(folder, "expected.json")),
-                  read(Path(folder, "truth.json")), {name: label_of(run) for name, run in runs.items()}, said)
-    for name, text in found.items():
+    expected, truth = (read(Path(folder, f"{name}.json")) for name in ("expected", "truth"))
+    label = {name: label_of(run) for name, run in runs.items()}
+    for name, text in score(testset, read(Path(folder, "tried.json")), expected, truth, label, said).items():
         print(f"{name}: {text}")
+    print("", *table(testset, expected, truth, label), sep="\n")
 
 
 if __name__ == "__main__":

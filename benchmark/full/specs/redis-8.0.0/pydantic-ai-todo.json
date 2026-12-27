@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "redis",
+    "old": "7.4.0",
+    "new": "8.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-28T12:45:12.697858+00:00",
+  "dependent": {
+    "name": "pydantic-ai-todo",
+    "source": {
+      "github": "vstorm-co/pydantic-ai-todo",
+      "commit": "48b4255227119f15477a5b38e60707612d5f0e10"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "anyio"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

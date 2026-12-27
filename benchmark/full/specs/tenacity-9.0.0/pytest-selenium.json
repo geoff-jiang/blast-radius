@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "tenacity",
+    "old": "8.5.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-07-29T12:12:26.825498+00:00",
+  "dependent": {
+    "name": "pytest-selenium",
+    "source": {
+      "github": "pytest-dev/pytest-selenium",
+      "commit": "c5be64bc8fffef5f4639a375619b614472f561ab"
+    },
+    "extra_requirements": [
+      "pytest-xdist",
+      "pytest-mock",
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "4.1.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

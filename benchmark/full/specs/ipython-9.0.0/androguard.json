@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "ipython",
+    "old": "8.32.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-02-28T10:24:09.687070+00:00",
+  "dependent": {
+    "name": "androguard",
+    "source": {
+      "github": "androguard/androguard",
+      "commit": "b1767cceace0094209e9cdc6768be23fd987ff41"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

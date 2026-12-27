@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "pytest-print",
+    "source": {
+      "github": "pytest-dev/pytest-print",
+      "commit": "a4f6e61db2ad621a1422fb5eab9eae5581c24e1f"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "1.2.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

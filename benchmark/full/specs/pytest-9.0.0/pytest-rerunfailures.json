@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "pytest-rerunfailures",
+    "source": {
+      "github": "pytest-dev/pytest-rerunfailures",
+      "commit": "b01509200f8f782e5666011932886758a50a32c1"
+    },
+    "extra_requirements": [
+      "pytest-xdist",
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "pytest-bdd",
+    "source": {
+      "github": "pytest-dev/pytest-bdd",
+      "commit": "6cdd340504decb0bbe660639cc78788d244b498c"
+    },
+    "extra_requirements": [
+      "tox>=4.11.3",
+      "mypy>=1.6.0",
+      "types-setuptools>=68.2.0.0",
+      "pytest-xdist>=3.3.1",
+      "coverage[toml]>=6.5.0",
+      "Pygments>=2.13.0",
+      "sphinx",
+      "sphinx-autobuild",
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

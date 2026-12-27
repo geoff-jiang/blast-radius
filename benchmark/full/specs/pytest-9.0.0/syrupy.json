@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "syrupy",
+    "source": {
+      "github": "syrupy-project/syrupy",
+      "commit": "9b4cc82e50e29f84dcb55054c8eab281c90a280b"
+    },
+    "extra_requirements": [
+      "invoke>=2.2.0",
+      "coverage[toml]>=7.6.12",
+      "pytest-benchmark>=5.1.0",
+      "pytest-xdist>=3.6.1",
+      "pytest",
+      "syrupy"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_SYRUPY": "5.0.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

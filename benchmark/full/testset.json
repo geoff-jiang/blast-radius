@@ -1,0 +1,1762 @@
+[
+ {
+  "id": "setuptools-82.0.0/spacy",
+  "release": "setuptools-82.0.0",
+  "project": "spacy",
+  "version": "3.8.11",
+  "rank": 756,
+  "tests_passing": 3594
+ },
+ {
+  "id": "setuptools-82.0.0/shiv",
+  "release": "setuptools-82.0.0",
+  "project": "shiv",
+  "version": "1.0.8",
+  "rank": 6324,
+  "tests_passing": 42
+ },
+ {
+  "id": "setuptools-82.0.0/dagster-dg-core",
+  "release": "setuptools-82.0.0",
+  "project": "dagster-dg-core",
+  "version": "1.12.14",
+  "rank": 2283,
+  "tests_passing": 33
+ },
+ {
+  "id": "setuptools-82.0.0/pbr",
+  "release": "setuptools-82.0.0",
+  "project": "pbr",
+  "version": "7.0.3",
+  "rank": 915,
+  "tests_passing": 114
+ },
+ {
+  "id": "setuptools-82.0.0/edk2-pytool-extensions",
+  "release": "setuptools-82.0.0",
+  "project": "edk2-pytool-extensions",
+  "version": "0.30.6",
+  "rank": 8476,
+  "tests_passing": 260
+ },
+ {
+  "id": "setuptools-82.0.0/pytensor",
+  "release": "setuptools-82.0.0",
+  "project": "pytensor",
+  "version": "2.37.0",
+  "rank": 3456,
+  "tests_passing": 74
+ },
+ {
+  "id": "setuptools-82.0.0/launchable",
+  "release": "setuptools-82.0.0",
+  "project": "launchable",
+  "version": "1.118.0",
+  "rank": 9291,
+  "tests_passing": 223
+ },
+ {
+  "id": "setuptools-82.0.0/pygridsynth",
+  "release": "setuptools-82.0.0",
+  "project": "pygridsynth",
+  "version": "2.0.0",
+  "rank": 12208,
+  "tests_passing": 20
+ },
+ {
+  "id": "setuptools-82.0.0/ixnetwork-restpy",
+  "release": "setuptools-82.0.0",
+  "project": "ixnetwork-restpy",
+  "version": "1.9.0",
+  "rank": 8099,
+  "tests_passing": 21
+ },
+ {
+  "id": "setuptools-82.0.0/deepeval",
+  "release": "setuptools-82.0.0",
+  "project": "deepeval",
+  "version": "3.8.4",
+  "rank": 2357,
+  "tests_passing": 832
+ },
+ {
+  "id": "pytest-9.0.0/pytest-print",
+  "release": "pytest-9.0.0",
+  "project": "pytest-print",
+  "version": "1.2.0",
+  "rank": 10389,
+  "tests_passing": 10
+ },
+ {
+  "id": "pytest-9.0.0/pytest-helpers-namespace",
+  "release": "pytest-9.0.0",
+  "project": "pytest-helpers-namespace",
+  "version": "2021.12.29",
+  "rank": 11521,
+  "tests_passing": 9
+ },
+ {
+  "id": "pytest-9.0.0/pytest-timeout",
+  "release": "pytest-9.0.0",
+  "project": "pytest-timeout",
+  "version": "2.4.0",
+  "rank": 255,
+  "tests_passing": 42
+ },
+ {
+  "id": "pytest-9.0.0/pytest-arraydiff",
+  "release": "pytest-9.0.0",
+  "project": "pytest-arraydiff",
+  "version": "0.6.1",
+  "rank": 8708,
+  "tests_passing": 11
+ },
+ {
+  "id": "pytest-9.0.0/pytest-tagging",
+  "release": "pytest-9.0.0",
+  "project": "pytest-tagging",
+  "version": "1.6.0",
+  "rank": 7491,
+  "tests_passing": 26
+ },
+ {
+  "id": "pytest-9.0.0/pytest-rerunfailures",
+  "release": "pytest-9.0.0",
+  "project": "pytest-rerunfailures",
+  "version": "16.1",
+  "rank": 494,
+  "tests_passing": 117
+ },
+ {
+  "id": "pytest-9.0.0/pytest-bdd",
+  "release": "pytest-9.0.0",
+  "project": "pytest-bdd",
+  "version": "8.1.0",
+  "rank": 2129,
+  "tests_passing": 139
+ },
+ {
+  "id": "pytest-9.0.0/syrupy",
+  "release": "pytest-9.0.0",
+  "project": "syrupy",
+  "version": "5.0.0",
+  "rank": 1073,
+  "tests_passing": 373
+ },
+ {
+  "id": "pytest-9.0.0/bddl",
+  "release": "pytest-9.0.0",
+  "project": "bddl",
+  "version": "3.6.0",
+  "rank": 8147,
+  "tests_passing": 9
+ },
+ {
+  "id": "pytest-9.0.0/pytest-console-scripts",
+  "release": "pytest-9.0.0",
+  "project": "pytest-console-scripts",
+  "version": "1.4.1",
+  "rank": 8412,
+  "tests_passing": 58
+ },
+ {
+  "id": "starlette-1.0.0/starlette-context",
+  "release": "starlette-1.0.0",
+  "project": "starlette-context",
+  "version": "0.5.1",
+  "rank": 2895,
+  "tests_passing": 69
+ },
+ {
+  "id": "starlette-1.0.0/sphinx-autobuild",
+  "release": "starlette-1.0.0",
+  "project": "sphinx-autobuild",
+  "version": "2025.8.25",
+  "rank": 3197,
+  "tests_passing": 12
+ },
+ {
+  "id": "starlette-1.0.0/assistant-stream",
+  "release": "starlette-1.0.0",
+  "project": "assistant-stream",
+  "version": "0.0.31",
+  "rank": 9335,
+  "tests_passing": 7
+ },
+ {
+  "id": "starlette-1.0.0/sse-starlette",
+  "release": "starlette-1.0.0",
+  "project": "sse-starlette",
+  "version": "3.3.3",
+  "rank": 105,
+  "tests_passing": 78
+ },
+ {
+  "id": "starlette-1.0.0/dbt-mcp",
+  "release": "starlette-1.0.0",
+  "project": "dbt-mcp",
+  "version": "1.10.0",
+  "rank": 12077,
+  "tests_passing": 405
+ },
+ {
+  "id": "starlette-1.0.0/cadwyn",
+  "release": "starlette-1.0.0",
+  "project": "cadwyn",
+  "version": "6.1.0",
+  "rank": 2508,
+  "tests_passing": 346
+ },
+ {
+  "id": "starlette-1.0.0/sqladmin",
+  "release": "starlette-1.0.0",
+  "project": "sqladmin",
+  "version": "0.23.0",
+  "rank": 4042,
+  "tests_passing": 231
+ },
+ {
+  "id": "starlette-1.0.0/dagster-webserver",
+  "release": "starlette-1.0.0",
+  "project": "dagster-webserver",
+  "version": "1.12.20",
+  "rank": 1474,
+  "tests_passing": 28
+ },
+ {
+  "id": "starlette-1.0.0/starlette-cramjam",
+  "release": "starlette-1.0.0",
+  "project": "starlette-cramjam",
+  "version": "0.6.0",
+  "rank": 11029,
+  "tests_passing": 36
+ },
+ {
+  "id": "starlette-1.0.0/shiny",
+  "release": "starlette-1.0.0",
+  "project": "shiny",
+  "version": "1.6.0",
+  "rank": 7415,
+  "tests_passing": 569
+ },
+ {
+  "id": "platformdirs-4.0.0/pylint",
+  "release": "platformdirs-4.0.0",
+  "project": "pylint",
+  "version": "3.0.2",
+  "rank": 567,
+  "tests_passing": 1858
+ },
+ {
+  "id": "platformdirs-4.0.0/pdm",
+  "release": "platformdirs-4.0.0",
+  "project": "pdm",
+  "version": "2.10.1",
+  "rank": 3400,
+  "tests_passing": 782
+ },
+ {
+  "id": "platformdirs-4.0.0/pyink",
+  "release": "platformdirs-4.0.0",
+  "project": "pyink",
+  "version": "23.10.0",
+  "rank": 6392,
+  "tests_passing": 302
+ },
+ {
+  "id": "platformdirs-4.0.0/zeep",
+  "release": "platformdirs-4.0.0",
+  "project": "zeep",
+  "version": "4.2.1",
+  "rank": 643,
+  "tests_passing": 416
+ },
+ {
+  "id": "platformdirs-4.0.0/libpysal",
+  "release": "platformdirs-4.0.0",
+  "project": "libpysal",
+  "version": "4.9.2",
+  "rank": 6946,
+  "tests_passing": 435
+ },
+ {
+  "id": "platformdirs-4.0.0/jupyter-core",
+  "release": "platformdirs-4.0.0",
+  "project": "jupyter-core",
+  "version": "5.5.0",
+  "rank": 304,
+  "tests_passing": 66
+ },
+ {
+  "id": "platformdirs-4.0.0/pytools",
+  "release": "platformdirs-4.0.0",
+  "project": "pytools",
+  "version": "2023.1.1",
+  "rank": 6145,
+  "tests_passing": 53
+ },
+ {
+  "id": "platformdirs-4.0.0/apeye",
+  "release": "platformdirs-4.0.0",
+  "project": "apeye",
+  "version": "1.4.1",
+  "rank": 5695,
+  "tests_passing": 1102
+ },
+ {
+  "id": "platformdirs-4.0.0/urlextract",
+  "release": "platformdirs-4.0.0",
+  "project": "urlextract",
+  "version": "1.8.0",
+  "rank": 4349,
+  "tests_passing": 171
+ },
+ {
+  "id": "platformdirs-4.0.0/openstacksdk",
+  "release": "platformdirs-4.0.0",
+  "project": "openstacksdk",
+  "version": "2.0.0",
+  "rank": 3836,
+  "tests_passing": 4038
+ },
+ {
+  "id": "pathspec-1.0.0/mcp-agent",
+  "release": "pathspec-1.0.0",
+  "project": "mcp-agent",
+  "version": "0.2.6",
+  "rank": 14360,
+  "tests_passing": 1014
+ },
+ {
+  "id": "pathspec-1.0.0/mkdocs-macros-plugin",
+  "release": "pathspec-1.0.0",
+  "project": "mkdocs-macros-plugin",
+  "version": "1.5.0",
+  "rank": 3447,
+  "tests_passing": 22
+ },
+ {
+  "id": "pathspec-1.0.0/pycln",
+  "release": "pathspec-1.0.0",
+  "project": "pycln",
+  "version": "2.6.0",
+  "rank": 7306,
+  "tests_passing": 545
+ },
+ {
+  "id": "pathspec-1.0.0/tecton",
+  "release": "pathspec-1.0.0",
+  "project": "tecton",
+  "version": "1.2.13",
+  "rank": 5099,
+  "tests_passing": 136
+ },
+ {
+  "id": "pathspec-1.0.0/scantree",
+  "release": "pathspec-1.0.0",
+  "project": "scantree",
+  "version": "0.0.4",
+  "rank": 1177,
+  "tests_passing": 51
+ },
+ {
+  "id": "pathspec-1.0.0/hatch-mypyc",
+  "release": "pathspec-1.0.0",
+  "project": "hatch-mypyc",
+  "version": "0.16.0",
+  "rank": 9362,
+  "tests_passing": 25
+ },
+ {
+  "id": "pathspec-1.0.0/kedro-viz",
+  "release": "pathspec-1.0.0",
+  "project": "kedro-viz",
+  "version": "12.2.0",
+  "rank": 4033,
+  "tests_passing": 427
+ },
+ {
+  "id": "pathspec-1.0.0/serena-agent",
+  "release": "pathspec-1.0.0",
+  "project": "serena-agent",
+  "version": "0.1.4",
+  "rank": 10514,
+  "tests_passing": 219
+ },
+ {
+  "id": "pathspec-1.0.0/comfy-cli",
+  "release": "pathspec-1.0.0",
+  "project": "comfy-cli",
+  "version": "1.5.3",
+  "rank": 13448,
+  "tests_passing": 13
+ },
+ {
+  "id": "pathspec-1.0.0/djlint",
+  "release": "pathspec-1.0.0",
+  "project": "djlint",
+  "version": "1.36.4",
+  "rank": 1915,
+  "tests_passing": 571
+ },
+ {
+  "id": "rich-15.0.0/bump-my-version",
+  "release": "rich-15.0.0",
+  "project": "bump-my-version",
+  "version": "1.3.0",
+  "rank": 4019,
+  "tests_passing": 647
+ },
+ {
+  "id": "rich-15.0.0/rich-rst",
+  "release": "rich-15.0.0",
+  "project": "rich-rst",
+  "version": "1.3.2",
+  "rank": 320,
+  "tests_passing": 8
+ },
+ {
+  "id": "rich-15.0.0/dagger-io",
+  "release": "rich-15.0.0",
+  "project": "dagger-io",
+  "version": "0.20.5",
+  "rank": 8079,
+  "tests_passing": 238
+ },
+ {
+  "id": "rich-15.0.0/uv-secure",
+  "release": "rich-15.0.0",
+  "project": "uv-secure",
+  "version": "0.17.1",
+  "rank": 10513,
+  "tests_passing": 262
+ },
+ {
+  "id": "rich-15.0.0/textual-image",
+  "release": "rich-15.0.0",
+  "project": "textual-image",
+  "version": "0.11.0",
+  "rank": 4303,
+  "tests_passing": 67
+ },
+ {
+  "id": "rich-15.0.0/any-llm-platform-client",
+  "release": "rich-15.0.0",
+  "project": "any-llm-platform-client",
+  "version": "0.4.0",
+  "rank": 14690,
+  "tests_passing": 248
+ },
+ {
+  "id": "rich-15.0.0/mindroom",
+  "release": "rich-15.0.0",
+  "project": "mindroom",
+  "version": "2026.3.97",
+  "rank": 7301,
+  "tests_passing": 2344
+ },
+ {
+  "id": "rich-15.0.0/morphcloud",
+  "release": "rich-15.0.0",
+  "project": "morphcloud",
+  "version": "0.1.111",
+  "rank": 13287,
+  "tests_passing": 81
+ },
+ {
+  "id": "rich-15.0.0/swe-rex",
+  "release": "rich-15.0.0",
+  "project": "swe-rex",
+  "version": "1.4.0",
+  "rank": 4167,
+  "tests_passing": 76
+ },
+ {
+  "id": "rich-15.0.0/bilibili-cli",
+  "release": "rich-15.0.0",
+  "project": "bilibili-cli",
+  "version": "0.6.2",
+  "rank": 11996,
+  "tests_passing": 203
+ },
+ {
+  "id": "tenacity-9.0.0/inspect-ai",
+  "release": "tenacity-9.0.0",
+  "project": "inspect-ai",
+  "version": "0.3.18",
+  "rank": 2245,
+  "tests_passing": 103
+ },
+ {
+  "id": "tenacity-9.0.0/retryhttp",
+  "release": "tenacity-9.0.0",
+  "project": "retryhttp",
+  "version": "0.2.0",
+  "rank": 7185,
+  "tests_passing": 8
+ },
+ {
+  "id": "tenacity-9.0.0/zyte-api",
+  "release": "tenacity-9.0.0",
+  "project": "zyte-api",
+  "version": "0.6.0",
+  "rank": 6909,
+  "tests_passing": 83
+ },
+ {
+  "id": "tenacity-9.0.0/gcp-pilot",
+  "release": "tenacity-9.0.0",
+  "project": "gcp-pilot",
+  "version": "1.26.0",
+  "rank": 12108,
+  "tests_passing": 16
+ },
+ {
+  "id": "tenacity-9.0.0/celery-redbeat",
+  "release": "tenacity-9.0.0",
+  "project": "celery-redbeat",
+  "version": "2.2.0",
+  "rank": 1730,
+  "tests_passing": 64
+ },
+ {
+  "id": "tenacity-9.0.0/prefect-gcp",
+  "release": "tenacity-9.0.0",
+  "project": "prefect-gcp",
+  "version": "0.5.15",
+  "rank": 4596,
+  "tests_passing": 355
+ },
+ {
+  "id": "tenacity-9.0.0/pyvespa",
+  "release": "tenacity-9.0.0",
+  "project": "pyvespa",
+  "version": "0.45.0",
+  "rank": 6831,
+  "tests_passing": 87
+ },
+ {
+  "id": "tenacity-9.0.0/pytest-selenium",
+  "release": "tenacity-9.0.0",
+  "project": "pytest-selenium",
+  "version": "4.1.0",
+  "rank": 5649,
+  "tests_passing": 65
+ },
+ {
+  "id": "tenacity-9.0.0/os-brick",
+  "release": "tenacity-9.0.0",
+  "project": "os-brick",
+  "version": "6.8.0",
+  "rank": 14023,
+  "tests_passing": 1074
+ },
+ {
+  "id": "tenacity-9.0.0/stamina",
+  "release": "tenacity-9.0.0",
+  "project": "stamina",
+  "version": "24.2.0",
+  "rank": 1775,
+  "tests_passing": 73
+ },
+ {
+  "id": "openai-2.0.0/connectonion",
+  "release": "openai-2.0.0",
+  "project": "connectonion",
+  "version": "0.1.2",
+  "rank": 14197,
+  "tests_passing": 102
+ },
+ {
+  "id": "openai-2.0.0/agentscope",
+  "release": "openai-2.0.0",
+  "project": "agentscope",
+  "version": "1.0.4",
+  "rank": 6350,
+  "tests_passing": 141
+ },
+ {
+  "id": "openai-2.0.0/mini-swe-agent",
+  "release": "openai-2.0.0",
+  "project": "mini-swe-agent",
+  "version": "1.13.3",
+  "rank": 1050,
+  "tests_passing": 255
+ },
+ {
+  "id": "openai-2.0.0/ragas",
+  "release": "openai-2.0.0",
+  "project": "ragas",
+  "version": "0.3.5",
+  "rank": 3963,
+  "tests_passing": 391
+ },
+ {
+  "id": "openai-2.0.0/deepeval",
+  "release": "openai-2.0.0",
+  "project": "deepeval",
+  "version": "3.6.0",
+  "rank": 2357,
+  "tests_passing": 282
+ },
+ {
+  "id": "openai-2.0.0/agentdojo",
+  "release": "openai-2.0.0",
+  "project": "agentdojo",
+  "version": "0.1.34",
+  "rank": 14138,
+  "tests_passing": 21
+ },
+ {
+  "id": "openai-2.0.0/praisonaiagents",
+  "release": "openai-2.0.0",
+  "project": "praisonaiagents",
+  "version": "0.0.162",
+  "rank": 12236,
+  "tests_passing": 28
+ },
+ {
+  "id": "openai-2.0.0/composio",
+  "release": "openai-2.0.0",
+  "project": "composio",
+  "version": "0.8.19",
+  "rank": 2990,
+  "tests_passing": 49
+ },
+ {
+  "id": "openai-2.0.0/verifiers",
+  "release": "openai-2.0.0",
+  "project": "verifiers",
+  "version": "0.1.4",
+  "rank": 2660,
+  "tests_passing": 165
+ },
+ {
+  "id": "openai-2.0.0/chroma-mcp",
+  "release": "openai-2.0.0",
+  "project": "chroma-mcp",
+  "version": "0.2.6",
+  "rank": 6758,
+  "tests_passing": 25
+ },
+ {
+  "id": "importlib-metadata-9.0.0/wsme",
+  "release": "importlib-metadata-9.0.0",
+  "project": "wsme",
+  "version": "0.12.1",
+  "rank": 14411,
+  "tests_passing": 267
+ },
+ {
+  "id": "importlib-metadata-9.0.0/jupyter-cache",
+  "release": "importlib-metadata-9.0.0",
+  "project": "jupyter-cache",
+  "version": "1.0.1",
+  "rank": 5057,
+  "tests_passing": 33
+ },
+ {
+  "id": "importlib-metadata-9.0.0/pyocd",
+  "release": "importlib-metadata-9.0.0",
+  "project": "pyocd",
+  "version": "0.43.1",
+  "rank": 5162,
+  "tests_passing": 1095
+ },
+ {
+  "id": "importlib-metadata-9.0.0/pygal",
+  "release": "importlib-metadata-9.0.0",
+  "project": "pygal",
+  "version": "3.1.0",
+  "rank": 5950,
+  "tests_passing": 4370
+ },
+ {
+  "id": "importlib-metadata-9.0.0/launchable",
+  "release": "importlib-metadata-9.0.0",
+  "project": "launchable",
+  "version": "1.121.2",
+  "rank": 9291,
+  "tests_passing": 231
+ },
+ {
+  "id": "importlib-metadata-9.0.0/qiskit-ionq",
+  "release": "importlib-metadata-9.0.0",
+  "project": "qiskit-ionq",
+  "version": "1.0.2",
+  "rank": 11227,
+  "tests_passing": 339
+ },
+ {
+  "id": "importlib-metadata-9.0.0/unleashclient",
+  "release": "importlib-metadata-9.0.0",
+  "project": "unleashclient",
+  "version": "6.7.0",
+  "rank": 2810,
+  "tests_passing": 93
+ },
+ {
+  "id": "importlib-metadata-9.0.0/composio-core",
+  "release": "importlib-metadata-9.0.0",
+  "project": "composio-core",
+  "version": "0.7.21",
+  "rank": 9889,
+  "tests_passing": 81
+ },
+ {
+  "id": "importlib-metadata-9.0.0/docstring-to-markdown",
+  "release": "importlib-metadata-9.0.0",
+  "project": "docstring-to-markdown",
+  "version": "0.17",
+  "rank": 3758,
+  "tests_passing": 111
+ },
+ {
+  "id": "importlib-metadata-9.0.0/fawltydeps",
+  "release": "importlib-metadata-9.0.0",
+  "project": "fawltydeps",
+  "version": "0.20.0",
+  "rank": 8008,
+  "tests_passing": 1390
+ },
+ {
+  "id": "huggingface-hub-1.0.0/smolagents",
+  "release": "huggingface-hub-1.0.0",
+  "project": "smolagents",
+  "version": "1.22.0",
+  "rank": 5031,
+  "tests_passing": 634
+ },
+ {
+  "id": "huggingface-hub-1.0.0/argilla",
+  "release": "huggingface-hub-1.0.0",
+  "project": "argilla",
+  "version": "2.8.0",
+  "rank": 13262,
+  "tests_passing": 213
+ },
+ {
+  "id": "huggingface-hub-1.0.0/kernels",
+  "release": "huggingface-hub-1.0.0",
+  "project": "kernels",
+  "version": "0.10.4",
+  "rank": 3495,
+  "tests_passing": 14
+ },
+ {
+  "id": "huggingface-hub-1.0.0/optimum-quanto",
+  "release": "huggingface-hub-1.0.0",
+  "project": "optimum-quanto",
+  "version": "0.2.7",
+  "rank": 7181,
+  "tests_passing": 2059
+ },
+ {
+  "id": "huggingface-hub-1.0.0/truss",
+  "release": "huggingface-hub-1.0.0",
+  "project": "truss",
+  "version": "0.11.15",
+  "rank": 6744,
+  "tests_passing": 567
+ },
+ {
+  "id": "cachetools-7.0.0/taskflow",
+  "release": "cachetools-7.0.0",
+  "project": "taskflow",
+  "version": "6.1.0",
+  "rank": 12951,
+  "tests_passing": 1376
+ },
+ {
+  "id": "cachetools-7.0.0/ms-fabric-cli",
+  "release": "cachetools-7.0.0",
+  "project": "ms-fabric-cli",
+  "version": "1.3.1",
+  "rank": 8693,
+  "tests_passing": 402
+ },
+ {
+  "id": "cachetools-7.0.0/mcp-atlassian",
+  "release": "cachetools-7.0.0",
+  "project": "mcp-atlassian",
+  "version": "0.13.0",
+  "rank": 3164,
+  "tests_passing": 1059
+ },
+ {
+  "id": "cachetools-7.0.0/rio-tiler",
+  "release": "cachetools-7.0.0",
+  "project": "rio-tiler",
+  "version": "8.0.5",
+  "rank": 5691,
+  "tests_passing": 313
+ },
+ {
+  "id": "cachetools-7.0.0/dstack",
+  "release": "cachetools-7.0.0",
+  "project": "dstack",
+  "version": "0.20.7",
+  "rank": 9689,
+  "tests_passing": 1483
+ },
+ {
+  "id": "cachetools-7.0.0/cachetools-async",
+  "release": "cachetools-7.0.0",
+  "project": "cachetools-async",
+  "version": "0.0.5",
+  "rank": 4942,
+  "tests_passing": 25
+ },
+ {
+  "id": "cachetools-7.0.0/b2luigi",
+  "release": "cachetools-7.0.0",
+  "project": "b2luigi",
+  "version": "1.2.7",
+  "rank": 7044,
+  "tests_passing": 144
+ },
+ {
+  "id": "cachetools-7.0.0/tox",
+  "release": "cachetools-7.0.0",
+  "project": "tox",
+  "version": "4.34.1",
+  "rank": 924,
+  "tests_passing": 1926
+ },
+ {
+  "id": "cachetools-7.0.0/duplocloud-client",
+  "release": "cachetools-7.0.0",
+  "project": "duplocloud-client",
+  "version": "0.3.8",
+  "rank": 9735,
+  "tests_passing": 49
+ },
+ {
+  "id": "cachetools-7.0.0/prefect-cloud",
+  "release": "cachetools-7.0.0",
+  "project": "prefect-cloud",
+  "version": "0.1.9",
+  "rank": 2969,
+  "tests_passing": 266
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/python-quickbooks",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "python-quickbooks",
+  "version": "0.9.7",
+  "rank": 4513,
+  "tests_passing": 176
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/twitter-ads",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "twitter-ads",
+  "version": "11.0.0",
+  "rank": 13094,
+  "tests_passing": 29
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/exchangelib",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "exchangelib",
+  "version": "5.2.0",
+  "rank": 3967,
+  "tests_passing": 61
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/apprise",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "apprise",
+  "version": "1.7.4",
+  "rank": 1290,
+  "tests_passing": 416
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/python-upwork-oauth2",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "python-upwork-oauth2",
+  "version": "3.1.0",
+  "rank": 14471,
+  "tests_passing": 115
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/python-twitter",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "python-twitter",
+  "version": "3.5",
+  "rank": 10918,
+  "tests_passing": 186
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/kubernetes",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "kubernetes",
+  "version": "29.0.0",
+  "rank": 352,
+  "tests_passing": 241
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/twython",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "twython",
+  "version": "3.9.1",
+  "rank": 13292,
+  "tests_passing": 34
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/google-auth-oauthlib",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "google-auth-oauthlib",
+  "version": "1.2.0",
+  "rank": 277,
+  "tests_passing": 32
+ },
+ {
+  "id": "requests-oauthlib-2.0.0/mollie-api-python",
+  "release": "requests-oauthlib-2.0.0",
+  "project": "mollie-api-python",
+  "version": "3.6.0",
+  "rank": 13062,
+  "tests_passing": 264
+ },
+ {
+  "id": "more-itertools-11.0.0/wolframalpha",
+  "release": "more-itertools-11.0.0",
+  "project": "wolframalpha",
+  "version": "5.1.3",
+  "rank": 9075,
+  "tests_passing": 22
+ },
+ {
+  "id": "more-itertools-11.0.0/sqlframe",
+  "release": "more-itertools-11.0.0",
+  "project": "sqlframe",
+  "version": "4.1.0",
+  "rank": 11238,
+  "tests_passing": 1792
+ },
+ {
+  "id": "more-itertools-11.0.0/configspace",
+  "release": "more-itertools-11.0.0",
+  "project": "configspace",
+  "version": "1.2.2",
+  "rank": 7832,
+  "tests_passing": 330
+ },
+ {
+  "id": "more-itertools-11.0.0/openapi-core",
+  "release": "more-itertools-11.0.0",
+  "project": "openapi-core",
+  "version": "0.23.0",
+  "rank": 2157,
+  "tests_passing": 1450
+ },
+ {
+  "id": "more-itertools-11.0.0/music21",
+  "release": "more-itertools-11.0.0",
+  "project": "music21",
+  "version": "9.9.1",
+  "rank": 3892,
+  "tests_passing": 541
+ },
+ {
+  "id": "more-itertools-11.0.0/mdformat-mkdocs",
+  "release": "more-itertools-11.0.0",
+  "project": "mdformat-mkdocs",
+  "version": "5.1.4",
+  "rank": 8139,
+  "tests_passing": 251
+ },
+ {
+  "id": "more-itertools-11.0.0/haystack-ai",
+  "release": "more-itertools-11.0.0",
+  "project": "haystack-ai",
+  "version": "2.27.0",
+  "rank": 4980,
+  "tests_passing": 5094
+ },
+ {
+  "id": "more-itertools-11.0.0/apify-client",
+  "release": "more-itertools-11.0.0",
+  "project": "apify-client",
+  "version": "2.5.0",
+  "rank": 2413,
+  "tests_passing": 123
+ },
+ {
+  "id": "more-itertools-11.0.0/lm-eval",
+  "release": "more-itertools-11.0.0",
+  "project": "lm-eval",
+  "version": "0.4.11",
+  "rank": 4096,
+  "tests_passing": 299
+ },
+ {
+  "id": "more-itertools-11.0.0/launchable",
+  "release": "more-itertools-11.0.0",
+  "project": "launchable",
+  "version": "1.121.2",
+  "rank": 9291,
+  "tests_passing": 231
+ },
+ {
+  "id": "redis-8.0.0/celery-redis-poll",
+  "release": "redis-8.0.0",
+  "project": "celery-redis-poll",
+  "version": "0.1.12",
+  "rank": 13243,
+  "tests_passing": 6
+ },
+ {
+  "id": "redis-8.0.0/celery-redbeat",
+  "release": "redis-8.0.0",
+  "project": "celery-redbeat",
+  "version": "2.3.3",
+  "rank": 1730,
+  "tests_passing": 70
+ },
+ {
+  "id": "redis-8.0.0/celery-redis-cluster",
+  "release": "redis-8.0.0",
+  "project": "celery-redis-cluster",
+  "version": "0.2.3",
+  "rank": 12966,
+  "tests_passing": 6
+ },
+ {
+  "id": "redis-8.0.0/flask-redis",
+  "release": "redis-8.0.0",
+  "project": "flask-redis",
+  "version": "0.4.0",
+  "rank": 11676,
+  "tests_passing": 7
+ },
+ {
+  "id": "redis-8.0.0/pydantic-ai-todo",
+  "release": "redis-8.0.0",
+  "project": "pydantic-ai-todo",
+  "version": "0.2.3",
+  "rank": 7821,
+  "tests_passing": 273
+ },
+ {
+  "id": "redis-8.0.0/websockify",
+  "release": "redis-8.0.0",
+  "project": "websockify",
+  "version": "0.13.0",
+  "rank": 7088,
+  "tests_passing": 85
+ },
+ {
+  "id": "redis-8.0.0/pyramid-session-redis",
+  "release": "redis-8.0.0",
+  "project": "pyramid-session-redis",
+  "version": "1.8.1",
+  "rank": 13770,
+  "tests_passing": 190
+ },
+ {
+  "id": "redis-8.0.0/pytest-redis",
+  "release": "redis-8.0.0",
+  "project": "pytest-redis",
+  "version": "4.0.0",
+  "rank": 8267,
+  "tests_passing": 20
+ },
+ {
+  "id": "redis-8.0.0/spotipy",
+  "release": "redis-8.0.0",
+  "project": "spotipy",
+  "version": "2.26.0",
+  "rank": 6976,
+  "tests_passing": 35
+ },
+ {
+  "id": "redis-8.0.0/rltest",
+  "release": "redis-8.0.0",
+  "project": "rltest",
+  "version": "0.7.26",
+  "rank": 10573,
+  "tests_passing": 123
+ },
+ {
+  "id": "cloudpickle-3.0.0/submitit",
+  "release": "cloudpickle-3.0.0",
+  "project": "submitit",
+  "version": "1.5.0",
+  "rank": 2901,
+  "tests_passing": 63
+ },
+ {
+  "id": "cloudpickle-3.0.0/dask",
+  "release": "cloudpickle-3.0.0",
+  "project": "dask",
+  "version": "2023.10.0",
+  "rank": 617,
+  "tests_passing": 683
+ },
+ {
+  "id": "cloudpickle-3.0.0/spyder-kernels",
+  "release": "cloudpickle-3.0.0",
+  "project": "spyder-kernels",
+  "version": "2.4.4",
+  "rank": 12257,
+  "tests_passing": 70
+ },
+ {
+  "id": "cloudpickle-3.0.0/coffea",
+  "release": "cloudpickle-3.0.0",
+  "project": "coffea",
+  "version": "0.7.22",
+  "rank": 11043,
+  "tests_passing": 284
+ },
+ {
+  "id": "cloudpickle-3.0.0/tensordict",
+  "release": "cloudpickle-3.0.0",
+  "project": "tensordict",
+  "version": "0.2.0",
+  "rank": 3234,
+  "tests_passing": 23554
+ },
+ {
+  "id": "flask-3.0.0/flask-socketio",
+  "release": "flask-3.0.0",
+  "project": "flask-socketio",
+  "version": "5.3.6",
+  "rank": 2838,
+  "tests_passing": 39
+ },
+ {
+  "id": "flask-3.0.0/flask-apispec",
+  "release": "flask-3.0.0",
+  "project": "flask-apispec",
+  "version": "0.11.4",
+  "rank": 7474,
+  "tests_passing": 55
+ },
+ {
+  "id": "flask-3.0.0/flask-moment",
+  "release": "flask-3.0.0",
+  "project": "flask-moment",
+  "version": "1.0.5",
+  "rank": 9893,
+  "tests_passing": 41
+ },
+ {
+  "id": "flask-3.0.0/apiflask",
+  "release": "flask-3.0.0",
+  "project": "apiflask",
+  "version": "2.0.2",
+  "rank": 8134,
+  "tests_passing": 276
+ },
+ {
+  "id": "flask-3.0.0/firebase-functions",
+  "release": "flask-3.0.0",
+  "project": "firebase-functions",
+  "version": "0.1.1",
+  "rank": 5981,
+  "tests_passing": 54
+ },
+ {
+  "id": "flask-3.0.0/flask-restful",
+  "release": "flask-3.0.0",
+  "project": "flask-restful",
+  "version": "0.3.10",
+  "rank": 2989,
+  "tests_passing": 262
+ },
+ {
+  "id": "flask-3.0.0/flask-redis",
+  "release": "flask-3.0.0",
+  "project": "flask-redis",
+  "version": "0.4.0",
+  "rank": 11676,
+  "tests_passing": 7
+ },
+ {
+  "id": "flask-3.0.0/locust",
+  "release": "flask-3.0.0",
+  "project": "locust",
+  "version": "2.16.1",
+  "rank": 1206,
+  "tests_passing": 512
+ },
+ {
+  "id": "flask-3.0.0/flask-httpauth",
+  "release": "flask-3.0.0",
+  "project": "flask-httpauth",
+  "version": "4.8.0",
+  "rank": 3832,
+  "tests_passing": 119
+ },
+ {
+  "id": "flask-3.0.0/flask-seasurf",
+  "release": "flask-3.0.0",
+  "project": "flask-seasurf",
+  "version": "1.1.1",
+  "rank": 14678,
+  "tests_passing": 19
+ },
+ {
+  "id": "chardet-6.0.0/swebench",
+  "release": "chardet-6.0.0",
+  "project": "swebench",
+  "version": "4.1.0",
+  "rank": 1014,
+  "tests_passing": 8
+ },
+ {
+  "id": "chardet-6.0.0/tabulator",
+  "release": "chardet-6.0.0",
+  "project": "tabulator",
+  "version": "1.53.5",
+  "rank": 13201,
+  "tests_passing": 236
+ },
+ {
+  "id": "chardet-6.0.0/diff-cover",
+  "release": "chardet-6.0.0",
+  "project": "diff-cover",
+  "version": "10.2.0",
+  "rank": 705,
+  "tests_passing": 352
+ },
+ {
+  "id": "chardet-6.0.0/prance",
+  "release": "chardet-6.0.0",
+  "project": "prance",
+  "version": "25.4.8.0",
+  "rank": 1959,
+  "tests_passing": 94
+ },
+ {
+  "id": "chardet-6.0.0/readability-lxml",
+  "release": "chardet-6.0.0",
+  "project": "readability-lxml",
+  "version": "0.8.4.1",
+  "rank": 3312,
+  "tests_passing": 16
+ },
+ {
+  "id": "chardet-6.0.0/dataflows-tabulator",
+  "release": "chardet-6.0.0",
+  "project": "dataflows-tabulator",
+  "version": "1.54.3",
+  "rank": 7053,
+  "tests_passing": 240
+ },
+ {
+  "id": "chardet-6.0.0/pdf2zh-next",
+  "release": "chardet-6.0.0",
+  "project": "pdf2zh-next",
+  "version": "2.8.2",
+  "rank": 13388,
+  "tests_passing": 49
+ },
+ {
+  "id": "chardet-6.0.0/pyshex",
+  "release": "chardet-6.0.0",
+  "project": "pyshex",
+  "version": "0.8.1",
+  "rank": 4181,
+  "tests_passing": 95
+ },
+ {
+  "id": "chardet-6.0.0/debian-inspector",
+  "release": "chardet-6.0.0",
+  "project": "debian-inspector",
+  "version": "31.1.1",
+  "rank": 9198,
+  "tests_passing": 137
+ },
+ {
+  "id": "chardet-6.0.0/beangulp",
+  "release": "chardet-6.0.0",
+  "project": "beangulp",
+  "version": "0.2.0",
+  "rank": 13556,
+  "tests_passing": 131
+ },
+ {
+  "id": "langchain-core-1.0.0/langgraph-supervisor",
+  "release": "langchain-core-1.0.0",
+  "project": "langgraph-supervisor",
+  "version": "0.0.29",
+  "rank": 5211,
+  "tests_passing": 13
+ },
+ {
+  "id": "langchain-core-1.0.0/langgraph-checkpoint",
+  "release": "langchain-core-1.0.0",
+  "project": "langgraph-checkpoint",
+  "version": "2.1.2",
+  "rank": 436,
+  "tests_passing": 94
+ },
+ {
+  "id": "langchain-core-1.0.0/uipath-langchain",
+  "release": "langchain-core-1.0.0",
+  "project": "uipath-langchain",
+  "version": "0.0.140",
+  "rank": 6171,
+  "tests_passing": 13
+ },
+ {
+  "id": "langchain-core-1.0.0/langchain-google-vertexai",
+  "release": "langchain-core-1.0.0",
+  "project": "langchain-google-vertexai",
+  "version": "2.1.2",
+  "rank": 628,
+  "tests_passing": 175
+ },
+ {
+  "id": "langchain-core-1.0.0/ragas",
+  "release": "langchain-core-1.0.0",
+  "project": "ragas",
+  "version": "0.3.7",
+  "rank": 3963,
+  "tests_passing": 536
+ },
+ {
+  "id": "langchain-core-1.0.0/langchain-mcp-adapters",
+  "release": "langchain-core-1.0.0",
+  "project": "langchain-mcp-adapters",
+  "version": "0.1.11",
+  "rank": 1567,
+  "tests_passing": 51
+ },
+ {
+  "id": "langchain-core-1.0.0/langsmith-mcp-server",
+  "release": "langchain-core-1.0.0",
+  "project": "langsmith-mcp-server",
+  "version": "0.0.7",
+  "rank": 11244,
+  "tests_passing": 47
+ },
+ {
+  "id": "transformers-5.0.0/unstructured-inference",
+  "release": "transformers-5.0.0",
+  "project": "unstructured-inference",
+  "version": "1.1.7",
+  "rank": 5440,
+  "tests_passing": 120
+ },
+ {
+  "id": "transformers-5.0.0/deepparse",
+  "release": "transformers-5.0.0",
+  "project": "deepparse",
+  "version": "0.9.14",
+  "rank": 7073,
+  "tests_passing": 334
+ },
+ {
+  "id": "transformers-5.0.0/tinker-cookbook",
+  "release": "transformers-5.0.0",
+  "project": "tinker-cookbook",
+  "version": "0.1.0",
+  "rank": 6047,
+  "tests_passing": 22
+ },
+ {
+  "id": "ipython-9.0.0/pyvis",
+  "release": "ipython-9.0.0",
+  "project": "pyvis",
+  "version": "0.3.2",
+  "rank": 3083,
+  "tests_passing": 46
+ },
+ {
+  "id": "ipython-9.0.0/nbqa",
+  "release": "ipython-9.0.0",
+  "project": "nbqa",
+  "version": "1.9.1",
+  "rank": 4548,
+  "tests_passing": 119
+ },
+ {
+  "id": "ipython-9.0.0/myst-nb",
+  "release": "ipython-9.0.0",
+  "project": "myst-nb",
+  "version": "1.2.0",
+  "rank": 5136,
+  "tests_passing": 85
+ },
+ {
+  "id": "ipython-9.0.0/mediapy",
+  "release": "ipython-9.0.0",
+  "project": "mediapy",
+  "version": "1.2.2",
+  "rank": 4455,
+  "tests_passing": 49
+ },
+ {
+  "id": "ipython-9.0.0/ipykernel",
+  "release": "ipython-9.0.0",
+  "project": "ipykernel",
+  "version": "6.29.5",
+  "rank": 398,
+  "tests_passing": 10
+ },
+ {
+  "id": "ipython-9.0.0/ipdb",
+  "release": "ipython-9.0.0",
+  "project": "ipdb",
+  "version": "0.13.13",
+  "rank": 1100,
+  "tests_passing": 19
+ },
+ {
+  "id": "ipython-9.0.0/bigquery-magics",
+  "release": "ipython-9.0.0",
+  "project": "bigquery-magics",
+  "version": "0.6.0",
+  "rank": 13041,
+  "tests_passing": 20
+ },
+ {
+  "id": "ipython-9.0.0/androguard",
+  "release": "ipython-9.0.0",
+  "project": "androguard",
+  "version": "4.1.3",
+  "rank": 3102,
+  "tests_passing": 129
+ },
+ {
+  "id": "ipython-9.0.0/scrapbook",
+  "release": "ipython-9.0.0",
+  "project": "scrapbook",
+  "version": "0.5.0",
+  "rank": 7493,
+  "tests_passing": 86
+ },
+ {
+  "id": "ipython-9.0.0/ipywidgets",
+  "release": "ipython-9.0.0",
+  "project": "ipywidgets",
+  "version": "8.1.5",
+  "rank": 590,
+  "tests_passing": 309
+ },
+ {
+  "id": "xmltodict-1.0.0/wolframalpha",
+  "release": "xmltodict-1.0.0",
+  "project": "wolframalpha",
+  "version": "5.1.3",
+  "rank": 9075,
+  "tests_passing": 22
+ },
+ {
+  "id": "xmltodict-1.0.0/motmetrics",
+  "release": "xmltodict-1.0.0",
+  "project": "motmetrics",
+  "version": "1.4.0",
+  "rank": 14314,
+  "tests_passing": 27
+ },
+ {
+  "id": "xmltodict-1.0.0/okta",
+  "release": "xmltodict-1.0.0",
+  "project": "okta",
+  "version": "2.9.13",
+  "rank": 4004,
+  "tests_passing": 329
+ },
+ {
+  "id": "xmltodict-1.0.0/pywinrm",
+  "release": "xmltodict-1.0.0",
+  "project": "pywinrm",
+  "version": "0.5.0",
+  "rank": 2676,
+  "tests_passing": 63
+ },
+ {
+  "id": "xmltodict-1.0.0/pook",
+  "release": "xmltodict-1.0.0",
+  "project": "pook",
+  "version": "2.1.4",
+  "rank": 6605,
+  "tests_passing": 232
+ },
+ {
+  "id": "xmltodict-1.0.0/mobsfscan",
+  "release": "xmltodict-1.0.0",
+  "project": "mobsfscan",
+  "version": "0.4.5",
+  "rank": 12889,
+  "tests_passing": 5
+ },
+ {
+  "id": "xmltodict-1.0.0/spdx-tools",
+  "release": "xmltodict-1.0.0",
+  "project": "spdx-tools",
+  "version": "0.8.3",
+  "rank": 1675,
+  "tests_passing": 871
+ },
+ {
+  "id": "xmltodict-1.0.0/pymatreader",
+  "release": "xmltodict-1.0.0",
+  "project": "pymatreader",
+  "version": "1.1.0",
+  "rank": 13774,
+  "tests_passing": 29
+ },
+ {
+  "id": "xmltodict-1.0.0/cumulusci",
+  "release": "xmltodict-1.0.0",
+  "project": "cumulusci",
+  "version": "4.6.0",
+  "rank": 12767,
+  "tests_passing": 2869
+ },
+ {
+  "id": "xmltodict-1.0.0/jc",
+  "release": "xmltodict-1.0.0",
+  "project": "jc",
+  "version": "1.25.5",
+  "rank": 5454,
+  "tests_passing": 1309
+ },
+ {
+  "id": "paramiko-5.0.0/pytest-sftpserver",
+  "release": "paramiko-5.0.0",
+  "project": "pytest-sftpserver",
+  "version": "1.3.0",
+  "rank": 4107,
+  "tests_passing": 49
+ },
+ {
+  "id": "paramiko-5.0.0/juju",
+  "release": "paramiko-5.0.0",
+  "project": "juju",
+  "version": "3.6.1.3",
+  "rank": 9108,
+  "tests_passing": 270
+ },
+ {
+  "id": "paramiko-5.0.0/mocksftp",
+  "release": "paramiko-5.0.0",
+  "project": "mocksftp",
+  "version": "1.0.1",
+  "rank": 14667,
+  "tests_passing": 19
+ },
+ {
+  "id": "paramiko-5.0.0/morphcloud",
+  "release": "paramiko-5.0.0",
+  "project": "morphcloud",
+  "version": "0.1.111",
+  "rank": 13287,
+  "tests_passing": 81
+ },
+ {
+  "id": "paramiko-5.0.0/mock-ssh-server",
+  "release": "paramiko-5.0.0",
+  "project": "mock-ssh-server",
+  "version": "0.9.1",
+  "rank": 10259,
+  "tests_passing": 26
+ },
+ {
+  "id": "paramiko-5.0.0/pulsar-galaxy-lib",
+  "release": "paramiko-5.0.0",
+  "project": "pulsar-galaxy-lib",
+  "version": "0.15.14",
+  "rank": 13889,
+  "tests_passing": 35
+ },
+ {
+  "id": "paramiko-5.0.0/dagster-ssh",
+  "release": "paramiko-5.0.0",
+  "project": "dagster-ssh",
+  "version": "0.29.4",
+  "rank": 14465,
+  "tests_passing": 9
+ },
+ {
+  "id": "paramiko-5.0.0/dstack",
+  "release": "paramiko-5.0.0",
+  "project": "dstack",
+  "version": "0.20.19",
+  "rank": 9689,
+  "tests_passing": 1989
+ },
+ {
+  "id": "paramiko-5.0.0/lithops",
+  "release": "paramiko-5.0.0",
+  "project": "lithops",
+  "version": "3.6.4",
+  "rank": 11195,
+  "tests_passing": 37
+ },
+ {
+  "id": "paramiko-5.0.0/ncclient",
+  "release": "paramiko-5.0.0",
+  "project": "ncclient",
+  "version": "0.7.1",
+  "rank": 4779,
+  "tests_passing": 276
+ },
+ {
+  "id": "marshmallow-4.0.0/marshmallow-dataclass",
+  "release": "marshmallow-4.0.0",
+  "project": "marshmallow-dataclass",
+  "version": "8.7.1",
+  "rank": 2116,
+  "tests_passing": 116
+ },
+ {
+  "id": "marshmallow-4.0.0/marshmallow-sqlalchemy",
+  "release": "marshmallow-4.0.0",
+  "project": "marshmallow-sqlalchemy",
+  "version": "1.4.2",
+  "rank": 2049,
+  "tests_passing": 106
+ },
+ {
+  "id": "marshmallow-4.0.0/pytenable",
+  "release": "marshmallow-4.0.0",
+  "project": "pytenable",
+  "version": "1.7.4",
+  "rank": 8069,
+  "tests_passing": 2133
+ },
+ {
+  "id": "marshmallow-4.0.0/flask-apispec",
+  "release": "marshmallow-4.0.0",
+  "project": "flask-apispec",
+  "version": "0.11.4",
+  "rank": 7474,
+  "tests_passing": 55
+ },
+ {
+  "id": "marshmallow-4.0.0/apiflask",
+  "release": "marshmallow-4.0.0",
+  "project": "apiflask",
+  "version": "2.4.0",
+  "rank": 8134,
+  "tests_passing": 303
+ },
+ {
+  "id": "marshmallow-4.0.0/environs",
+  "release": "marshmallow-4.0.0",
+  "project": "environs",
+  "version": "14.1.1",
+  "rank": 2386,
+  "tests_passing": 107
+ },
+ {
+  "id": "marshmallow-4.0.0/flask-marshmallow",
+  "release": "marshmallow-4.0.0",
+  "project": "flask-marshmallow",
+  "version": "1.3.0",
+  "rank": 3767,
+  "tests_passing": 49
+ },
+ {
+  "id": "marshmallow-4.0.0/paramtools",
+  "release": "marshmallow-4.0.0",
+  "project": "paramtools",
+  "version": "0.19.0",
+  "rank": 11694,
+  "tests_passing": 135
+ },
+ {
+  "id": "marshmallow-4.0.0/safety",
+  "release": "marshmallow-4.0.0",
+  "project": "safety",
+  "version": "3.3.1",
+  "rank": 2250,
+  "tests_passing": 136
+ },
+ {
+  "id": "marshmallow-4.0.0/flask-accepts",
+  "release": "marshmallow-4.0.0",
+  "project": "flask-accepts",
+  "version": "1.0.1",
+  "rank": 14019,
+  "tests_passing": 88
+ },
+ {
+  "id": "termcolor-3.0.0/mmengine",
+  "release": "termcolor-3.0.0",
+  "project": "mmengine",
+  "version": "0.10.7",
+  "rank": 7395,
+  "tests_passing": 336
+ },
+ {
+  "id": "termcolor-3.0.0/rootpath",
+  "release": "termcolor-3.0.0",
+  "project": "rootpath",
+  "version": "0.1.1",
+  "rank": 14943,
+  "tests_passing": 8
+ },
+ {
+  "id": "termcolor-3.0.0/texterrors",
+  "release": "termcolor-3.0.0",
+  "project": "texterrors",
+  "version": "1.0.8",
+  "rank": 10382,
+  "tests_passing": 8
+ },
+ {
+  "id": "termcolor-3.0.0/awslogs",
+  "release": "termcolor-3.0.0",
+  "project": "awslogs",
+  "version": "0.15.0",
+  "rank": 10744,
+  "tests_passing": 26
+ },
+ {
+  "id": "termcolor-3.0.0/fire",
+  "release": "termcolor-3.0.0",
+  "project": "fire",
+  "version": "0.7.0",
+  "rank": 815,
+  "tests_passing": 273
+ },
+ {
+  "id": "termcolor-3.0.0/udapi",
+  "release": "termcolor-3.0.0",
+  "project": "udapi",
+  "version": "0.4.0",
+  "rank": 8285,
+  "tests_passing": 17
+ },
+ {
+  "id": "termcolor-3.0.0/pykdebugparser",
+  "release": "termcolor-3.0.0",
+  "project": "pykdebugparser",
+  "version": "1.2.4",
+  "rank": 7045,
+  "tests_passing": 69
+ },
+ {
+  "id": "termcolor-3.0.0/pypistats",
+  "release": "termcolor-3.0.0",
+  "project": "pypistats",
+  "version": "1.9.0",
+  "rank": 13200,
+  "tests_passing": 117
+ },
+ {
+  "id": "termcolor-3.0.0/pytest-sugar",
+  "release": "termcolor-3.0.0",
+  "project": "pytest-sugar",
+  "version": "1.0.0",
+  "rank": 1376,
+  "tests_passing": 27
+ },
+ {
+  "id": "termcolor-3.0.0/openhands-ai",
+  "release": "termcolor-3.0.0",
+  "project": "openhands-ai",
+  "version": "0.30.1",
+  "rank": 8465,
+  "tests_passing": 772
+ }
+]

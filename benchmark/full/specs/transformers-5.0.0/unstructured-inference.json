@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "transformers",
+    "old": "4.57.6",
+    "new": "5.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-01-26T10:46:44.880297+00:00",
+  "dependent": {
+    "name": "unstructured-inference",
+    "source": {
+      "github": "Unstructured-IO/unstructured-inference",
+      "commit": "5843ae2553f80518986f951b3c36680ec6048569"
+    },
+    "requirements_files": [
+      "requirements/test.in"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

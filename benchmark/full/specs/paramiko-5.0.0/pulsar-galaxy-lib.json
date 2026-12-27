@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "paramiko",
+    "old": "4.0.0",
+    "new": "5.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-09T18:28:51.295900+00:00",
+  "dependent": {
+    "name": "pulsar-galaxy-lib",
+    "source": {
+      "github": "galaxyproject/pulsar",
+      "commit": "09e91830bc5e6300968e83d60259a6a227e01827"
+    },
+    "requirements_files": [
+      "dev-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

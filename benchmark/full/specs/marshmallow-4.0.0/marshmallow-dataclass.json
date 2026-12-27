@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "marshmallow",
+    "old": "3.26.1",
+    "new": "4.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-04-17T02:25:54.375729+00:00",
+  "dependent": {
+    "name": "marshmallow-dataclass",
+    "source": {
+      "github": "lovasoa/marshmallow_dataclass",
+      "commit": "9812e50d3324d3e78d1094a6ed62417e2b03f987"
+    },
+    "extras": [
+      "tests"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

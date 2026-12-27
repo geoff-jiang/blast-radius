@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "marshmallow",
+    "old": "3.26.1",
+    "new": "4.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-04-17T02:25:54.375729+00:00",
+  "dependent": {
+    "name": "safety",
+    "source": {
+      "github": "pyupio/safety",
+      "commit": "d3d2faf68840805099dd3b13329fc2d01003ee25"
+    },
+    "extra_requirements": [
+      "coverage[toml]>=6.0",
+      "pytest==8.3.4",
+      "pyinstaller==6.11.1",
+      "commitizen",
+      "tomli"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

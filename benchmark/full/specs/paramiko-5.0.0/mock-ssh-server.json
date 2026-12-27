@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "paramiko",
+    "old": "4.0.0",
+    "new": "5.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-09T18:28:51.295900+00:00",
+  "dependent": {
+    "name": "mock-ssh-server",
+    "source": {
+      "github": "carletes/mock-ssh-server",
+      "commit": "11e189818ef11c89900253e7a1dfd97080fd6b45"
+    },
+    "requirements_files": [
+      "requirements-devel.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

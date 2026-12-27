@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "pyshex",
+    "source": {
+      "github": "hsolbrig/PyShEx",
+      "commit": "947593ea0c37ab2db6b9dd28065717a69412a6bc"
+    },
+    "requirements_files": [
+      "requirements-dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "PBR_VERSION": "0.8.1"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

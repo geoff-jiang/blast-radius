@@ -1,0 +1,32 @@
+{
+  "library": {
+    "name": "importlib-metadata",
+    "old": "8.8.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-20T06:42:56.665400+00:00",
+  "dependent": {
+    "name": "qiskit-ionq",
+    "source": {
+      "github": "qiskit-community/qiskit-ionq",
+      "commit": "be6b5da138a38b8e47c41dd1f718081a342b6aa3"
+    },
+    "extras": [
+      "test"
+    ],
+    "requirements_files": [
+      "requirements-test.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-mock",
+      "pytest-cov",
+      "requests-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

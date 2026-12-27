@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "ipython",
+    "old": "8.32.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-02-28T10:24:09.687070+00:00",
+  "dependent": {
+    "name": "bigquery-magics",
+    "source": {
+      "github": "googleapis/python-bigquery-magics",
+      "commit": "6c2ac31723ce7a170cdb2f892a8f151667cb4873"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

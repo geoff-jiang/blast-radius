@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "xmltodict",
+    "old": "0.15.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-12T18:48:45.544234+00:00",
+  "dependent": {
+    "name": "motmetrics",
+    "source": {
+      "github": "cheind/py-motmetrics",
+      "commit": "3dc05b475766509e04b2fa640b5ed38ee09e0d94"
+    },
+    "requirements_files": [
+      "requirements_dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-benchmark"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

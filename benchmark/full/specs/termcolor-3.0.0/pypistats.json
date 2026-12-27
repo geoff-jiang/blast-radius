@@ -1,0 +1,32 @@
+{
+  "library": {
+    "name": "termcolor",
+    "old": "2.5.0",
+    "new": "3.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-03-31T13:01:27.335888+00:00",
+  "dependent": {
+    "name": "pypistats",
+    "source": {
+      "github": "hugovk/pypistats",
+      "commit": "eb4411bc38ee454619de6f4cafb2af5e1e9c34e9"
+    },
+    "extras": [
+      "tests"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov",
+      "freezegun",
+      "respx"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "1.9.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

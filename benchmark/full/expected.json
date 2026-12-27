@@ -1,0 +1,1794 @@
+{
+ "setuptools-82.0.0/spacy": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.8.11",
+   "3.8.21"
+  ]
+ },
+ "setuptools-82.0.0/shiv": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.8",
+   null
+  ]
+ },
+ "setuptools-82.0.0/dagster-dg-core": {
+  "evidence": "setuptools<82 was added and later removed; the reason given is snowpark",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "1.12.14",
+   "1.13.35"
+  ]
+ },
+ "setuptools-82.0.0/pbr": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "7.0.3",
+   "7.1.3"
+  ]
+ },
+ "setuptools-82.0.0/edk2-pytool-extensions": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.30.6",
+   "0.31.7"
+  ]
+ },
+ "setuptools-82.0.0/pytensor": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.37.0",
+   "3.4.1"
+  ]
+ },
+ "setuptools-82.0.0/launchable": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.118.0",
+   "1.126.1"
+  ]
+ },
+ "setuptools-82.0.0/pygridsynth": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.0.0",
+   null
+  ]
+ },
+ "setuptools-82.0.0/ixnetwork-restpy": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.9.0",
+   "1.13.0"
+  ]
+ },
+ "setuptools-82.0.0/deepeval": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.8.4",
+   "4.3.7"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "pytest-9.0.0/pytest-print": {
+  "evidence": "later versions require pytest>=9.0.2 and move tests from testdir to pytester, with no reason given",
+  "expected": "unclear",
+  "hits": "tests",
+  "looked_at": [
+   "1.2.0",
+   "1.4.2"
+  ]
+ },
+ "pytest-9.0.0/pytest-helpers-namespace": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2021.12.29",
+   null
+  ]
+ },
+ "pytest-9.0.0/pytest-timeout": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.4.0",
+   null
+  ]
+ },
+ "pytest-9.0.0/pytest-arraydiff": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.6.1",
+   "0.7.0"
+  ]
+ },
+ "pytest-9.0.0/pytest-tagging": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.6.0",
+   null
+  ]
+ },
+ "pytest-9.0.0/pytest-rerunfailures": {
+  "evidence": "CHANGES.rst: '... to fix compatibility with pytest >= 9, which asserts that _finalizers is ...'",
+  "expected": "breaks",
+  "hits": "users",
+  "looked_at": [
+   "16.1",
+   "16.7"
+  ]
+ },
+ "pytest-9.0.0/pytest-bdd": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "8.1.0",
+   "9.0.1"
+  ]
+ },
+ "pytest-9.0.0/syrupy": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.0.0",
+   "6.1.1"
+  ]
+ },
+ "pytest-9.0.0/bddl": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.6.0",
+   null
+  ]
+ },
+ "pytest-9.0.0/pytest-console-scripts": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.4.1",
+   null
+  ]
+ },
+ "starlette-1.0.0/starlette-context": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.5.1",
+   null
+  ]
+ },
+ "starlette-1.0.0/sphinx-autobuild": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2025.8.25",
+   null
+  ]
+ },
+ "starlette-1.0.0/assistant-stream": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.31",
+   "0.0.42"
+  ]
+ },
+ "starlette-1.0.0/sse-starlette": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.3.3",
+   "4.0.3"
+  ]
+ },
+ "starlette-1.0.0/dbt-mcp": {
+  "evidence": "starlette~=0.50.0, later ~=1.6.0, with no reason given",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "1.10.0",
+   "2.10.4"
+  ]
+ },
+ "starlette-1.0.0/cadwyn": {
+  "evidence": "CHANGELOG: 'Fixed compatibility with Starlette 1.0.0 which removed the deprecated TemplateResponse(name, context) calling convention'",
+  "expected": "breaks",
+  "hits": "users",
+  "looked_at": [
+   "6.1.0",
+   "9.2.2"
+  ]
+ },
+ "starlette-1.0.0/sqladmin": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.23.0",
+   "0.34.0"
+  ]
+ },
+ "starlette-1.0.0/dagster-webserver": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.12.20",
+   "1.13.35"
+  ]
+ },
+ "starlette-1.0.0/starlette-cramjam": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.6.0",
+   "0.8.0"
+  ]
+ },
+ "starlette-1.0.0/shiny": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.6.0",
+   "1.11.0"
+  ]
+ },
+ "platformdirs-4.0.0/pylint": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.0.2",
+   "3.3.1"
+  ]
+ },
+ "platformdirs-4.0.0/pdm": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.10.1",
+   "2.20.1"
+  ]
+ },
+ "platformdirs-4.0.0/pyink": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "23.10.0",
+   "24.10.0"
+  ]
+ },
+ "platformdirs-4.0.0/zeep": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.2.1",
+   "4.3.1"
+  ]
+ },
+ "platformdirs-4.0.0/libpysal": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.9.2",
+   "4.12.1"
+  ]
+ },
+ "platformdirs-4.0.0/jupyter-core": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.5.0",
+   "5.7.2"
+  ]
+ },
+ "platformdirs-4.0.0/pytools": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2023.1.1",
+   "2024.1.14"
+  ]
+ },
+ "platformdirs-4.0.0/apeye": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.4.1",
+   null
+  ]
+ },
+ "platformdirs-4.0.0/urlextract": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.8.0",
+   "1.9.0"
+  ]
+ },
+ "platformdirs-4.0.0/openstacksdk": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.0.0",
+   "4.1.0"
+  ]
+ },
+ "pathspec-1.0.0/mcp-agent": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.6",
+   null
+  ]
+ },
+ "pathspec-1.0.0/mkdocs-macros-plugin": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.5.0",
+   null
+  ]
+ },
+ "pathspec-1.0.0/pycln": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.6.0",
+   "2.6.1"
+  ]
+ },
+ "pathspec-1.0.0/tecton": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.2.13",
+   "1.0.42"
+  ]
+ },
+ "pathspec-1.0.0/scantree": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.4",
+   null
+  ]
+ },
+ "pathspec-1.0.0/hatch-mypyc": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.16.0",
+   null
+  ]
+ },
+ "pathspec-1.0.0/kedro-viz": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "12.2.0",
+   "12.6.0"
+  ]
+ },
+ "pathspec-1.0.0/serena-agent": {
+  "evidence": "later versions pin pathspec==0.12.1",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "0.1.4",
+   "2.1.0"
+  ]
+ },
+ "pathspec-1.0.0/comfy-cli": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.5.3",
+   "1.33.0"
+  ]
+ },
+ "pathspec-1.0.0/djlint": {
+  "evidence": "settings.py later tries GitIgnorePatternError before GitWildMatchPatternError; the old name still exists as deprecated",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "1.36.4",
+   "1.54.19"
+  ]
+ },
+ "rich-15.0.0/bump-my-version": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.3.0",
+   "1.8.8"
+  ]
+ },
+ "rich-15.0.0/rich-rst": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.3.2",
+   "2.2.0"
+  ]
+ },
+ "rich-15.0.0/dagger-io": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.20.5",
+   "1.0.0"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "rich-15.0.0/uv-secure": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.17.1",
+   "0.17.2"
+  ]
+ },
+ "rich-15.0.0/textual-image": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.11.0",
+   "0.14.4"
+  ]
+ },
+ "rich-15.0.0/any-llm-platform-client": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.4.0",
+   null
+  ]
+ },
+ "rich-15.0.0/mindroom": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2026.3.97",
+   "2026.12.710"
+  ]
+ },
+ "rich-15.0.0/morphcloud": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.111",
+   "0.1.116"
+  ]
+ },
+ "rich-15.0.0/swe-rex": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.4.0",
+   null
+  ]
+ },
+ "rich-15.0.0/bilibili-cli": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.6.2",
+   null
+  ]
+ },
+ "tenacity-9.0.0/inspect-ai": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.3.18",
+   "0.3.116"
+  ]
+ },
+ "tenacity-9.0.0/retryhttp": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.0",
+   "1.3.3"
+  ]
+ },
+ "tenacity-9.0.0/zyte-api": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.6.0",
+   "0.7.1"
+  ]
+ },
+ "tenacity-9.0.0/gcp-pilot": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.26.0",
+   "1.36.0"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "tenacity-9.0.0/celery-redbeat": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.2.0",
+   "2.3.3"
+  ]
+ },
+ "tenacity-9.0.0/prefect-gcp": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.5.15",
+   "0.6.9"
+  ]
+ },
+ "tenacity-9.0.0/pyvespa": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.45.0",
+   "0.59.0"
+  ]
+ },
+ "tenacity-9.0.0/pytest-selenium": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.1.0",
+   null
+  ]
+ },
+ "tenacity-9.0.0/os-brick": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "6.8.0",
+   "6.12.0"
+  ]
+ },
+ "tenacity-9.0.0/stamina": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "24.2.0",
+   "25.1.0"
+  ]
+ },
+ "openai-2.0.0/connectonion": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.2",
+   "1.8.9"
+  ]
+ },
+ "openai-2.0.0/agentscope": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.4",
+   "2.0.9"
+  ]
+ },
+ "openai-2.0.0/mini-swe-agent": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.13.3",
+   "2.4.6"
+  ]
+ },
+ "openai-2.0.0/ragas": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.3.5",
+   "0.4.3"
+  ]
+ },
+ "openai-2.0.0/deepeval": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.6.0",
+   "4.2.7"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "openai-2.0.0/agentdojo": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.34",
+   "0.1.35"
+  ]
+ },
+ "openai-2.0.0/praisonaiagents": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.162",
+   "1.7.9"
+  ]
+ },
+ "openai-2.0.0/composio": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.8.19",
+   "0.25.0"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "openai-2.0.0/verifiers": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.4",
+   "0.3.1"
+  ]
+ },
+ "openai-2.0.0/chroma-mcp": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.6",
+   null
+  ]
+ },
+ "importlib-metadata-9.0.0/wsme": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.12.1",
+   "0.13.0"
+  ]
+ },
+ "importlib-metadata-9.0.0/jupyter-cache": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.1",
+   null
+  ]
+ },
+ "importlib-metadata-9.0.0/pyocd": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.43.1",
+   "0.47.0"
+  ]
+ },
+ "importlib-metadata-9.0.0/pygal": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.1.0",
+   "3.1.3"
+  ]
+ },
+ "importlib-metadata-9.0.0/launchable": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.121.2",
+   "1.126.1"
+  ]
+ },
+ "importlib-metadata-9.0.0/qiskit-ionq": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.2",
+   "1.2.0"
+  ]
+ },
+ "importlib-metadata-9.0.0/unleashclient": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "6.7.0",
+   "7.0.1"
+  ]
+ },
+ "importlib-metadata-9.0.0/composio-core": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.7.21",
+   "0.7.22"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "importlib-metadata-9.0.0/docstring-to-markdown": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.17",
+   null
+  ]
+ },
+ "importlib-metadata-9.0.0/fawltydeps": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.20.0",
+   null
+  ]
+ },
+ "huggingface-hub-1.0.0/smolagents": {
+  "evidence": "1.23.0 added the limit huggingface-hub<1.0.0; 1.25.0 removed it",
+  "expected": "unclear",
+  "hits": "users",
+  "looked_at": [
+   "1.22.0",
+   "1.26.0"
+  ]
+ },
+ "huggingface-hub-1.0.0/argilla": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.8.0",
+   null
+  ]
+ },
+ "huggingface-hub-1.0.0/kernels": {
+  "evidence": "0.4.5 added the limit huggingface_hub<1.0, 0.10.5 raised it to <2.0, with no reason given",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "0.10.4",
+   "0.17.2"
+  ]
+ },
+ "huggingface-hub-1.0.0/optimum-quanto": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.7",
+   null
+  ]
+ },
+ "huggingface-hub-1.0.0/truss": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.11.15",
+   "0.18.36"
+  ]
+ },
+ "cachetools-7.0.0/taskflow": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "6.1.0",
+   "6.5.0"
+  ]
+ },
+ "cachetools-7.0.0/ms-fabric-cli": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.3.1",
+   "1.9.0"
+  ]
+ },
+ "cachetools-7.0.0/mcp-atlassian": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.13.0",
+   "0.25.0"
+  ]
+ },
+ "cachetools-7.0.0/rio-tiler": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "8.0.5",
+   "9.6.1"
+  ]
+ },
+ "cachetools-7.0.0/dstack": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.20.7",
+   "0.22.13"
+  ]
+ },
+ "cachetools-7.0.0/cachetools-async": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.5",
+   null
+  ]
+ },
+ "cachetools-7.0.0/b2luigi": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.2.7",
+   "1.3.0"
+  ]
+ },
+ "cachetools-7.0.0/tox": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.34.1",
+   "4.71.1"
+  ]
+ },
+ "cachetools-7.0.0/duplocloud-client": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.3.8",
+   "0.4.5"
+  ]
+ },
+ "cachetools-7.0.0/prefect-cloud": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.9",
+   "0.2.0"
+  ]
+ },
+ "requests-oauthlib-2.0.0/python-quickbooks": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.9.7",
+   "0.9.11"
+  ]
+ },
+ "requests-oauthlib-2.0.0/twitter-ads": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "11.0.0",
+   null
+  ]
+ },
+ "requests-oauthlib-2.0.0/exchangelib": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.2.0",
+   "5.5.1"
+  ]
+ },
+ "requests-oauthlib-2.0.0/apprise": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.7.4",
+   "1.9.2"
+  ]
+ },
+ "requests-oauthlib-2.0.0/python-upwork-oauth2": {
+  "evidence": "3.2.0 requires requests_oauthlib==1.3.1",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "3.1.0",
+   "3.2.0"
+  ]
+ },
+ "requests-oauthlib-2.0.0/python-twitter": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.5",
+   null
+  ]
+ },
+ "requests-oauthlib-2.0.0/kubernetes": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "29.0.0",
+   "32.0.1"
+  ]
+ },
+ "requests-oauthlib-2.0.0/twython": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.9.1",
+   null
+  ]
+ },
+ "requests-oauthlib-2.0.0/google-auth-oauthlib": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.2.0",
+   "1.2.1"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "requests-oauthlib-2.0.0/mollie-api-python": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.6.0",
+   "3.7.4"
+  ]
+ },
+ "more-itertools-11.0.0/wolframalpha": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.1.3",
+   "5.1.4"
+  ]
+ },
+ "more-itertools-11.0.0/sqlframe": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.1.0",
+   "4.13.3"
+  ]
+ },
+ "more-itertools-11.0.0/configspace": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.2.2",
+   null
+  ]
+ },
+ "more-itertools-11.0.0/openapi-core": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.23.0",
+   "0.23.1"
+  ]
+ },
+ "more-itertools-11.0.0/music21": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "9.9.1",
+   "10.5.3"
+  ]
+ },
+ "more-itertools-11.0.0/mdformat-mkdocs": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.1.4",
+   "6.0.2"
+  ]
+ },
+ "more-itertools-11.0.0/haystack-ai": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.27.0",
+   "3.6.0"
+  ]
+ },
+ "more-itertools-11.0.0/apify-client": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.5.0",
+   "3.6.1"
+  ]
+ },
+ "more-itertools-11.0.0/lm-eval": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.4.11",
+   "0.4.13"
+  ]
+ },
+ "more-itertools-11.0.0/launchable": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.121.2",
+   "1.126.1"
+  ]
+ },
+ "redis-8.0.0/celery-redis-poll": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.12",
+   null
+  ]
+ },
+ "redis-8.0.0/celery-redbeat": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.3.3",
+   "2.4.2"
+  ]
+ },
+ "redis-8.0.0/celery-redis-cluster": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.3",
+   null
+  ]
+ },
+ "redis-8.0.0/flask-redis": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.4.0",
+   null
+  ]
+ },
+ "redis-8.0.0/pydantic-ai-todo": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.3",
+   "0.2.7"
+  ]
+ },
+ "redis-8.0.0/websockify": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.13.0",
+   null
+  ]
+ },
+ "redis-8.0.0/pyramid-session-redis": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.8.1",
+   "2.0.0"
+  ]
+ },
+ "redis-8.0.0/pytest-redis": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.0.0",
+   "5.1.1"
+  ]
+ },
+ "redis-8.0.0/spotipy": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.26.0",
+   null
+  ]
+ },
+ "redis-8.0.0/rltest": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.7.26",
+   "0.7.32"
+  ]
+ },
+ "cloudpickle-3.0.0/submitit": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.5.0",
+   "1.5.2"
+  ]
+ },
+ "cloudpickle-3.0.0/dask": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2023.10.0",
+   "2024.9.1"
+  ]
+ },
+ "cloudpickle-3.0.0/spyder-kernels": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.4.4",
+   "3.0.0"
+  ]
+ },
+ "cloudpickle-3.0.0/coffea": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.7.22",
+   "2024.9.0"
+  ]
+ },
+ "cloudpickle-3.0.0/tensordict": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.0",
+   "0.5.0"
+  ]
+ },
+ "flask-3.0.0/flask-socketio": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.3.6",
+   "5.3.7"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "flask-3.0.0/flask-apispec": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.11.4",
+   null
+  ]
+ },
+ "flask-3.0.0/flask-moment": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.5",
+   "1.0.6"
+  ]
+ },
+ "flask-3.0.0/apiflask": {
+  "evidence": "CHANGES 2.1.3: 'Fix the flask spec command for latest Flask (issue #582)', without naming the Flask version",
+  "expected": "unclear",
+  "hits": "users",
+  "looked_at": [
+   "2.0.2",
+   "2.2.1"
+  ]
+ },
+ "flask-3.0.0/firebase-functions": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.1",
+   "0.4.2"
+  ]
+ },
+ "flask-3.0.0/flask-restful": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.3.10",
+   null
+  ]
+ },
+ "flask-3.0.0/flask-redis": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.4.0",
+   null
+  ]
+ },
+ "flask-3.0.0/locust": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.16.1",
+   "2.31.8"
+  ]
+ },
+ "flask-3.0.0/flask-httpauth": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.8.0",
+   null
+  ]
+ },
+ "flask-3.0.0/flask-seasurf": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.1.1",
+   "2.0.0"
+  ]
+ },
+ "chardet-6.0.0/swebench": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.1.0",
+   "5.0.2"
+  ]
+ },
+ "chardet-6.0.0/tabulator": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.53.5",
+   null
+  ]
+ },
+ "chardet-6.0.0/diff-cover": {
+  "evidence": "CHANGELOG: 'Handle low confidence chardet detection for undeclared encodings. Fixes a failing test for chardet 7'. It names chardet 7, not 6",
+  "expected": "unclear",
+  "hits": "tests",
+  "looked_at": [
+   "10.2.0",
+   "12.0.0"
+  ]
+ },
+ "chardet-6.0.0/prance": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "25.4.8.0",
+   "26.7.19.0"
+  ]
+ },
+ "chardet-6.0.0/readability-lxml": {
+  "evidence": "0.9 requires chardet<6.0.0",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "0.8.4.1",
+   "0.9"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "chardet-6.0.0/dataflows-tabulator": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.54.3",
+   null
+  ]
+ },
+ "chardet-6.0.0/pdf2zh-next": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.8.2",
+   "2.10.2"
+  ]
+ },
+ "chardet-6.0.0/pyshex": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.8.1",
+   "0.9.0"
+  ],
+  "problem": "no tag for a later version"
+ },
+ "chardet-6.0.0/debian-inspector": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "31.1.1",
+   null
+  ]
+ },
+ "chardet-6.0.0/beangulp": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.2.0",
+   null
+  ]
+ },
+ "langchain-core-1.0.0/langgraph-supervisor": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.29",
+   "0.0.31"
+  ]
+ },
+ "langchain-core-1.0.0/langgraph-checkpoint": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.1.2",
+   "4.3.0"
+  ]
+ },
+ "langchain-core-1.0.0/uipath-langchain": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.140",
+   "0.18.44"
+  ]
+ },
+ "langchain-core-1.0.0/langchain-google-vertexai": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.1.2",
+   "3.2.4"
+  ]
+ },
+ "langchain-core-1.0.0/ragas": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.3.7",
+   "0.4.3"
+  ]
+ },
+ "langchain-core-1.0.0/langchain-mcp-adapters": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.11",
+   "0.3.2"
+  ]
+ },
+ "langchain-core-1.0.0/langsmith-mcp-server": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.0.7",
+   "0.1.1"
+  ]
+ },
+ "transformers-5.0.0/unstructured-inference": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.1.7",
+   "1.6.19"
+  ]
+ },
+ "transformers-5.0.0/deepparse": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.9.14",
+   "1.0.2"
+  ]
+ },
+ "transformers-5.0.0/tinker-cookbook": {
+  "evidence": "test_renderers.py compares the list from apply_chat_template() directly; the project later wrote a helper because 'transformers 4.x returns list[int], while 5.x returns BatchEncoding'",
+  "expected": "breaks",
+  "hits": "tests",
+  "looked_at": [
+   "0.1.0",
+   "0.9.0"
+  ]
+ },
+ "ipython-9.0.0/pyvis": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.3.2",
+   null
+  ]
+ },
+ "ipython-9.0.0/nbqa": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.9.1",
+   null
+  ]
+ },
+ "ipython-9.0.0/myst-nb": {
+  "evidence": "tox pins ipython<9 because coconut is incompatible with it",
+  "expected": "unclear",
+  "hits": "tests",
+  "looked_at": [
+   "1.2.0",
+   "1.3.0"
+  ]
+ },
+ "ipython-9.0.0/mediapy": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.2.2",
+   "1.2.6"
+  ]
+ },
+ "ipython-9.0.0/ipykernel": {
+  "evidence": "tests/test_start_kernel.py later expects 'IPythonMainModule' when IPython.version_info > (9, 0) and 'DummyMod' only before",
+  "expected": "breaks",
+  "hits": "tests",
+  "looked_at": [
+   "6.29.5",
+   "7.2.0"
+  ]
+ },
+ "ipython-9.0.0/ipdb": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.13.13",
+   null
+  ]
+ },
+ "ipython-9.0.0/bigquery-magics": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.6.0",
+   "0.12.1"
+  ]
+ },
+ "ipython-9.0.0/androguard": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.1.3",
+   null
+  ]
+ },
+ "ipython-9.0.0/scrapbook": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.5.0",
+   null
+  ]
+ },
+ "ipython-9.0.0/ipywidgets": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "8.1.5",
+   "8.1.8"
+  ]
+ },
+ "xmltodict-1.0.0/wolframalpha": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "5.1.3",
+   null
+  ]
+ },
+ "xmltodict-1.0.0/motmetrics": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.4.0",
+   null
+  ]
+ },
+ "xmltodict-1.0.0/okta": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.9.13",
+   "3.4.5"
+  ]
+ },
+ "xmltodict-1.0.0/pywinrm": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.5.0",
+   null
+  ]
+ },
+ "xmltodict-1.0.0/pook": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.1.4",
+   "2.1.6"
+  ]
+ },
+ "xmltodict-1.0.0/mobsfscan": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.4.5",
+   "1.0.0"
+  ]
+ },
+ "xmltodict-1.0.0/spdx-tools": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.8.3",
+   "0.8.5"
+  ]
+ },
+ "xmltodict-1.0.0/pymatreader": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.1.0",
+   "1.3.1"
+  ]
+ },
+ "xmltodict-1.0.0/cumulusci": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "4.6.0",
+   "4.10.1"
+  ]
+ },
+ "xmltodict-1.0.0/jc": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.25.5",
+   "1.25.7"
+  ]
+ },
+ "paramiko-5.0.0/pytest-sftpserver": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.3.0",
+   null
+  ]
+ },
+ "paramiko-5.0.0/juju": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.6.1.3",
+   null
+  ]
+ },
+ "paramiko-5.0.0/mocksftp": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.1",
+   null
+  ]
+ },
+ "paramiko-5.0.0/morphcloud": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.111",
+   "0.1.116"
+  ]
+ },
+ "paramiko-5.0.0/mock-ssh-server": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.9.1",
+   null
+  ]
+ },
+ "paramiko-5.0.0/pulsar-galaxy-lib": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.15.14",
+   "0.16.6"
+  ]
+ },
+ "paramiko-5.0.0/dagster-ssh": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.29.4",
+   "0.29.35"
+  ]
+ },
+ "paramiko-5.0.0/dstack": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.20.19",
+   "0.22.13"
+  ]
+ },
+ "paramiko-5.0.0/lithops": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.6.4",
+   "3.9.0"
+  ]
+ },
+ "paramiko-5.0.0/ncclient": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.7.1",
+   "0.7.2"
+  ]
+ },
+ "marshmallow-4.0.0/marshmallow-dataclass": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "8.7.1",
+   null
+  ]
+ },
+ "marshmallow-4.0.0/marshmallow-sqlalchemy": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.4.2",
+   "1.5.0"
+  ]
+ },
+ "marshmallow-4.0.0/pytenable": {
+  "evidence": "changelog: 'Pinned Marshmallow to <4.x #911', with no reason given",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "1.7.4",
+   "1.9.1"
+  ]
+ },
+ "marshmallow-4.0.0/flask-apispec": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.11.4",
+   null
+  ]
+ },
+ "marshmallow-4.0.0/apiflask": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "2.4.0",
+   "3.1.0"
+  ]
+ },
+ "marshmallow-4.0.0/environs": {
+  "evidence": "later drops marshmallow 3 as end of life, with no break named",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "14.1.1",
+   "15.0.1"
+  ]
+ },
+ "marshmallow-4.0.0/flask-marshmallow": {
+  "evidence": "1.5.0 requires marshmallow>=4.0.0, with no break named",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "1.3.0",
+   "1.5.0"
+  ]
+ },
+ "marshmallow-4.0.0/paramtools": {
+  "evidence": "0.20.0 requires marshmallow>=4.0.0 and its schema code moved off things 4.0 removed: pass_many=, Schema.context, instances of fields.Field",
+  "expected": "breaks",
+  "hits": "users",
+  "looked_at": [
+   "0.19.0",
+   "0.20.0"
+  ]
+ },
+ "marshmallow-4.0.0/safety": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "3.3.1",
+   "3.7.0"
+  ]
+ },
+ "marshmallow-4.0.0/flask-accepts": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.1",
+   null
+  ]
+ },
+ "termcolor-3.0.0/mmengine": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.10.7",
+   null
+  ]
+ },
+ "termcolor-3.0.0/rootpath": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.1.1",
+   null
+  ]
+ },
+ "termcolor-3.0.0/texterrors": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.8",
+   "1.1.4"
+  ]
+ },
+ "termcolor-3.0.0/awslogs": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.15.0",
+   null
+  ]
+ },
+ "termcolor-3.0.0/fire": {
+  "evidence": "later requires termcolor<3.2.0, which is not about 3.0",
+  "expected": "unclear",
+  "hits": null,
+  "looked_at": [
+   "0.7.0",
+   "0.7.1"
+  ]
+ },
+ "termcolor-3.0.0/udapi": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.4.0",
+   "0.5.2"
+  ]
+ },
+ "termcolor-3.0.0/pykdebugparser": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.2.4",
+   "1.2.7"
+  ]
+ },
+ "termcolor-3.0.0/pypistats": {
+  "evidence": "tests later call termcolor.can_colorize.cache_clear(); which termcolor version made that necessary cannot be told",
+  "expected": "unclear",
+  "hits": "tests",
+  "looked_at": [
+   "1.9.0",
+   "1.13.0"
+  ]
+ },
+ "termcolor-3.0.0/pytest-sugar": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "1.0.0",
+   "1.1.1"
+  ]
+ },
+ "termcolor-3.0.0/openhands-ai": {
+  "expected": "no sign",
+  "hits": null,
+  "looked_at": [
+   "0.30.1",
+   "1.6.0"
+  ]
+ }
+}

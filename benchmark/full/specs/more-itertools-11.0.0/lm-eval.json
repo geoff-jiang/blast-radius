@@ -1,0 +1,30 @@
+{
+  "library": {
+    "name": "more-itertools",
+    "old": "10.8.0",
+    "new": "11.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-02T15:06:58.882340+00:00",
+  "dependent": {
+    "name": "lm-eval",
+    "source": {
+      "github": "EleutherAI/lm-evaluation-harness",
+      "commit": "27988a293647d5853e48edea291640b4af54740c"
+    },
+    "extras": [
+      "dev"
+    ],
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

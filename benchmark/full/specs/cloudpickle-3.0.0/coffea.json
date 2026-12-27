@@ -1,0 +1,25 @@
+{
+  "library": {
+    "name": "cloudpickle",
+    "old": "2.2.1",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-10-16T12:51:25.415831+00:00",
+  "dependent": {
+    "name": "coffea",
+    "source": {
+      "github": "CoffeaTeam/coffea",
+      "commit": "f7e9119ba4567ba6a5e593da77627af475eae8e9"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

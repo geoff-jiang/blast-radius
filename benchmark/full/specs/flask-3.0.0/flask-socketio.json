@@ -1,0 +1,25 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "flask-socketio",
+    "source": {
+      "github": "miguelgrinberg/flask-socketio",
+      "commit": "1bea8f3a529b06b56806aa5d94db037cb95f5b6e"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov",
+      "redis"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

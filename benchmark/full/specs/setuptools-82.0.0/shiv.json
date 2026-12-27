@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "setuptools",
+    "old": "81.0.0",
+    "new": "82.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-08T15:08:39.723596+00:00",
+  "dependent": {
+    "name": "shiv",
+    "source": {
+      "github": "linkedin/shiv",
+      "commit": "3631e501aafe101d87272a07494d702bd030b279"
+    },
+    "extra_requirements": [
+      "coverage",
+      "pytest",
+      "mypy",
+      "flake8"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

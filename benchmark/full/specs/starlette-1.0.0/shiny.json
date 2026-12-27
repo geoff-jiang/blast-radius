@@ -1,0 +1,33 @@
+{
+  "library": {
+    "name": "starlette",
+    "old": "0.52.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-22T18:29:46.111955+00:00",
+  "dependent": {
+    "name": "shiny",
+    "source": {
+      "github": "posit-dev/py-shiny",
+      "commit": "75a396750c0fc583a48f1a95319fe4a500032390"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-xdist",
+      "pytest-timeout",
+      "syrupy"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_SHINY": "1.6.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

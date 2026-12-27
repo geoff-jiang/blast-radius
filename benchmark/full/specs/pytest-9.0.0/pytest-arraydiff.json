@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "pytest-arraydiff",
+    "source": {
+      "github": "astropy/pytest-arraydiff",
+      "commit": "2ce4b53c3939d50d64fb6ce578765a82df6ac120"
+    },
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYTEST_ARRAYDIFF": "0.6.1"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

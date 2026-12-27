@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "ipython",
+    "old": "8.32.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-02-28T10:24:09.687070+00:00",
+  "dependent": {
+    "name": "ipdb",
+    "source": {
+      "github": "gotcha/ipdb",
+      "commit": "17ab36cec4d8da8c8fd086e4016d86a966481bb4"
+    },
+    "extra_requirements": [
+      "pytest",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

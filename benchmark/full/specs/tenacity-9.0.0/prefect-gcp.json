@@ -1,0 +1,32 @@
+{
+  "library": {
+    "name": "tenacity",
+    "old": "8.5.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-07-29T12:12:26.825498+00:00",
+  "dependent": {
+    "name": "prefect-gcp",
+    "source": {
+      "github": "PrefectHQ/prefect",
+      "commit": "7e60a4950b998899dadeb08c6e4fe1e97e5d8d6a"
+    },
+    "folder": "src/integrations/prefect-gcp",
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-xdist"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PREFECT_GCP": "0.5.15"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

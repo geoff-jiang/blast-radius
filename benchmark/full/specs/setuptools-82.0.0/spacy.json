@@ -1,0 +1,25 @@
+{
+  "library": {
+    "name": "setuptools",
+    "old": "81.0.0",
+    "new": "82.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-08T15:08:39.723596+00:00",
+  "dependent": {
+    "name": "spacy",
+    "source": {
+      "pypi": "spacy",
+      "version": "3.8.11"
+    },
+    "extra_requirements": [
+      "pytest",
+      "hypothesis",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

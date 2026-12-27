@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "paramiko",
+    "old": "4.0.0",
+    "new": "5.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-09T18:28:51.295900+00:00",
+  "dependent": {
+    "name": "juju",
+    "source": {
+      "github": "juju/python-libjuju",
+      "commit": "19bacb937a0035e26f62b4aa2826ad760aff3c13"
+    },
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "freezegun"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

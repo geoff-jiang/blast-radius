@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "paramiko",
+    "old": "4.0.0",
+    "new": "5.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-09T18:28:51.295900+00:00",
+  "dependent": {
+    "name": "dagster-ssh",
+    "source": {
+      "pypi": "dagster-ssh",
+      "version": "0.29.4"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

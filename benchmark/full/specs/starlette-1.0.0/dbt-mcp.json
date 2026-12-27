@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "starlette",
+    "old": "0.52.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-22T18:29:46.111955+00:00",
+  "dependent": {
+    "name": "dbt-mcp",
+    "source": {
+      "github": "dbt-labs/dbt-mcp",
+      "commit": "f29178e9cef5184c7a4ffdc02825926362963058"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "syrupy"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "1.10.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

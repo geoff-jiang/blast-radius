@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "huggingface-hub",
+    "old": "0.36.0",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-10-27T13:29:51.187536+00:00",
+  "dependent": {
+    "name": "kernels",
+    "source": {
+      "github": "huggingface/kernels",
+      "commit": "d8fefaeef58dbb6a7e03562d5b82cea6e472ede3"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-benchmark"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

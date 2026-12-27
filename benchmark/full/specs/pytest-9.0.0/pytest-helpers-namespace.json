@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "pytest-helpers-namespace",
+    "source": {
+      "github": "saltstack/pytest-helpers-namespace",
+      "commit": "f5c519bfd65815cef78ea31fca390e662801b617"
+    },
+    "requirements_files": [
+      "requirements/tests.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYTEST_HELPERS_NAMESPACE": "2021.12.29"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

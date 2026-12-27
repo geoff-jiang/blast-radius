@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "tenacity",
+    "old": "8.5.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-07-29T12:12:26.825498+00:00",
+  "dependent": {
+    "name": "pyvespa",
+    "source": {
+      "github": "vespa-engine/pyvespa",
+      "commit": "b89f0fdf937e153c0336a4c45da576ceefb81723"
+    },
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "requests-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

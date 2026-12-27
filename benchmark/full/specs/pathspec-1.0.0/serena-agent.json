@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "pathspec",
+    "old": "0.12.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-01-06T03:21:22.740020+00:00",
+  "dependent": {
+    "name": "serena-agent",
+    "source": {
+      "github": "oraios/serena",
+      "commit": "d5f90710676b6a7cacc450f59005b4934c49b6db"
+    },
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

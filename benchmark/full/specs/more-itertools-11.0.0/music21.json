@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "more-itertools",
+    "old": "10.8.0",
+    "new": "11.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-02T15:06:58.882340+00:00",
+  "dependent": {
+    "name": "music21",
+    "source": {
+      "github": "cuthbertLab/music21",
+      "commit": "aad9b0a83620f26ced5f5ee27a9a9258533ec598"
+    },
+    "requirements_files": [
+      "requirements_dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

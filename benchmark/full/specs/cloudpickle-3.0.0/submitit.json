@@ -1,0 +1,25 @@
+{
+  "library": {
+    "name": "cloudpickle",
+    "old": "2.2.1",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-10-16T12:51:25.415831+00:00",
+  "dependent": {
+    "name": "submitit",
+    "source": {
+      "github": "facebookincubator/submitit",
+      "commit": "e8600a2b9e9cbe05751ab433bbaba2ae960d8ac2"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

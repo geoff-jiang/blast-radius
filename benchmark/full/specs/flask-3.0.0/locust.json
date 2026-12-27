@@ -1,0 +1,30 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "locust",
+    "source": {
+      "github": "locustio/locust",
+      "commit": "d68758e339d47eba6a430629db0b23a01d37ca5b"
+    },
+    "extra_requirements": [
+      "mock",
+      "retry",
+      "pyquery",
+      "cryptography",
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LOCUST": "2.16.1"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

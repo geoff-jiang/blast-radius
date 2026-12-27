@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "flask-seasurf",
+    "source": {
+      "github": "maxcountryman/flask-seasurf",
+      "commit": "61f6a0d1f2a6f665457b0d1cf62a1900ee64d07e"
+    },
+    "extra_requirements": [
+      "pytest",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

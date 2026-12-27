@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "langchain-core",
+    "old": "0.3.79",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-10-17T13:48:24.138199+00:00",
+  "dependent": {
+    "name": "langsmith-mcp-server",
+    "source": {
+      "github": "langchain-ai/langsmith-mcp-server",
+      "commit": "78187f98abea7c8c018222d6f08123a079de5b91"
+    },
+    "groups": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

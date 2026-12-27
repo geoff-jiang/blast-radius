@@ -1,0 +1,34 @@
+{
+  "library": {
+    "name": "langchain-core",
+    "old": "0.3.79",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-10-17T13:48:24.138199+00:00",
+  "dependent": {
+    "name": "ragas",
+    "source": {
+      "github": "explodinggradients/ragas",
+      "commit": "f31c365e9dac4bd7ed445bbedd541428227c7901"
+    },
+    "extras": [
+      "test"
+    ],
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-xdist"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_RAGAS": "0.3.7"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

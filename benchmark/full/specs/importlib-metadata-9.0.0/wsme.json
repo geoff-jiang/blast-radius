@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "importlib-metadata",
+    "old": "8.8.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-20T06:42:56.665400+00:00",
+  "dependent": {
+    "name": "wsme",
+    "source": {
+      "pypi": "wsme",
+      "version": "0.12.1"
+    },
+    "requirements_files": [
+      "test-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov",
+      "mock"
+    ],
+    "env": {
+      "PBR_VERSION": "0.12.1"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

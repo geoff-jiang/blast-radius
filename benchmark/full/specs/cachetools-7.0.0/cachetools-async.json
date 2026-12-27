@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "cachetools",
+    "old": "6.2.6",
+    "new": "7.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-01T18:59:46.981916+00:00",
+  "dependent": {
+    "name": "cachetools-async",
+    "source": {
+      "github": "imnotjames/cachetools-async",
+      "commit": "a9fb6ebfbdc29e14d2b0ea840b51038fc0bfb526"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

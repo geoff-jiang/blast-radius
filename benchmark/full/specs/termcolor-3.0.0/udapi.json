@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "termcolor",
+    "old": "2.5.0",
+    "new": "3.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-03-31T13:01:27.335888+00:00",
+  "dependent": {
+    "name": "udapi",
+    "source": {
+      "github": "udapi/udapi-python",
+      "commit": "d979bb8a73467f813f7521d2c01686b4fa47e548"
+    },
+    "extras": [
+      "test"
+    ],
+    "requirements_files": [
+      "test-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

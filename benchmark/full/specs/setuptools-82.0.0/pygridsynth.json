@@ -1,0 +1,32 @@
+{
+  "library": {
+    "name": "setuptools",
+    "old": "81.0.0",
+    "new": "82.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-08T15:08:39.723596+00:00",
+  "dependent": {
+    "name": "pygridsynth",
+    "source": {
+      "github": "quantum-programming/pygridsynth",
+      "commit": "65f6dd06538675d63a239009574dea5c636668b1"
+    },
+    "extras": [
+      "dev"
+    ],
+    "groups": [
+      "dev"
+    ],
+    "requirements_files": [
+      "requirements-dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

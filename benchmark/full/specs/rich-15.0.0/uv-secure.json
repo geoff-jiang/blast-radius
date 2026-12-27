@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "rich",
+    "old": "14.3.4",
+    "new": "15.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-12T08:24:01.750018+00:00",
+  "dependent": {
+    "name": "uv-secure",
+    "source": {
+      "github": "owenlamont/uv-secure",
+      "commit": "f357db8c436f73c4c0bcb728a1ca7b05bc37d373"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-mock",
+      "pytest-httpx",
+      "pytest-xdist",
+      "freezegun"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

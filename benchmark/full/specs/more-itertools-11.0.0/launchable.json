@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "more-itertools",
+    "old": "10.8.0",
+    "new": "11.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-02T15:06:58.882340+00:00",
+  "dependent": {
+    "name": "launchable",
+    "source": {
+      "pypi": "launchable",
+      "version": "1.121.2"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-subtests",
+      "syrupy",
+      "responses"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LAUNCHABLE": "1.121.2"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "openai",
+    "old": "1.109.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-30T17:35:55.695224+00:00",
+  "dependent": {
+    "name": "praisonaiagents",
+    "source": {
+      "pypi": "praisonaiagents",
+      "version": "0.0.162"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

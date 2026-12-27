@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "redis",
+    "old": "7.4.0",
+    "new": "8.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-28T12:45:12.697858+00:00",
+  "dependent": {
+    "name": "rltest",
+    "source": {
+      "github": "RedisLabsModules/RLTest",
+      "commit": "1956a9a8140fb2818da26fe805261e3ade3b38b7"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

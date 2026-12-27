@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "cachetools",
+    "old": "6.2.6",
+    "new": "7.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-01T18:59:46.981916+00:00",
+  "dependent": {
+    "name": "rio-tiler",
+    "source": {
+      "github": "cogeotiff/rio-tiler",
+      "commit": "33cf881e21f2fbbdab0731e3878ba39c907a1bf0"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-benchmark"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

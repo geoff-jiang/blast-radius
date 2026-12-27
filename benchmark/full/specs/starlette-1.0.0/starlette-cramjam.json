@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "starlette",
+    "old": "0.52.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-22T18:29:46.111955+00:00",
+  "dependent": {
+    "name": "starlette-cramjam",
+    "source": {
+      "github": "developmentseed/starlette-cramjam",
+      "commit": "0eaf925c5227d14040480e3ecdcec024289388d6"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

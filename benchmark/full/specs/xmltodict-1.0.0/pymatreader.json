@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "xmltodict",
+    "old": "0.15.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-12T18:48:45.544234+00:00",
+  "dependent": {
+    "name": "pymatreader",
+    "source": {
+      "pypi": "pymatreader",
+      "version": "1.1.0"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

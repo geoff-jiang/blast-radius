@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "pathspec",
+    "old": "0.12.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-01-06T03:21:22.740020+00:00",
+  "dependent": {
+    "name": "djlint",
+    "source": {
+      "github": "djlint/djLint",
+      "commit": "9112cb64851c95a7802358af285d21ad8b7f6437"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov",
+      "pytest-xdist"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

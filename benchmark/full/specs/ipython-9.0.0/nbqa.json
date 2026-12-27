@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "ipython",
+    "old": "8.32.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-02-28T10:24:09.687070+00:00",
+  "dependent": {
+    "name": "nbqa",
+    "source": {
+      "github": "nbQA-dev/nbQA",
+      "commit": "d31b7eae1767c43460afb3ba130e0a6602933abe"
+    },
+    "requirements_files": [
+      "requirements-dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}
