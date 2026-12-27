@@ -12,6 +12,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.optional-dependencies]
+redis = ["redis>=5"]
+
 [project.urls]
 Repository = "https://github.com/geoff-jiang/blast-radius"
 Changelog = "https://github.com/geoff-jiang/blast-radius/blob/main/CHANGELOG.md"
@@ -20,7 +23,7 @@ Changelog = "https://github.com/geoff-jiang/blast-radius/blob/main/CHANGELOG.md"
 blast-radius = "blast_radius.cli:main"
 
 [dependency-groups]
-dev = ["pytest"]
+dev = ["pytest", "redis>=5"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

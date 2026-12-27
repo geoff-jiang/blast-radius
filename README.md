@@ -44,7 +44,12 @@ Then ask, for example:
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
 | Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 233, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| This repository's own tests | 252, of which 15 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+
+`batch` checked 33 of those 40 projects in 6.6 and 6.8 minutes with 4 workers, and in 16.8
+minutes one at a time: about 295 projects an hour instead of 118, or 2.5 times as fast. Every
+project got the same label. That was on one virtual machine with 4 processors and 16 GB of
+memory, and leaves out the 7 slowest projects, which had taken over 5 minutes each.
 
 The first three rows measure the sandbox helper on projects chosen in advance, and were
 run on its first version. The current version gives the saved results the same labels.
@@ -102,6 +107,7 @@ blast-radius doctor                     # run hostile code in the sandbox and ch
 blast-radius choose qrcode --old 8.2 --new 9.0rc3    # what changed, and which projects to test
 blast-radius dependents werkzeug        # list popular packages that use a library
 blast-radius run spec.json              # run a project's tests on both versions
+blast-radius batch plan/*-tests.json    # do that for many projects at the same time
 blast-radius script spec.json try.py    # run your script on both, and compare the output
 blast-radius clean                      # remove what a killed run left behind
 ```
@@ -122,7 +128,7 @@ A spec names the library, its two versions and one project:
 ```
 
 The [helper reference](skills/check-release/references/helper.md) has every field,
-label and result file. If your network inspects TLS, pass `--ca-bundle FILE` or
+label and result file, and how several machines can share the work. If your network inspects TLS, pass `--ca-bundle FILE` or
 set `BLAST_RADIUS_CA_BUNDLE`.
 
 ### How the two sides stay the same
@@ -161,8 +167,8 @@ See [SECURITY.md](SECURITY.md) to report a way out of the sandbox.
 ```sh
 git clone https://github.com/geoff-jiang/blast-radius && cd blast-radius
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e . pytest
-pytest                  # tests that need Docker and gVisor are skipped without them
+pip install -e '.[redis]' pytest
+pytest                  # tests that need Docker and gVisor, or redis-server, are skipped without them
 blast-radius run examples/toy/breaks.json
 ```
 

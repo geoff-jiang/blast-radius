@@ -10,6 +10,10 @@
 - `choose` compares the requirements of a local wheel, source archive or folder, and says so
   if it cannot. It also says when version limits were not checked.
 - The skill no longer counts controls toward the answer "no".
+- Added `blast-radius batch`, which checks many projects at the same time, each in a process
+  of its own. With `--redis`, `blast-radius worker` processes on several machines share the
+  work. Redis is optional, and nothing else needs it.
+- `run --json` prints the verdict as JSON.
 - Added an icon, a privacy page, and a list in the README of what the plugin
   runs, sends and fetches.
 

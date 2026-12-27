@@ -74,6 +74,40 @@ Tests that passed before and did not run on the new version are listed under
 `blast-radius label results/<run id>` labels saved results again without
 running anything.
 
+## Check many projects at once
+
+```sh
+blast-radius batch plan/*-tests.json
+```
+
+This does what `run` does for each spec, several at a time, and prints one line as each
+one finishes. By default it runs as many as fit if each uses all the memory and processors
+that its limits allow, which is careful. `--workers N` sets the number. With too many, slow
+tests can reach their time limit, so watch for `flaky` and `could_not_test`.
+
+`batch-<time>.json` in the results folder has the label, time and results folder of every
+project, how long each one waited, and projects per hour. A project that could not be
+checked has an `error` instead of a label, and then the command ends with 2.
+
+### Share the work between machines
+
+This is optional, and needs Redis 6.2 or newer and `pip install 'blast-radius[redis]'`:
+
+```sh
+export BLAST_RADIUS_REDIS_URL=redis://:password@queue-host:6379/0    # on every machine
+blast-radius worker --workers 4              # on each machine that runs checks
+blast-radius batch plan/*-tests.json --redis # on one machine, to hand out the work and wait
+```
+
+- Each worker takes a check when it has room. If a worker dies, another one takes over
+  its checks after a minute. A check that is taken three times without a result is given up.
+- Stopping `batch` calls off what is left of it. Stopping a worker puts its checks back.
+- Labels come back through Redis. Logs and test results stay in the results folder of the
+  worker that ran the check, unless the workers share a folder.
+- Keep that Redis private. Whoever can write to it can have your workers run code. The code
+  runs in the sandbox, but a spec can also name files to copy into it. So workers refuse
+  specs with a `path` unless they are started with `--local-paths`.
+
 ## Read the results
 
 ```

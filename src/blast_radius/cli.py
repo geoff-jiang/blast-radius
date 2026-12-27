@@ -1,12 +1,17 @@
 import argparse
+import json
 import os
 import signal
 import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
 
-from . import __version__, choose, dependents, doctor, labels
+from . import __version__, batch, choose, dependents, doctor, labels
 from .behavior import FROM_PROJECT, explain_script, printable
+from .redis_queue import QueueError, RedisQueue, connect
 from .runner import compare, compare_script
-from .sandbox import SandboxError, clean
+from .sandbox import SandboxError, clean, require_gvisor
 from .sources import SourceError
 from .spec import SpecError, load_spec
 
@@ -90,6 +95,62 @@ def show(message):
     print(f"- {message}", file=sys.stderr, flush=True)
 
 
+def queue(progress, local_paths=False):
+    url = os.environ.get("BLAST_RADIUS_REDIS_URL")
+    if not url:
+        raise QueueError("set BLAST_RADIUS_REDIS_URL, for example to redis://localhost:6379/0")
+    return RedisQueue(connect(url), local_paths, progress)
+
+
+def run_worker(args):
+    require_gvisor()
+    shared = queue(show, args.local_paths)
+    count = args.workers or batch.default_workers()
+    try:
+        with batch.Pool(shared, count, args.out, args.ca_bundle, show) as pool:
+            show(f"ready to run {count} at a time")
+            while pool.busy():
+                time.sleep(0.5)
+    finally:
+        shared.leave()
+    if pool.failure:
+        raise pool.failure
+    return 0
+
+
+def run_batch(args):
+    specs = [load_spec(path) for path in args.specs]
+    jobs = batch.make_jobs(specs, args.repeats, args.confirm)
+    count = 0
+
+    def done(job, result):
+        nonlocal count
+        count += 1
+        answer = TITLES.get(result["label"], "ERROR")
+        said = result.get("summary") or result.get("error")
+        print(f"[{count}/{len(jobs)}] {answer}: {job['spec']['dependent']['name']} against "
+              f"{job['spec']['library']['name']}, {result['seconds']:.0f}s. {first_line(said)}", flush=True)
+
+    started, clock = datetime.now(timezone.utc), time.monotonic()
+    if args.redis:
+        if args.workers:
+            raise QueueError("with --redis, --workers belongs to the `blast-radius worker` commands")
+        workers = None
+        results = batch.run_shared(queue(show), jobs, show, done)
+    else:
+        require_gvisor()
+        workers = min(args.workers or batch.default_workers(specs), len(jobs))
+        results = batch.run_local(jobs, workers, args.out, args.ca_bundle, show, done)
+    summary = batch.summarize(jobs, results, started, time.monotonic() - clock, workers)
+    for spec, each in zip(args.specs, summary["checks"]):
+        each["spec"] = str(Path(spec).resolve())
+    path = batch.save_summary(args.out, summary)
+    print(f"{summary['finished']} of {len(jobs)} projects in {summary['seconds']:.0f}s: "
+          + ", ".join(f"{number} {label}" for label, number in sorted(summary["labels"].items())))
+    print(f"Results: {path}")
+    return 0 if summary["finished"] == len(jobs) else 2
+
+
 def stop(number, frame):
     """End as if by an error, so that containers and files are cleaned up."""
     for name in STOP_SIGNALS:  # a second one must not interrupt that
@@ -114,6 +175,23 @@ def main(argv=None):
     run.add_argument("--repeats", type=int, default=1, help="test runs per side (default: 1)")
     run.add_argument("--confirm", type=int, default=5,
                      help="if the sides disagree, repeat those tests until each has run this many times per side (default: 5)")
+    run.add_argument("--json", action="store_true", help="print the verdict and where the results are as JSON")
+    many = commands.add_parser("batch", help="compare old and new for many dependents, several at a time")
+    many.add_argument("specs", nargs="+", metavar="spec", help="paths to JSON specs")
+    many.add_argument("--workers", type=int,
+                      help="how many to run at the same time (default: as many as fit if each uses all that its limits allow)")
+    many.add_argument("--out", default="results", help="where to save raw results (default: results)")
+    many.add_argument("--repeats", type=int, default=1, help="as for run (default: 1)")
+    many.add_argument("--confirm", type=int, default=5, help="as for run (default: 5)")
+    many.add_argument("--redis", action="store_true",
+                      help="leave the work to `blast-radius worker` processes, through the Redis at BLAST_RADIUS_REDIS_URL")
+    work = commands.add_parser(
+        "worker", help="run checks for `batch --redis`, through the Redis at BLAST_RADIUS_REDIS_URL, until stopped")
+    work.add_argument("--workers", type=int, help="how many to run at the same time (default: as for batch)")
+    work.add_argument("--out", default="results", help="where to save raw results, on this machine (default: results)")
+    work.add_argument("--local-paths", action="store_true",
+                      help="accept specs that name files on this machine. Anyone who can write to that Redis can then "
+                           "have this worker read any file that it can")
     script = commands.add_parser("script", help="run one Python script on both versions and compare what it prints")
     script.add_argument("spec", help="path to a JSON spec")
     script.add_argument("script", help="path to the script; the project and library are installed for it")
@@ -173,8 +251,14 @@ def main(argv=None):
                     print(f"error: {directory} is not a finished run: {exc!r}", file=sys.stderr)
                     return 2
             return 0
+        if getattr(args, "workers", None) is not None and args.workers < 1:
+            parser.error("--workers must be at least 1")
+        if args.command == "worker":
+            return run_worker(args)
         if args.repeats < 1:
             parser.error("--repeats must be at least 1")
+        if args.command == "batch":
+            return run_batch(args)
         if args.command == "script":
             out, result, ran = compare_script(
                 load_spec(args.spec), args.script, args.out, args.repeats, args.ca_bundle, progress=show)
@@ -188,9 +272,12 @@ def main(argv=None):
             return 0
         out, result = compare(load_spec(args.spec), args.out, args.repeats, args.ca_bundle,
                               progress=show, confirm=args.confirm)
-    except (SpecError, SourceError, SandboxError, OSError) as exc:
+    except (SpecError, SourceError, SandboxError, QueueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    if args.json:
+        print(json.dumps({"results": str(out.resolve()), "verdict": labels.label_directory(out)}))
+        return 0
     print(f"{result['spec']['dependent']} against {result['spec']['library']}")
     for side in ("old", "new"):
         print("\n".join(describe(side, result["sides"][side])))

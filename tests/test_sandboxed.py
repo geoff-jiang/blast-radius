@@ -12,6 +12,7 @@ import pytest
 
 from blast_radius import choose, dependents, doctor
 from blast_radius.behavior import explain_script
+from blast_radius.cli import main
 from blast_radius.labels import label_directory
 from blast_radius.runner import compare, compare_script
 from blast_radius.sandbox import SandboxError, Session, build_image, clean, docker, require_gvisor
@@ -182,6 +183,26 @@ def test_nothing_is_left_running_when_the_helper_is_stopped(tmp_path, how):
     if how == signal.SIGKILL:
         clean()
     assert leftovers(helper.pid) == ["", "", ""]
+
+
+def test_batch_runs_projects_side_by_side_and_labels_each(tmp_path, capfd):
+    specs = [str(TOY / f"{name}.json") for name in ("breaks", "capped", "unaffected")]
+    assert main(["batch", *specs, "--workers", "3", "--confirm", "2", "--out", str(tmp_path)]) == 0
+    (path,) = tmp_path.glob("batch-*.json")
+    checks = json.loads(path.read_text())["checks"]
+    assert [each["label"] for each in checks] == ["broke", "could_not_test", "unaffected"]
+    assert [label_directory(each["results"])["label"] for each in checks] == [each["label"] for each in checks]
+
+
+def test_stopped_batch_leaves_nothing_running(tmp_path):
+    before = docker("ps", "-aq")
+    helper = subprocess.Popen([sys.executable, "-m", "blast_radius", "batch", str(TOY / "breaks.json"),
+                               str(TOY / "unaffected.json"), "--workers", "2", "--out", str(tmp_path)])
+    while docker("ps", "-aq") == before:
+        time.sleep(0.2)
+    helper.send_signal(signal.SIGTERM)
+    assert helper.wait(90) == 128 + signal.SIGTERM
+    assert docker("ps", "-aq") == before
 
 
 def test_container_stops_itself_if_nobody_does(monkeypatch, tmp_path):
