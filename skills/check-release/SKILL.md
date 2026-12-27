@@ -133,6 +133,8 @@ Add what the tests need, as the project's own CI does:
 
 **Run its tests:** `blast-radius run plan/NAME-tests.json`
 
+- When several specs are ready, `blast-radius batch plan/*-tests.json` runs them side by
+  side and prints one line for each. The details are in each project's results folder.
 - `broke` means that tests passed on the old version and failed on the new one,
   five times each.
 - `could_not_test`, or many failures on both versions, is often your setup.

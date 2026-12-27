@@ -1,4 +1,5 @@
 """Docker plumbing and the isolation rules every container gets."""
+import fcntl
 import hashlib
 import math
 import os
@@ -22,6 +23,8 @@ LABEL = "blast-radius"
 # The process that will clean up, and where it runs, so that `clean` can tell when it is gone.
 OWNER = "blast-radius.pid"
 HOST = "blast-radius.host"
+# On volumes that can outlive a run: the directory with the records of those that were saved.
+INSTALLED = "blast-radius.installed"
 WORK_DIRECTORY = re.compile(r"blast-radius-run-([0-9]{1,9})-[a-z0-9_]{8}")
 # How long a container may outlive its limit if the process watching it is killed.
 GRACE_SECONDS = 60
@@ -56,6 +59,15 @@ def require_gvisor():
         raise SandboxError("Docker 28 or newer is needed for networks the host is not attached to")
 
 
+@contextmanager
+def one_at_a_time(what):
+    """Hold a lock that this user's other processes on this machine respect."""
+    path = Path(tempfile.gettempdir(), f"blast-radius-{os.getuid()}-{what}.lock")
+    with open(os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def build_image(python):
     """Build the sandbox image for one Python version, unless it exists already."""
     container = resources.files("blast_radius") / "container"
@@ -64,8 +76,10 @@ def build_image(python):
     for name in sorted(files):
         digest.update(name.encode() + files[name])
     tag = f"blast-radius-sandbox:py{python}-{digest.hexdigest()[:12]}"
-    if not docker("image", "ls", "-q", tag):
-        with tempfile.TemporaryDirectory() as context:
+    if docker("image", "ls", "-q", tag):
+        return tag
+    with one_at_a_time("build"), tempfile.TemporaryDirectory() as context:
+        if not docker("image", "ls", "-q", tag):  # another check may have built it while we waited
             for name, data in files.items():
                 Path(context, name).write_bytes(data)
             fetch_uv(Path(context, "uv"))
@@ -94,6 +108,21 @@ def _remove(label):
             docker(*removal, item, check=False)
             count += 1
     return count
+
+
+def remove_volume(name):
+    """Returns False if a container, even one that is not running, still has this volume."""
+    docker("volume", "rm", "-f", name, check=False)
+    return not docker("volume", "ls", "-q", "--filter", f"name=^{name}$")
+
+
+def abandoned_volumes(records):
+    """Volumes for installed sides whose run is over. Those named in `records` were saved."""
+    found = docker("volume", "ls", "--filter", f"label={INSTALLED}={records}",
+                   "--format", f'{{{{.Name}}}} {{{{.Label "{OWNER}"}}}} {{{{.Label "{HOST}"}}}}')
+    rows = [line.split(" ") for line in found.splitlines()]
+    return [row[0] for row in rows if len(row) == 3 and row[1].isdigit()
+            and row[2] == socket.gethostname() and not is_running(row[1])]
 
 
 def work_directory():
@@ -145,14 +174,49 @@ class Session:
         self.ca_bundle = ca_bundle
         self.id = uuid.uuid4().hex[:12]
         self.label = f"{LABEL}={self.id}"
-        self.labels = ["--label", self.label, "--label", f"{OWNER}={os.getpid()}",
-                       "--label", f"{HOST}={socket.gethostname()}"]
+        owner = ["--label", f"{OWNER}={os.getpid()}", "--label", f"{HOST}={socket.gethostname()}"]
+        self.labels = ["--label", self.label, *owner]
+        self.owner = owner
+        self.unsaved = set()
 
     def __enter__(self):
         return self
 
     def __exit__(self, *exc):
         _remove(self.label)
+        for name in self.unsaved:
+            remove_volume(name)
+
+    def new_installed(self, records):
+        """Two volumes to install one side in. They go when the session ends, unless keep_installed is called."""
+        names = tuple(f"br-installed-{uuid.uuid4().hex}-{what}" for what in ("venv", "src"))
+        self.unsaved.update(names)
+        for name in names:
+            docker("volume", "create", *self.owner, "--label", f"{INSTALLED}={records}", name)
+        self._hold(names)
+        return names
+
+    def keep_installed(self, names):
+        self.unsaved.difference_update(names)
+
+    def reuse_installed(self, names):
+        """Hold volumes that an earlier run saved. Returns False if they are gone."""
+        holder = self._hold(names)
+        # Docker makes an empty volume, without our label, in place of one that does not exist.
+        made_up = [name for name in names if not docker(
+            "volume", "inspect", "-f", f'{{{{index .Labels "{INSTALLED}"}}}}', name)]
+        if made_up:
+            docker("rm", "-f", holder)
+            for name in made_up:
+                remove_volume(name)
+        return not made_up
+
+    def _hold(self, names):
+        """Keep other runs from removing these volumes, by having a container that is never started."""
+        venv, src = names
+        return docker("create", *self.labels, "--network", "none",
+                      "--mount", f"type=volume,src={venv},dst=/venv",
+                      "--mount", f"type=volume,src={src},dst=/work/src", self.image, "true")
 
     def volume(self, name):
         full = f"br-{self.id}-{name}"

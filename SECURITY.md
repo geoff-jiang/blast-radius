@@ -38,7 +38,8 @@ The [README](README.md#how-strangers-code-is-contained) lists the rules and
 their known limits. `blast-radius doctor` checks them on your machine by running
 hostile code. In short, a tested project should not be able to read your files,
 credentials or environment, reach your network or the internet while its tests
-run, or become root.
+run, or become root. It should also not be able to change what another project's
+run uses, including packages that are kept for later runs.
 
 It does not promise that:
 

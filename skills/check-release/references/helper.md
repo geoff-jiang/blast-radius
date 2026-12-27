@@ -74,6 +74,43 @@ Tests that passed before and did not run on the new version are listed under
 `blast-radius label results/<run id>` labels saved results again without
 running anything.
 
+## Check many projects at once
+
+```sh
+blast-radius batch plan/*-tests.json
+```
+
+This does what `run` does for each spec, several at a time, and prints one line as each
+one finishes. By default it runs as many as fit if each uses all the memory and processors
+that its limits allow, which is careful. `--workers N` sets the number. With too many, slow
+tests can reach their time limit, so watch for `flaky` and `could_not_test`.
+
+`batch-<time>.json` in the results folder has the label, time and results folder of every
+project, how long each one waited, and projects per hour. A project that could not be
+checked has an `error` instead of a label, and then the command ends with 2.
+
+`--fresh` and `--telemetry` work as they do for `run`. With `--redis`, give `--telemetry` to
+the workers, because they send the timings.
+
+### Share the work between machines
+
+This is optional, and needs Redis 6.2 or newer and `pip install 'blast-radius[redis]'`:
+
+```sh
+export BLAST_RADIUS_REDIS_URL=redis://:password@queue-host:6379/0    # on every machine
+blast-radius worker --workers 4              # on each machine that runs checks
+blast-radius batch plan/*-tests.json --redis # on one machine, to hand out the work and wait
+```
+
+- Each worker takes a check when it has room. If a worker dies, another one takes over
+  its checks after a minute. A check that is taken three times without a result is given up.
+- Stopping `batch` calls off what is left of it. Stopping a worker puts its checks back.
+- Labels come back through Redis. Logs and test results stay in the results folder of the
+  worker that ran the check, unless the workers share a folder.
+- Keep that Redis private. Whoever can write to it can have your workers run code. The code
+  runs in the sandbox, but a spec can also name files to copy into it. So workers refuse
+  specs with a `path` unless they are started with `--local-paths`.
+
 ## Read the results
 
 ```
@@ -102,6 +139,26 @@ the run is stopped 30 seconds after its report is written and marked
 them in `rechecked` and each side has a `rechecks` list in the same form as
 `runs`. In `verdict.json`, `rechecks` counts them, and a test that broke only as
 part of the whole suite has `"only_in_full_suite": true`.
+
+`prepare.cached` is `true` if the side was installed by an earlier run.
+
+## Packages are installed once
+
+`run` and `script` keep each installed side, and use it again when everything that
+went into it is the same: the project's source, the library's version or build, the
+rest of the spec that affects installing, the sandbox image and `exclude_newer`. Then
+that side is ready in about a second. The tests always run again.
+
+- A new project always installs, even if it needs the same packages as another. Each
+  project's code can write to its own packages while it installs, so they are never shared.
+- With a local build of the library, set `exclude_newer`. Without it the cutoff is
+  now, which differs each time, so nothing is kept. With it, a new build
+  reinstalls only its own side.
+- `--fresh` installs both sides again, for example if an install went wrong in a way that
+  still counted as `ok`.
+- The 50 sides used last are kept, and fewer if that would leave too little free disk
+  space. Set `BLAST_RADIUS_KEEP` to another number, or to `0` to keep none.
+  `blast-radius clean --all` removes them.
 
 ## Compare behavior that tests do not cover
 
@@ -196,6 +253,27 @@ the requirement. `--top 15000` reads all that the
 [download list](https://hugovk.dev/top-pypi-packages/) has. It cannot see
 applications that are only on GitHub, or packages that need the library only
 through another one.
+
+## Track speed and failures
+
+Off by default. `blast-radius --telemetry URL run spec.json` sends the timings and outcome of
+the check to that OpenTelemetry endpoint (OTLP over HTTP) when it ends. The option goes before
+the command. `BLAST_RADIUS_TELEMETRY` does the same for every `run`, `script` and `label`. Only
+use an address that the user gave you. It needs two packages: `pip install opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http`.
+
+| Metric, in seconds | One measurement for each | Attributes |
+|---|---|---|
+| `blast_radius.check.duration` | check | `library`, `dependent`, `outcome` (the label, `script` or `error`), `reason` |
+| `blast_radius.step.duration` | `fetch`, `image`, `mirror`, `setup`, `tests`, `recheck` or `script` step | `library`, `dependent`, `step`, `side`, `status` |
+| `blast_radius.setup.stage.duration` | part of an install: `unpack`, `resolve`, `install` | `library`, `dependent`, `stage`, `side` |
+
+They are exponential histograms, and each check reports as an instance of its own. So add up
+the last value of each instance. Do not use `rate()`, which would miss them all. `label` sends saved results
+again, and a check that is sent twice counts once. If sending fails, the helper says so and the
+check's own result and exit code stay the same. A check that you stop is not sent.
+
+The repository has a ready-made Grafana dashboard in `examples/grafana`.
 
 ## Clean up
 
