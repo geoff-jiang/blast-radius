@@ -30,7 +30,7 @@ MAX_UNPACKED = 1500 * 1024 * 1024
 TEST_NAMES = ("test", "tests", "testing", "unittest", "unit-test", "test-dependencies")
 DEV_NAMES = ("dev", "develop", "development", "dev-dependencies")
 TEST_FILE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test)\.py$")
-LIMITS = {"prepare_seconds": 900, "test_seconds": 900}
+LIMITS = {"prepare_seconds": 900, "test_seconds": 600}
 # pytest plugins that a test suite cannot run without, by what gives their use away.
 PLUGINS = {
     "pytest-asyncio": r"asyncio_mode|mark\.asyncio|pytest_asyncio",

@@ -1,0 +1,26 @@
+{
+ "importlib-resources-7.0.0/cwe2": {
+  "expected": "no sign",
+  "hits": null
+ },
+ "importlib-resources-7.0.0/earthaccess": {
+  "expected": "no sign",
+  "hits": null
+ },
+ "importlib-resources-7.0.0/icd-mappings": {
+  "expected": "no sign",
+  "hits": null
+ },
+ "importlib-resources-7.0.0/kubernetes-validate": {
+  "expected": "no sign",
+  "hits": null
+ },
+ "importlib-resources-7.0.0/pysigma-backend-secops": {
+  "expected": "no sign",
+  "hits": null
+ },
+ "ipykernel-7.0.0/hdijupyterutils": {
+  "expected": "no sign",
+  "hits": null
+ }
+}

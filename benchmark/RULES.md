@@ -44,7 +44,7 @@ their users yet. Going down the order, the first 10 others that pass all of thes
 2. The source is at most 200 MB.
 3. `draft.py` writes a setup for its tests. The same rules apply to all, and no setup is edited by hand.
 4. **Same-version check:** Blast Radius compares the old version *with itself*. At least 5 tests pass
-   in it, at least half of the tests that ran pass, and the suite ends within 15 minutes.
+   in it, at least half of the tests that ran pass, and the suite ends within 10 minutes.
 
 No step looks at the new version, at a changelog, or at what `choose` says. A release
 with fewer than 10 such projects has fewer. If the total is under 200, the next libraries in the order are added.
