@@ -19,6 +19,9 @@ Changelog = "https://github.com/geoff-jiang/blast-radius/blob/main/CHANGELOG.md"
 [project.scripts]
 blast-radius = "blast_radius.cli:main"
 
+[project.optional-dependencies]
+telemetry = ["opentelemetry-sdk>=1.30", "opentelemetry-exporter-otlp-proto-http>=1.30"]
+
 [dependency-groups]
 dev = ["pytest"]
 

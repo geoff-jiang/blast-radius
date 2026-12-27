@@ -75,7 +75,8 @@ is missing. For anything else, open an [issue](https://github.com/geoff-jiang/bl
   official `python` image from Docker Hub, and a list of popular packages from
   hugovk.dev. Claude also reads changelogs and source on the web.
 - **Sends:** only those download requests and searches. No analytics, and none of your
-  passwords, tokens or files. See [PRIVACY.md](PRIVACY.md).
+  passwords, tokens or files. If you turn on `--telemetry`, timings also go to the
+  address you give, and nowhere else. See [PRIVACY.md](PRIVACY.md).
 - **Keeps:** downloads, logs and reports in a temporary folder, and the sandbox images
   in Docker, until you delete them.
 
@@ -124,6 +125,14 @@ A spec names the library, its two versions and one project:
 The [helper reference](skills/check-release/references/helper.md) has every field,
 label and result file. If your network inspects TLS, pass `--ca-bundle FILE` or
 set `BLAST_RADIUS_CA_BUNDLE`.
+
+### Track speed and failures
+
+Off by default. With `--telemetry URL`, or `BLAST_RADIUS_TELEMETRY` set, the helper sends
+the timings and outcome of each check to an [OpenTelemetry](https://opentelemetry.io) endpoint
+that you choose. [examples/grafana](examples/grafana/README.md) has a Grafana dashboard for
+them that runs on your own machine: p50 and p95 for each step, the slowest projects, and
+which checks failed and why.
 
 ### How the two sides stay the same
 

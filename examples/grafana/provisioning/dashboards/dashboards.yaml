@@ -1,0 +1,5 @@
+apiVersion: 1
+providers:
+  - name: blast-radius
+    options:
+      path: /etc/grafana/provisioning/dashboards
