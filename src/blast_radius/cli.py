@@ -3,10 +3,10 @@ import os
 import signal
 import sys
 
-from . import __version__, choose, dependents, doctor, labels
+from . import __version__, choose, dependents, doctor, labels, saved
 from .behavior import FROM_PROJECT, explain_script, printable
 from .runner import compare, compare_script
-from .sandbox import SandboxError, clean
+from .sandbox import SandboxError
 from .sources import SourceError
 from .spec import SpecError, load_spec
 
@@ -119,6 +119,9 @@ def main(argv=None):
     script.add_argument("script", help="path to the script; the project and library are installed for it")
     script.add_argument("--out", default="results", help="where to save raw results (default: results)")
     script.add_argument("--repeats", type=int, default=5, help="runs per side (default: 5)")
+    for command in (run, script):
+        command.add_argument("--fresh", action="store_true",
+                             help="install both sides again, even if an earlier run installed the same thing")
     relabel = commands.add_parser("label", help="label saved results again, without running anything")
     relabel.add_argument("results", nargs="+", help="results directories")
     check = commands.add_parser("doctor", help="check that this machine isolates untrusted code")
@@ -139,7 +142,8 @@ def main(argv=None):
     pick.add_argument("--add", action="append", default=[], metavar="NAME", help="also look at this PyPI package; can be repeated")
     pick.add_argument("--count", type=int, default=12, help="how many projects to choose (default: 12)")
     pick.add_argument("--out", default="plan", help="folder for plan.json and a draft spec for each project (default: plan)")
-    commands.add_parser("clean", help="remove containers and files left by a run that was killed")
+    tidy = commands.add_parser("clean", help="remove containers and files left by a run that was killed")
+    tidy.add_argument("--all", action="store_true", help="also remove the installed packages kept for later runs")
     args = parser.parse_args(argv)
 
     try:
@@ -149,7 +153,8 @@ def main(argv=None):
                 print(f"{'ok  ' if ok else 'FAIL'} {name}" + ("" if ok else f"  ({detail})"))
             return 0 if all(ok for _, ok, _ in checks) else 1
         if args.command == "clean":
-            print(f"removed {clean()} leftover containers, volumes, networks and folders")
+            count = saved.clean(args.all)
+            print(f"removed {count} leftover containers, volumes, networks and folders")
             return 0
         if args.command == "choose":
             plan = choose.make_plan(args.library, args.old, args.new, args.new_version, args.top, args.add,
@@ -177,7 +182,8 @@ def main(argv=None):
             parser.error("--repeats must be at least 1")
         if args.command == "script":
             out, result, ran = compare_script(
-                load_spec(args.spec), args.script, args.out, args.repeats, args.ca_bundle, progress=show)
+                load_spec(args.spec), args.script, args.out, args.repeats, args.ca_bundle, progress=show,
+                fresh=args.fresh)
             print(explain_script(result, ran))
             others = labels.other_packages(result)
             if others:
@@ -187,7 +193,7 @@ def main(argv=None):
             print(f"Results: {out}")
             return 0
         out, result = compare(load_spec(args.spec), args.out, args.repeats, args.ca_bundle,
-                              progress=show, confirm=args.confirm)
+                              progress=show, confirm=args.confirm, fresh=args.fresh)
     except (SpecError, SourceError, SandboxError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

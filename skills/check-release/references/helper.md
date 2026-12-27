@@ -103,6 +103,26 @@ them in `rechecked` and each side has a `rechecks` list in the same form as
 `runs`. In `verdict.json`, `rechecks` counts them, and a test that broke only as
 part of the whole suite has `"only_in_full_suite": true`.
 
+`prepare.cached` is `true` if the side was installed by an earlier run.
+
+## Packages are installed once
+
+`run` and `script` keep each installed side, and use it again when everything that
+went into it is the same: the project's source, the library's version or build, the
+rest of the spec that affects installing, the sandbox image and `exclude_newer`. Then
+that side is ready in about a second. The tests always run again.
+
+- A new project always installs, even if it needs the same packages as another. Each
+  project's code can write to its own packages while it installs, so they are never shared.
+- With a local build of the library, set `exclude_newer`. Without it the cutoff is
+  now, which differs each time, so nothing is kept. With it, a new build
+  reinstalls only its own side.
+- `--fresh` installs both sides again, for example if an install went wrong in a way that
+  still counted as `ok`.
+- The 50 sides used last are kept, and fewer if that would leave too little free disk
+  space. Set `BLAST_RADIUS_KEEP` to another number, or to `0` to keep none.
+  `blast-radius clean --all` removes them.
+
 ## Compare behavior that tests do not cover
 
 ```sh

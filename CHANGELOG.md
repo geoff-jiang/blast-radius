@@ -9,6 +9,8 @@
   popular projects and calls none of them a control.
 - `choose` compares the requirements of a local wheel, source archive or folder, and says so
   if it cannot. It also says when version limits were not checked.
+- `run` and `script` use again what an earlier run installed, if everything that went into
+  it is the same. `--fresh` installs it again, and `clean --all` removes what was kept.
 - The skill no longer counts controls toward the answer "no".
 - Added an icon, a privacy page, and a list in the README of what the plugin
   runs, sends and fetches.

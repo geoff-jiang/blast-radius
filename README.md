@@ -44,7 +44,8 @@ Then ask, for example:
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
 | Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 233, of which 13 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| Setup time for the 40 projects in the first three rows, when checked again | Median 10.8 s to 0.4 s, 95th percentile 17.2 s to 0.9 s. A first check takes as long as before |
+| This repository's own tests | 242, of which 22 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
 The first three rows measure the sandbox helper on projects chosen in advance, and were
 run on its first version. The current version gives the saved results the same labels.
@@ -77,7 +78,8 @@ is missing. For anything else, open an [issue](https://github.com/geoff-jiang/bl
 - **Sends:** only those download requests and searches. No analytics, and none of your
   passwords, tokens or files. See [PRIVACY.md](PRIVACY.md).
 - **Keeps:** downloads, logs and reports in a temporary folder, and the sandbox images
-  in Docker, until you delete them.
+  in Docker, until you delete them. Installed packages stay in Docker too, so that
+  checking the same thing again is quick. `blast-radius clean --all` removes those.
 
 ### The two parts
 
@@ -104,6 +106,7 @@ blast-radius dependents werkzeug        # list popular packages that use a libra
 blast-radius run spec.json              # run a project's tests on both versions
 blast-radius script spec.json try.py    # run your script on both, and compare the output
 blast-radius clean                      # remove what a killed run left behind
+blast-radius clean --all                # and the installed packages kept for later runs
 ```
 
 A spec names the library, its two versions and one project:
@@ -145,6 +148,8 @@ set `BLAST_RADIUS_CA_BUNDLE`.
   from the sandbox is stripped of control characters before it is shown.
 - Files that a script saves are kept under numbers, never under names that a tool
   on the host might run or obey.
+- What one project installed is used again only for the same project, with the same
+  inputs, so it cannot tamper with another project's packages. It is read-only once installed.
 - Containers are removed when a run ends or is stopped. If the helper is killed
   outright, they normally stop by themselves one minute after their time limit.
   Code that sets out to prevent that can, so run `blast-radius clean` as well.

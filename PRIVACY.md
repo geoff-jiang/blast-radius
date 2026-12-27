@@ -31,7 +31,10 @@ local build, if you ask to check one.
 
 Downloads, logs and reports are saved in a temporary folder, or in the folder
 that you choose, and Docker keeps the sandbox images. They stay until you delete
-them. `blast-radius clean` removes only what a killed run left behind.
+them. Docker also keeps a copy of each project with its installed packages, for the
+next run, and a list of those is in `~/.cache/blast-radius`. The oldest go when there
+are more than 50 or the disk fills up, and `blast-radius clean --all` removes them
+all. Without `--all`, it removes only what a killed run left behind.
 
 Public packages can name their authors. Blast Radius does not look for personal
 data or collect it, but such names can be in the files it downloads.
