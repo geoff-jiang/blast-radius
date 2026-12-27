@@ -91,6 +91,23 @@ print(json.dumps({"results": "x", "verdict": {"label": "broke", "reason": "r", "
     assert summary["labels"] == {"error": 3, "broke": 1}
 
 
+def test_check_gets_its_wait_its_flags_and_the_telemetry_address(monkeypatch, tmp_path):
+    child(monkeypatch, """
+import json, os, sys
+said = [sys.argv[sys.argv.index("--queued") + 1], "--fresh" in sys.argv, os.environ["BLAST_RADIUS_TELEMETRY"]]
+print("- could not send timings to the --telemetry address: refused", file=sys.stderr)
+print(json.dumps({"results": "x", "verdict": {"label": "broke", "reason": "r", "summary": said}}))
+""")
+    monkeypatch.setenv("BLAST_RADIUS_TELEMETRY", "http://here:4318")
+    job = {**some_jobs(1)[0], "fresh": True}
+    told = []
+    taken = batch.Taken(job, waited=12.5)
+    queue = batch.LocalQueue([])
+    batch.Pool(queue, 1, tmp_path, progress=told.append)._check(taken)
+    assert queue.results["0001"]["summary"] == ["12.5", True, "http://here:4318"]
+    assert any("could not send timings" in line for line in told)
+
+
 def test_stopping_ends_the_checks_that_are_running(monkeypatch, tmp_path):
     child(monkeypatch, f"""
 import pathlib, signal, sys, time

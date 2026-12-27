@@ -61,8 +61,8 @@ class LocalQueue:
         self.waiting.appendleft(taken.job)
 
 
-def make_jobs(specs, repeats, confirm):
-    return [{"id": f"{number:04}", "spec": dump_spec(spec), "repeats": repeats, "confirm": confirm}
+def make_jobs(specs, repeats, confirm, fresh=False):
+    return [{"id": f"{number:04}", "spec": dump_spec(spec), "repeats": repeats, "confirm": confirm, "fresh": fresh}
             for number, spec in enumerate(specs, 1)]
 
 
@@ -84,7 +84,8 @@ def check(job, out, ca_bundle, keep_going):
         command = [sys.executable, "-IBc", START, str(Path(__file__).resolve().parent.parent),
                    *(["--ca-bundle", ca_bundle] if ca_bundle else []),
                    "run", str(spec), "--json", "--out", str(Path(out).resolve()),
-                   "--repeats", str(job["repeats"]), "--confirm", str(job["confirm"])]
+                   "--repeats", str(job["repeats"]), "--confirm", str(job["confirm"]),
+                   "--queued", str(job.get("queued", 0)), *(["--fresh"] if job.get("fresh") else [])]
         with open(answer, "wb") as stdout, open(log, "wb") as stderr:
             # In a session of its own, so that Ctrl-C reaches it once, from us.
             process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
@@ -100,12 +101,14 @@ def check(job, out, ca_bundle, keep_going):
         finally:
             end(process)
         result["seconds"] = round(time.monotonic() - started, 2)
+        lines = log.read_text(errors="replace").strip().splitlines()
+        if warnings := [line for line in lines if line.startswith("- could not send timings")]:
+            result["warning"] = printable(warnings[-1].removeprefix("- "))[:500]
         try:
             said = json.loads(answer.read_text())
             verdict = said["verdict"]
             result.update(results=said["results"], **{key: verdict[key] for key in ("label", "reason", "summary")})
         except (ValueError, KeyError, TypeError):
-            lines = log.read_text(errors="replace").strip().splitlines()
             result["error"] = printable(lines[-1].removeprefix("error: "))[:500] if lines and process.returncode == 2 \
                 else f"the check stopped unexpectedly (exit code {process.returncode})"
     return result
@@ -168,11 +171,13 @@ class Pool:
             return ours and not self.stopping.is_set()
 
         self.progress(f"{name}: started")
-        result = check(taken.job, self.out, self.ca_bundle, keep_going)
+        result = check({**taken.job, "queued": round(taken.waited, 2)}, self.out, self.ca_bundle, keep_going)
         if result is not None:
             result["waited_seconds"] = round(taken.waited, 2)
             self.queue.finish(taken, result)
             self.progress(f"{name}: {result['label'] or 'error'} in {result['seconds']:.0f}s")
+            if "warning" in result:
+                self.progress(f"{name}: {result['warning']}")
         elif ours:
             self.queue.give_back(taken)
         else:

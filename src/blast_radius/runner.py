@@ -7,13 +7,14 @@ import hashlib
 import json
 import math
 import re
+import time
 import uuid
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import labels, sources
+from . import __version__, labels, saved, sources
 from .behavior import ScriptRun
 from .results import count_outcomes, environment_changes, parse_freeze, parse_junit
 from .sandbox import RUNTIME, SandboxError, Session, build_image, docker, require_gvisor, work_directory
@@ -61,10 +62,11 @@ class Installed:
 
 
 @contextmanager
-def installed(spec, out_root, ca_bundle, progress, files=None):
+def installed(spec, out_root, ca_bundle, progress, files=None, fresh=False, queued=None):
     """Install both sides, and save the result when the caller is done with them.
 
-    `files` are extra inputs for the sandbox, by name.
+    `files` are extra inputs for the sandbox, by name. A side that an earlier run
+    installed from the same inputs is used again, unless `fresh` is set.
     """
     require_gvisor()
     started = datetime.now(timezone.utc)
@@ -76,8 +78,16 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
         "run_id": run_id,
         "started": started.isoformat(timespec="seconds"),
         "spec": spec.to_dict(),
+        "step_seconds": {} if queued is None else {"queue": queued},  # what is done once for both sides
         "sides": {},
     }
+    timer = time.monotonic()
+
+    def lap(step):
+        nonlocal timer
+        now = time.monotonic()
+        result["step_seconds"][step] = round(now - timer, 2)
+        timer = now
 
     with work_directory() as tmp:
         # The sandbox's user must be able to read this. Its parent keeps other users of this machine out.
@@ -94,10 +104,15 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
             path.chmod(0o755 if path.is_dir() else 0o644)
         cutoff = spec.exclude_newer or (
             sources.just_after_releases(spec.library, [spec.old, spec.new])
-            if isinstance(spec.old, str) and isinstance(spec.new, str) else sources.now())
+            if isinstance(spec.old, str) and isinstance(spec.new, str) else None)
+        # Until the cutoff has passed, installing again could give something else.
+        repeatable = cutoff is not None and datetime.fromisoformat(cutoff) < started and saved.most() > 0
+        cutoff = cutoff or sources.now()
+        lap("fetch")
 
         progress("building the sandbox image")
         image = build_image(spec.python)
+        lap("image")
         result["inputs"] = {
             "exclude_newer": cutoff,
             "dependent_sha256": archive_sha,
@@ -110,14 +125,13 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
         }
 
         with Session(image, spec.limits, input_dir, ca_bundle) as session:
-            cache = session.volume("cache")
-            volumes, locks, frozen = {}, {}, {}
-            with session.package_mirror() as (network, mirror):
+            volumes, locks, frozen, key = {}, {}, {}, None
+            with ExitStack() as while_installing:
+                network = None
                 for side in SIDES:
                     if side == "new" and "old" not in frozen:
                         result["sides"]["new"] = {"prepare": {"status": "skipped"}, "runs": []}
                         break
-                    progress(f"{side}: installing")
                     job = {
                         "archive": archive,
                         "folder": spec.folder,
@@ -131,17 +145,41 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
                         "exclude_newer": cutoff,
                         "seed_lock": locks.get("old"),
                     }
-                    (input_dir / "job.json").write_text(json.dumps(job))
-                    (input_dir / "job.json").chmod(0o644)
-                    volumes[side] = (session.volume(f"{side}-venv"), session.volume(f"{side}-src"))
-                    prepared, made = prepare(session, spec, side, volumes[side], cache, network, mirror)
-                    save(out / side, "prepare.log", made.pop("log"))
-                    for name, data in made.items():
-                        save(out / side, name, data)
-                    result["sides"][side] = {"prepare": prepared, "runs": []}
-                    if prepared["status"] == "ok":
-                        locks[side] = made["lock.txt"].decode(errors="replace")
-                        frozen[side] = parse_freeze(made["freeze.txt"].decode(errors="replace"))
+                    looking = time.monotonic()
+                    # Everything that can change what is installed. The new side is installed after the old
+                    # one, with the same download cache, so what went into the old one counts for it too.
+                    key = saved.key_for({
+                        "version": __version__, "image": result["sandbox"]["image"], "job": job, "env": spec.env,
+                        "dependent_sha256": archive_sha, "library_sha256": pins[side][1], "before": key})
+                    if fresh:
+                        saved.forget(key)
+                    found = saved.find(key, session) if repeatable and not fresh else None
+                    if found:
+                        progress(f"{side}: using what an earlier run installed")
+                        found.prepared = {**found.prepared, "seconds": round(time.monotonic() - looking, 2),
+                                          "stage_seconds": {}, "cached": True}
+                    else:
+                        progress(f"{side}: installing")
+                        if network is None:
+                            saved.make_room(spec.limits.min_free_disk_mb)
+                            cache = session.volume("cache")
+                            timer = time.monotonic()
+                            network, mirror = while_installing.enter_context(session.package_mirror())
+                            lap("mirror")
+                        (input_dir / "job.json").write_text(json.dumps(job))
+                        (input_dir / "job.json").chmod(0o644)
+                        places = session.new_installed(saved.directory())
+                        found = saved.Side(places, *prepare(session, spec, side, places, cache, network, mirror))
+                        if repeatable and found.prepared["status"] == "ok":
+                            saved.keep(key, found, session)
+                        found.prepared["cached"] = False
+                    volumes[side] = found.volumes
+                    for name, data in found.files.items():
+                        save(out / side, "prepare.log" if name == "log" else name, data)
+                    result["sides"][side] = {"prepare": found.prepared, "runs": []}
+                    if found.prepared["status"] == "ok":
+                        locks[side] = found.files["lock.txt"].decode(errors="replace")
+                        frozen[side] = parse_freeze(found.files["freeze.txt"].decode(errors="replace"))
 
             if len(frozen) == 2:
                 result["environment_changes"] = environment_changes(frozen["old"], frozen["new"])
@@ -151,13 +189,14 @@ def installed(spec, out_root, ca_bundle, progress, files=None):
     save(out, "result.json", json.dumps(result, indent=2).encode() + b"\n")
 
 
-def compare(spec, out_root, repeats=1, ca_bundle=None, progress=lambda message: None, confirm=0):
+def compare(spec, out_root, repeats=1, ca_bundle=None, progress=lambda message: None, confirm=0,
+            fresh=False, queued=None):
     """Test each side `repeats` times, then up to `confirm` times while they disagree.
 
     Only the tests that disagree are repeated. The whole suite is repeated when
     that cannot settle it, for example because a test fails only after others.
     """
-    with installed(spec, out_root, ca_bundle, progress) as both:
+    with installed(spec, out_root, ca_bundle, progress, fresh=fresh, queued=queued) as both:
         out, result, session, volumes, input_dir = both.out, both.result, both.session, both.volumes, both.input_dir
         # The old side is still worth testing when the new one cannot be
         # installed: it shows whether this dependent has a clean baseline.
@@ -196,7 +235,8 @@ def compare(spec, out_root, repeats=1, ca_bundle=None, progress=lambda message: 
     return out, result
 
 
-def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=lambda message: None):
+def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=lambda message: None,
+                   fresh=False):
     """Run one Python script `repeats` times on each side. Returns (out, result, runs by side).
 
     This is for behavior that a project's own tests do not cover.
@@ -206,7 +246,7 @@ def compare_script(spec, script, out_root, repeats=5, ca_bundle=None, progress=l
         raise SpecError(f"{script} is not a file")
     source = script.read_bytes()
     ran = {side: [] for side in SIDES}
-    with installed(spec, out_root, ca_bundle, progress, {SCRIPT: source}) as both:
+    with installed(spec, out_root, ca_bundle, progress, {SCRIPT: source}, fresh) as both:
         save(both.out, SCRIPT, source)
         for number in range(1, repeats + 1):
             for side, volumes in both.volumes.items():

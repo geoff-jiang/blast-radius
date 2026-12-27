@@ -44,7 +44,8 @@ Then ask, for example:
 | 2 projects that do not allow the new version | 2 reported as "could not test" |
 | Does `choose` point to those 17 projects? | 16, each using something that changed. The other uses httpx only in its tests |
 | qrcode 9.0rc3, a pre-release | Found payment slips from qrbill that no longer scan, with no error and all its tests passing |
-| This repository's own tests | 252, of which 15 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
+| Setup time for the 40 projects in the first three rows, when checked again | Median 10.8 s to 0.4 s, 95th percentile 17.2 s to 0.9 s. A first check takes as long as before |
+| This repository's own tests | 274, of which 24 use the real sandbox ([latest runs](https://github.com/geoff-jiang/blast-radius/actions/workflows/test.yml)) |
 
 `batch` checked 33 of those 40 projects in 6.6 and 6.8 minutes with 4 workers, and in 16.8
 minutes one at a time: about 295 projects an hour instead of 118, or 2.5 times as fast. Every
@@ -80,9 +81,11 @@ is missing. For anything else, open an [issue](https://github.com/geoff-jiang/bl
   official `python` image from Docker Hub, and a list of popular packages from
   hugovk.dev. Claude also reads changelogs and source on the web.
 - **Sends:** only those download requests and searches. No analytics, and none of your
-  passwords, tokens or files. See [PRIVACY.md](PRIVACY.md).
+  passwords, tokens or files. If you turn on `--telemetry`, timings also go to the
+  address you give, and nowhere else. See [PRIVACY.md](PRIVACY.md).
 - **Keeps:** downloads, logs and reports in a temporary folder, and the sandbox images
-  in Docker, until you delete them.
+  in Docker, until you delete them. Installed packages stay in Docker too, so that
+  checking the same thing again is quick. `blast-radius clean --all` removes those.
 
 ### The two parts
 
@@ -110,6 +113,7 @@ blast-radius run spec.json              # run a project's tests on both versions
 blast-radius batch plan/*-tests.json    # do that for many projects at the same time
 blast-radius script spec.json try.py    # run your script on both, and compare the output
 blast-radius clean                      # remove what a killed run left behind
+blast-radius clean --all                # and the installed packages kept for later runs
 ```
 
 A spec names the library, its two versions and one project:
@@ -128,8 +132,17 @@ A spec names the library, its two versions and one project:
 ```
 
 The [helper reference](skills/check-release/references/helper.md) has every field,
-label and result file, and how several machines can share the work. If your network inspects TLS, pass `--ca-bundle FILE` or
+label and result file, and how several machines can share the work. If your network
+inspects TLS, pass `--ca-bundle FILE` or
 set `BLAST_RADIUS_CA_BUNDLE`.
+
+### Track speed and failures
+
+Off by default. With `--telemetry URL`, or `BLAST_RADIUS_TELEMETRY` set, the helper sends
+the timings and outcome of each check to an [OpenTelemetry](https://opentelemetry.io) endpoint
+that you choose. [examples/grafana](examples/grafana/README.md) has a Grafana dashboard for
+them that runs on your own machine: p50 and p95 for each step, the slowest projects, and
+which checks failed and why.
 
 ### How the two sides stay the same
 
@@ -151,6 +164,8 @@ set `BLAST_RADIUS_CA_BUNDLE`.
   from the sandbox is stripped of control characters before it is shown.
 - Files that a script saves are kept under numbers, never under names that a tool
   on the host might run or obey.
+- What one project installed is used again only for the same project, with the same
+  inputs, so it cannot tamper with another project's packages. It is read-only once installed.
 - Containers are removed when a run ends or is stopped. If the helper is killed
   outright, they normally stop by themselves one minute after their time limit.
   Code that sets out to prevent that can, so run `blast-radius clean` as well.
