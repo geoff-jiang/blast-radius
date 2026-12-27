@@ -217,6 +217,27 @@ the requirement. `--top 15000` reads all that the
 applications that are only on GitHub, or packages that need the library only
 through another one.
 
+## Track speed and failures
+
+Off by default. `blast-radius --telemetry URL run spec.json` sends the timings and outcome of
+the check to that OpenTelemetry endpoint (OTLP over HTTP) when it ends. The option goes before
+the command. `BLAST_RADIUS_TELEMETRY` does the same for every `run`, `script` and `label`. Only
+use an address that the user gave you. It needs two packages: `pip install opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http`.
+
+| Metric, in seconds | One measurement for each | Attributes |
+|---|---|---|
+| `blast_radius.check.duration` | check | `library`, `dependent`, `outcome` (the label, `script` or `error`), `reason` |
+| `blast_radius.step.duration` | `fetch`, `image`, `mirror`, `setup`, `tests`, `recheck` or `script` step | `library`, `dependent`, `step`, `side`, `status` |
+| `blast_radius.setup.stage.duration` | part of an install: `unpack`, `resolve`, `install` | `library`, `dependent`, `stage`, `side` |
+
+They are exponential histograms, and each check reports as an instance of its own. So add up
+the last value of each instance. Do not use `rate()`, which would miss them all. `label` sends saved results
+again, and a check that is sent twice counts once. If sending fails, the helper says so and the
+check's own result and exit code stay the same. A check that you stop is not sent.
+
+The repository has a ready-made Grafana dashboard in `examples/grafana`.
+
 ## Clean up
 
 A run removes its containers when it ends or is stopped. If it was killed

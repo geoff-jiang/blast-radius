@@ -27,6 +27,16 @@ GitHub for projects. What you type, and what Claude reads, is handled by Claude
 under your agreement with Anthropic. That includes test output and source from a
 local build, if you ask to check one.
 
+### Timings, only if you turn them on
+
+If you pass `--telemetry URL` or set `BLAST_RADIUS_TELEMETRY`, the helper also sends the
+timings of each check to that address, and nowhere else. It sends the names of the library
+and the project, how long each step took and how it ended, the label and its reason, the
+version of the helper, and the ID of the run. It does not send paths, test names, output,
+or the name of your machine. The OpenTelemetry library that it uses also adds any headers
+you have set in `OTEL_EXPORTER_OTLP_HEADERS`. This is off by default, and the authors of
+Blast Radius never receive it.
+
 ## What stays on your machine
 
 Downloads, logs and reports are saved in a temporary folder, or in the folder
