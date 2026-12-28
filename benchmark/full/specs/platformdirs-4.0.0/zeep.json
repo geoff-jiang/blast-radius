@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "platformdirs",
+    "old": "3.11.0",
+    "new": "4.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-11-10T16:43:07.949502+00:00",
+  "dependent": {
+    "name": "zeep",
+    "source": {
+      "github": "mvantellingen/python-zeep",
+      "commit": "4e5ebad9eb355281cf3ae73cf83f666dc4b8bb00"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-httpx",
+      "freezegun",
+      "requests-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

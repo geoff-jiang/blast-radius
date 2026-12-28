@@ -1,0 +1,35 @@
+{
+  "library": {
+    "name": "rich",
+    "old": "14.3.4",
+    "new": "15.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-12T08:24:01.750018+00:00",
+  "dependent": {
+    "name": "mindroom",
+    "source": {
+      "github": "mindroom-ai/mindroom",
+      "commit": "9c81a8e20b136ab222eb5dc734e4002ce65b0f84"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-cov",
+      "pytest-xdist",
+      "pytest-timeout",
+      "syrupy",
+      "hypothesis"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "2026.3.97"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

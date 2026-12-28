@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "huggingface-hub",
+    "old": "0.36.0",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-10-27T13:29:51.187536+00:00",
+  "dependent": {
+    "name": "truss",
+    "source": {
+      "github": "basetenlabs/truss",
+      "commit": "adba9d4f6a85fcd911558fe02d8a4b41af699c7d"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "anyio",
+      "requests-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

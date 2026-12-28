@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "cachetools",
+    "old": "6.2.6",
+    "new": "7.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-01T18:59:46.981916+00:00",
+  "dependent": {
+    "name": "ms-fabric-cli",
+    "source": {
+      "github": "microsoft/fabric-cli",
+      "commit": "fd4f054c430f651444662aed380536f521658334"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-timeout"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

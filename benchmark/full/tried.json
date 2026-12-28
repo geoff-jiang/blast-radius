@@ -1,0 +1,6605 @@
+{
+ "setuptools-82.0.0/spacy": {
+  "place": 0,
+  "version": "3.8.11",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1999,
+  "counts": {
+   "passed": 3594,
+   "failed": 7,
+   "error": 0,
+   "skipped": 1253
+  }
+ },
+ "setuptools-82.0.0/shiv": {
+  "place": 1,
+  "version": "1.0.8",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 415,
+  "counts": {
+   "passed": 42,
+   "failed": 17,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/dagster-dg-core": {
+  "place": 2,
+  "version": "1.12.14",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 143,
+  "counts": {
+   "passed": 33,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/pbr": {
+  "place": 3,
+  "version": "7.0.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 284,
+  "counts": {
+   "passed": 114,
+   "failed": 8,
+   "error": 0,
+   "skipped": 6
+  }
+ },
+ "setuptools-82.0.0/redis-om": {
+  "place": 4,
+  "version": "1.0.6",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 88,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 70,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/sqlalchemy-schemadisplay": {
+  "place": 5,
+  "version": "2.0",
+  "problem": "only 3 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 29,
+  "counts": {
+   "passed": 3,
+   "failed": 10,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/outdated": {
+  "place": 6,
+  "version": "0.2.2",
+  "problem": "no pytest files in its source"
+ },
+ "setuptools-82.0.0/edk2-pytool-extensions": {
+  "place": 7,
+  "version": "0.30.6",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 107,
+  "counts": {
+   "passed": 260,
+   "failed": 71,
+   "error": 14,
+   "skipped": 16
+  }
+ },
+ "setuptools-82.0.0/zope-datetime": {
+  "place": 8,
+  "version": "6.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 38,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 6,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/watermark": {
+  "place": 9,
+  "version": "2.6.0",
+  "problem": "only 3 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 38,
+  "counts": {
+   "passed": 3,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/gravis": {
+  "place": 10,
+  "version": "0.1.0",
+  "problem": "no pytest files in its source"
+ },
+ "setuptools-82.0.0/pytensor": {
+  "place": 11,
+  "version": "2.37.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 375,
+  "counts": {
+   "passed": 74,
+   "failed": 0,
+   "error": 6,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/launchable": {
+  "place": 12,
+  "version": "1.118.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 111,
+  "counts": {
+   "passed": 223,
+   "failed": 12,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/pygridsynth": {
+  "place": 13,
+  "version": "2.0.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 741,
+  "counts": {
+   "passed": 20,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/ixnetwork-restpy": {
+  "place": 14,
+  "version": "1.9.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 122,
+  "counts": {
+   "passed": 21,
+   "failed": 0,
+   "error": 0,
+   "skipped": 124
+  }
+ },
+ "setuptools-82.0.0/tensorboard": {
+  "place": 15,
+  "version": "2.20.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 60,
+  "counts": null
+ },
+ "setuptools-82.0.0/pyscf": {
+  "place": 16,
+  "version": "2.12.1",
+  "problem": "only 6 of 589 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 137,
+  "counts": {
+   "passed": 6,
+   "failed": 51,
+   "error": 532,
+   "skipped": 2
+  }
+ },
+ "setuptools-82.0.0/gymnasium-robotics": {
+  "place": 17,
+  "version": "1.4.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 41,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "setuptools-82.0.0/tensorflow-cpu-aws": {
+  "place": 18,
+  "version": "2.15.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 56,
+  "counts": null
+ },
+ "setuptools-82.0.0/deepeval": {
+  "place": 19,
+  "version": "3.8.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 352,
+  "counts": {
+   "passed": 832,
+   "failed": 82,
+   "error": 83,
+   "skipped": 295
+  }
+ },
+ "pytest-9.0.0/pytest-print": {
+  "place": 0,
+  "version": "1.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "counts": {
+   "passed": 10,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/axe-selenium-python": {
+  "place": 1,
+  "version": "2.1.6",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 36,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/pytest-helpers-namespace": {
+  "place": 2,
+  "version": "2021.12.29",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 35,
+  "counts": {
+   "passed": 9,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/pytest-mock-resources": {
+  "place": 3,
+  "version": "2.12.4",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 5,
+  "counts": null
+ },
+ "pytest-9.0.0/pytest-timeout": {
+  "place": 4,
+  "version": "2.4.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 215,
+  "counts": {
+   "passed": 42,
+   "failed": 0,
+   "error": 0,
+   "skipped": 5
+  }
+ },
+ "pytest-9.0.0/pytest-arraydiff": {
+  "place": 5,
+  "version": "0.6.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 46,
+  "counts": {
+   "passed": 11,
+   "failed": 6,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "pytest-9.0.0/pytest-tagging": {
+  "place": 6,
+  "version": "1.6.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 42,
+  "counts": {
+   "passed": 26,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/pytest-rerunfailures": {
+  "place": 7,
+  "version": "16.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 62,
+  "counts": {
+   "passed": 117,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/pytest-bdd": {
+  "place": 8,
+  "version": "8.1.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 167,
+  "counts": {
+   "passed": 139,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/syrupy": {
+  "place": 9,
+  "version": "5.0.0",
+  "problem": null,
+  "label": "could_not_test",
+  "reason": "new_timeout",
+  "seconds": 1002,
+  "counts": {
+   "passed": 373,
+   "failed": 0,
+   "error": 0,
+   "skipped": 61
+  }
+ },
+ "pytest-9.0.0/pytest-xdist-worker-stats": {
+  "place": 10,
+  "version": "0.3.0",
+  "problem": "only 1 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 36,
+  "counts": {
+   "passed": 1,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/pytest-markdown-docs": {
+  "place": 11,
+  "version": "0.9.0",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 4,
+  "counts": null
+ },
+ "pytest-9.0.0/pytest-reverse": {
+  "place": 12,
+  "version": "1.9.0",
+  "problem": "only 3 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 31,
+  "counts": {
+   "passed": 3,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/graph-retriever": {
+  "place": 13,
+  "version": "0.8.0",
+  "problem": "only 27 of 117 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 35,
+  "counts": {
+   "passed": 27,
+   "failed": 0,
+   "error": 90,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/bddl": {
+  "place": 14,
+  "version": "3.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 40,
+  "counts": {
+   "passed": 9,
+   "failed": 5,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pytest-9.0.0/pytest-console-scripts": {
+  "place": 15,
+  "version": "1.4.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "counts": {
+   "passed": 58,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/starlette-context": {
+  "place": 0,
+  "version": "0.5.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 32,
+  "counts": {
+   "passed": 69,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/marimo-base": {
+  "place": 1,
+  "version": "0.21.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1285,
+  "counts": null
+ },
+ "starlette-1.0.0/sphinx-autobuild": {
+  "place": 2,
+  "version": "2025.8.25",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 45,
+  "counts": {
+   "passed": 12,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/connexion": {
+  "place": 3,
+  "version": "3.3.0",
+  "problem": "only 148 of 677 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 610,
+  "counts": {
+   "passed": 148,
+   "failed": 339,
+   "error": 190,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/starlette-graphene3": {
+  "place": 4,
+  "version": "0.6.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "starlette-1.0.0/assistant-stream": {
+  "place": 5,
+  "version": "0.0.31",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 17,
+  "counts": {
+   "passed": 7,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/fastapi-sqlalchemy": {
+  "place": 6,
+  "version": "0.2.1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 27,
+  "counts": null
+ },
+ "starlette-1.0.0/arcade-mcp-server": {
+  "place": 7,
+  "version": "1.18.0",
+  "problem": "no pytest files in its source"
+ },
+ "starlette-1.0.0/h2o-wave": {
+  "place": 8,
+  "version": "1.8.2",
+  "problem": "no pytest files in its source"
+ },
+ "starlette-1.0.0/sse-starlette": {
+  "place": 9,
+  "version": "3.3.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 121,
+  "counts": {
+   "passed": 78,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/nicegui": {
+  "place": 10,
+  "version": "3.9.0",
+  "problem": "only 192 of 792 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 300,
+  "counts": {
+   "passed": 192,
+   "failed": 0,
+   "error": 600,
+   "skipped": 1
+  }
+ },
+ "starlette-1.0.0/arize-phoenix": {
+  "place": 11,
+  "version": "13.16.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 15,
+  "counts": null
+ },
+ "starlette-1.0.0/asgiproxy": {
+  "place": 12,
+  "version": "0.2.0",
+  "problem": "only 2 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 32,
+  "counts": {
+   "passed": 2,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/dbt-mcp": {
+  "place": 13,
+  "version": "1.10.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 81,
+  "counts": {
+   "passed": 405,
+   "failed": 16,
+   "error": 30,
+   "skipped": 11
+  }
+ },
+ "starlette-1.0.0/apache-airflow-core": {
+  "place": 14,
+  "version": "3.1.8",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 25,
+  "counts": null
+ },
+ "starlette-1.0.0/cadwyn": {
+  "place": 15,
+  "version": "6.1.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 93,
+  "counts": {
+   "passed": 346,
+   "failed": 1,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/fastapi-guard": {
+  "place": 16,
+  "version": "4.4.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 686,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1081,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/langgraph-api": {
+  "place": 17,
+  "version": "0.7.83",
+  "problem": "no pytest files in its source"
+ },
+ "starlette-1.0.0/sqladmin": {
+  "place": 18,
+  "version": "0.23.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 79,
+  "counts": {
+   "passed": 231,
+   "failed": 0,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "starlette-1.0.0/dagster-webserver": {
+  "place": 19,
+  "version": "1.12.20",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 246,
+  "counts": {
+   "passed": 28,
+   "failed": 6,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/starlette-cramjam": {
+  "place": 20,
+  "version": "0.6.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 22,
+  "counts": {
+   "passed": 36,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/fastapi-versioning": {
+  "place": 21,
+  "version": "0.10.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 33,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "starlette-1.0.0/dagster-graphql": {
+  "place": 22,
+  "version": "1.12.20",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 35,
+  "counts": null
+ },
+ "starlette-1.0.0/shiny": {
+  "place": 23,
+  "version": "1.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 144,
+  "counts": {
+   "passed": 569,
+   "failed": 56,
+   "error": 0,
+   "skipped": 3
+  }
+ },
+ "platformdirs-4.0.0/pylint": {
+  "place": 0,
+  "version": "3.0.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 943,
+  "counts": {
+   "passed": 1858,
+   "failed": 0,
+   "error": 0,
+   "skipped": 284
+  }
+ },
+ "platformdirs-4.0.0/pdm": {
+  "place": 1,
+  "version": "2.10.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 946,
+  "counts": {
+   "passed": 782,
+   "failed": 5,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "platformdirs-4.0.0/devpi-server": {
+  "place": 2,
+  "version": "6.9.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 33,
+  "counts": null
+ },
+ "platformdirs-4.0.0/pyink": {
+  "place": 3,
+  "version": "23.10.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 65,
+  "counts": {
+   "passed": 302,
+   "failed": 0,
+   "error": 0,
+   "skipped": 3
+  }
+ },
+ "platformdirs-4.0.0/zeep": {
+  "place": 4,
+  "version": "4.2.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 30,
+  "counts": {
+   "passed": 416,
+   "failed": 0,
+   "error": 8,
+   "skipped": 16
+  }
+ },
+ "platformdirs-4.0.0/libpysal": {
+  "place": 5,
+  "version": "4.9.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 120,
+  "counts": {
+   "passed": 435,
+   "failed": 5,
+   "error": 29,
+   "skipped": 50
+  }
+ },
+ "platformdirs-4.0.0/cibuildwheel": {
+  "place": 6,
+  "version": "2.16.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 41,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "platformdirs-4.0.0/jupyter-core": {
+  "place": 7,
+  "version": "5.5.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 45,
+  "counts": {
+   "passed": 66,
+   "failed": 1,
+   "error": 0,
+   "skipped": 14
+  }
+ },
+ "platformdirs-4.0.0/pytools": {
+  "place": 8,
+  "version": "2023.1.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 24,
+  "counts": {
+   "passed": 53,
+   "failed": 0,
+   "error": 0,
+   "skipped": 12
+  }
+ },
+ "platformdirs-4.0.0/pywhispercpp": {
+  "place": 9,
+  "version": "1.1.3",
+  "problem": "installing: install_failed",
+  "label": "could_not_test",
+  "reason": "old_install_failed",
+  "seconds": 17,
+  "counts": null
+ },
+ "platformdirs-4.0.0/apeye": {
+  "place": 10,
+  "version": "1.4.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 56,
+  "counts": {
+   "passed": 1102,
+   "failed": 13,
+   "error": 3,
+   "skipped": 1
+  }
+ },
+ "platformdirs-4.0.0/urlextract": {
+  "place": 11,
+  "version": "1.8.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 40,
+  "counts": {
+   "passed": 171,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "platformdirs-4.0.0/esbonio": {
+  "place": 12,
+  "version": "0.16.2",
+  "problem": "no pytest files in its source"
+ },
+ "platformdirs-4.0.0/tox": {
+  "place": 13,
+  "version": "4.11.3",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 18,
+  "counts": null
+ },
+ "platformdirs-4.0.0/pylint-gitlab": {
+  "place": 14,
+  "version": "2.0.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 4,
+  "counts": null
+ },
+ "platformdirs-4.0.0/requests-cache": {
+  "place": 15,
+  "version": "1.1.0",
+  "problem": "only 467 of 958 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 186,
+  "counts": {
+   "passed": 467,
+   "failed": 378,
+   "error": 113,
+   "skipped": 60
+  }
+ },
+ "platformdirs-4.0.0/hatch": {
+  "place": 16,
+  "version": "1.7.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1229,
+  "counts": null
+ },
+ "platformdirs-4.0.0/scenedetect": {
+  "place": 17,
+  "version": "0.6.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 22,
+  "counts": {
+   "passed": 0,
+   "failed": 1,
+   "error": 18,
+   "skipped": 0
+  }
+ },
+ "platformdirs-4.0.0/pooch": {
+  "place": 18,
+  "version": "1.8.0",
+  "problem": "only 50 of 135 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 57,
+  "counts": {
+   "passed": 50,
+   "failed": 76,
+   "error": 9,
+   "skipped": 19
+  }
+ },
+ "platformdirs-4.0.0/openstacksdk": {
+  "place": 19,
+  "version": "2.0.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 202,
+  "counts": {
+   "passed": 4038,
+   "failed": 27,
+   "error": 170,
+   "skipped": 1
+  }
+ },
+ "pathspec-1.0.0/jina": {
+  "place": 0,
+  "version": "3.34.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 97,
+  "counts": null
+ },
+ "pathspec-1.0.0/mcp-agent": {
+  "place": 1,
+  "version": "0.2.6",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 185,
+  "counts": {
+   "passed": 1014,
+   "failed": 8,
+   "error": 29,
+   "skipped": 4
+  }
+ },
+ "pathspec-1.0.0/mkdocs-macros-plugin": {
+  "place": 2,
+  "version": "1.5.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 197,
+  "counts": {
+   "passed": 22,
+   "failed": 2,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "pathspec-1.0.0/pycln": {
+  "place": 3,
+  "version": "2.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 46,
+  "counts": {
+   "passed": 545,
+   "failed": 4,
+   "error": 0,
+   "skipped": 9
+  }
+ },
+ "pathspec-1.0.0/robotframework-tidy": {
+  "place": 4,
+  "version": "4.18.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 36,
+  "counts": null
+ },
+ "pathspec-1.0.0/tecton": {
+  "place": 5,
+  "version": "1.2.13",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 79,
+  "counts": {
+   "passed": 136,
+   "failed": 11,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pathspec-1.0.0/scantree": {
+  "place": 6,
+  "version": "0.0.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 36,
+  "counts": {
+   "passed": 51,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pathspec-1.0.0/dvc": {
+  "place": 7,
+  "version": "3.65.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1286,
+  "counts": null
+ },
+ "pathspec-1.0.0/ansible-lint": {
+  "place": 8,
+  "version": "25.12.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 89,
+  "counts": null
+ },
+ "pathspec-1.0.0/h2ogpte": {
+  "place": 9,
+  "version": "1.6.52",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "pathspec-1.0.0/canvas": {
+  "place": 10,
+  "version": "0.85.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 22,
+  "counts": null
+ },
+ "pathspec-1.0.0/hatch-mypyc": {
+  "place": 11,
+  "version": "0.16.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 33,
+  "counts": {
+   "passed": 25,
+   "failed": 10,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pathspec-1.0.0/kedro-viz": {
+  "place": 12,
+  "version": "12.2.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 310,
+  "counts": {
+   "passed": 427,
+   "failed": 8,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pathspec-1.0.0/dbx": {
+  "place": 13,
+  "version": "0.8.19",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "pathspec-1.0.0/mypy": {
+  "place": 14,
+  "version": "1.19.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1257,
+  "counts": null
+ },
+ "pathspec-1.0.0/serena-agent": {
+  "place": 15,
+  "version": "0.1.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 161,
+  "counts": {
+   "passed": 219,
+   "failed": 37,
+   "error": 101,
+   "skipped": 41
+  }
+ },
+ "pathspec-1.0.0/anyscale": {
+  "place": 16,
+  "version": "0.26.80",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 60,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "pathspec-1.0.0/comfy-cli": {
+  "place": 17,
+  "version": "1.5.3",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 30,
+  "counts": {
+   "passed": 13,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "pathspec-1.0.0/djlint": {
+  "place": 18,
+  "version": "1.36.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 49,
+  "counts": {
+   "passed": 571,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/bump-my-version": {
+  "place": 0,
+  "version": "1.3.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 199,
+  "counts": {
+   "passed": 647,
+   "failed": 11,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/rich-rst": {
+  "place": 1,
+  "version": "1.3.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 41,
+  "counts": {
+   "passed": 8,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/descript-audiotools": {
+  "place": 2,
+  "version": "0.7.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 400,
+  "counts": {
+   "passed": 0,
+   "failed": 1,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/dagger-io": {
+  "place": 3,
+  "version": "0.20.5",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 81,
+  "counts": {
+   "passed": 238,
+   "failed": 5,
+   "error": 31,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/uv-secure": {
+  "place": 4,
+  "version": "0.17.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 88,
+  "counts": {
+   "passed": 262,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/sqlmesh": {
+  "place": 5,
+  "version": "0.234.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1352,
+  "counts": null
+ },
+ "rich-15.0.0/textual-image": {
+  "place": 6,
+  "version": "0.11.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 38,
+  "counts": {
+   "passed": 67,
+   "failed": 0,
+   "error": 0,
+   "skipped": 13
+  }
+ },
+ "rich-15.0.0/any-llm-platform-client": {
+  "place": 7,
+  "version": "0.4.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 48,
+  "counts": {
+   "passed": 248,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/mindroom": {
+  "place": 8,
+  "version": "2026.3.97",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1008,
+  "counts": {
+   "passed": 2344,
+   "failed": 2,
+   "error": 5,
+   "skipped": 72
+  }
+ },
+ "rich-15.0.0/collate-data-diff": {
+  "place": 9,
+  "version": "0.11.10",
+  "problem": "no pytest files in its source"
+ },
+ "rich-15.0.0/morphcloud": {
+  "place": 10,
+  "version": "0.1.111",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 56,
+  "counts": {
+   "passed": 81,
+   "failed": 0,
+   "error": 0,
+   "skipped": 75
+  }
+ },
+ "rich-15.0.0/mteb": {
+  "place": 11,
+  "version": "2.12.16",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1397,
+  "counts": null
+ },
+ "rich-15.0.0/localstack-ext": {
+  "place": 12,
+  "version": "2026.3.0",
+  "problem": "no pytest files in its source"
+ },
+ "rich-15.0.0/openmim": {
+  "place": 13,
+  "version": "0.3.9",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 71,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 11,
+   "skipped": 0
+  }
+ },
+ "rich-15.0.0/swe-rex": {
+  "place": 14,
+  "version": "1.4.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 156,
+  "counts": {
+   "passed": 76,
+   "failed": 9,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "rich-15.0.0/bilibili-cli": {
+  "place": 15,
+  "version": "0.6.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 38,
+  "counts": {
+   "passed": 203,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/cloudbridge": {
+  "place": 0,
+  "version": "3.2.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 26,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 15,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/inspect-ai": {
+  "place": 1,
+  "version": "0.3.18",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 88,
+  "counts": {
+   "passed": 103,
+   "failed": 5,
+   "error": 1,
+   "skipped": 30
+  }
+ },
+ "tenacity-9.0.0/cerbos": {
+  "place": 2,
+  "version": "0.10.5",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 35,
+  "counts": null
+ },
+ "tenacity-9.0.0/oaklib": {
+  "place": 3,
+  "version": "0.6.12",
+  "problem": "no pytest files in its source"
+ },
+ "tenacity-9.0.0/taskflow": {
+  "place": 4,
+  "version": "5.9.0",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 10,
+  "counts": null
+ },
+ "tenacity-9.0.0/retryhttp": {
+  "place": 5,
+  "version": "0.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 49,
+  "counts": {
+   "passed": 8,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/chromadb": {
+  "place": 6,
+  "version": "0.5.5",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 115,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 3,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/harness-featureflags": {
+  "place": 7,
+  "version": "1.6.4",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "tenacity-9.0.0/zyte-api": {
+  "place": 8,
+  "version": "0.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 49,
+  "counts": {
+   "passed": 83,
+   "failed": 2,
+   "error": 38,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/azure-kusto-ingest": {
+  "place": 9,
+  "version": "4.5.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 7,
+  "counts": null
+ },
+ "tenacity-9.0.0/pyathena": {
+  "place": 10,
+  "version": "3.8.3",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 8,
+  "counts": null
+ },
+ "tenacity-9.0.0/haystack-ai": {
+  "place": 11,
+  "version": "2.3.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 15,
+  "counts": null
+ },
+ "tenacity-9.0.0/tooz": {
+  "place": 12,
+  "version": "6.2.0",
+  "problem": "only 40 of 142 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 77,
+  "counts": {
+   "passed": 40,
+   "failed": 101,
+   "error": 1,
+   "skipped": 4
+  }
+ },
+ "tenacity-9.0.0/gcp-pilot": {
+  "place": 13,
+  "version": "1.26.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 68,
+  "counts": {
+   "passed": 16,
+   "failed": 1,
+   "error": 12,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/celery-redbeat": {
+  "place": 14,
+  "version": "2.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "counts": {
+   "passed": 64,
+   "failed": 0,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "tenacity-9.0.0/opsgenie-sdk": {
+  "place": 15,
+  "version": "2.1.5",
+  "problem": "no pytest files in its source"
+ },
+ "tenacity-9.0.0/prefect-gcp": {
+  "place": 16,
+  "version": "0.5.15",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 344,
+  "counts": {
+   "passed": 355,
+   "failed": 6,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/pyvespa": {
+  "place": 17,
+  "version": "0.45.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 117,
+  "counts": {
+   "passed": 87,
+   "failed": 34,
+   "error": 4,
+   "skipped": 1
+  }
+ },
+ "tenacity-9.0.0/semanticscholar": {
+  "place": 18,
+  "version": "0.8.4",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 22,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/pydynamodb": {
+  "place": 19,
+  "version": "0.6.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 24,
+  "counts": null
+ },
+ "tenacity-9.0.0/guardrails-ai": {
+  "place": 20,
+  "version": "0.5.1",
+  "problem": "no pytest files in its source"
+ },
+ "tenacity-9.0.0/pytest-selenium": {
+  "place": 21,
+  "version": "4.1.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 260,
+  "counts": {
+   "passed": 65,
+   "failed": 21,
+   "error": 0,
+   "skipped": 23
+  }
+ },
+ "tenacity-9.0.0/weave": {
+  "place": 22,
+  "version": "0.50.12",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 20,
+  "counts": null
+ },
+ "tenacity-9.0.0/os-brick": {
+  "place": 23,
+  "version": "6.8.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 96,
+  "counts": {
+   "passed": 1074,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "tenacity-9.0.0/stamina": {
+  "place": 24,
+  "version": "24.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 22,
+  "counts": {
+   "passed": 73,
+   "failed": 0,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "openai-2.0.0/pageindex": {
+  "place": 0,
+  "version": "0.1.8",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/llama-index-embeddings-openai": {
+  "place": 1,
+  "version": "0.5.1",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/apache-airflow-providers-openai": {
+  "place": 2,
+  "version": "1.6.2",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 4,
+  "counts": null
+ },
+ "openai-2.0.0/textarena": {
+  "place": 3,
+  "version": "0.7.3",
+  "problem": "only 29 of 77 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 67,
+  "counts": {
+   "passed": 29,
+   "failed": 7,
+   "error": 41,
+   "skipped": 2
+  }
+ },
+ "openai-2.0.0/ms-swift": {
+  "place": 4,
+  "version": "3.8.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1711,
+  "counts": null
+ },
+ "openai-2.0.0/qwen-agent": {
+  "place": 5,
+  "version": "0.0.31",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/babeldoc": {
+  "place": 6,
+  "version": "0.5.10",
+  "problem": "only 3 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 272,
+  "counts": {
+   "passed": 3,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "openai-2.0.0/connectonion": {
+  "place": 7,
+  "version": "0.1.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 75,
+  "counts": {
+   "passed": 102,
+   "failed": 95,
+   "error": 2,
+   "skipped": 51
+  }
+ },
+ "openai-2.0.0/llama-index-legacy": {
+  "place": 8,
+  "version": "0.9.48.post4",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/agentscope": {
+  "place": 9,
+  "version": "1.0.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 512,
+  "counts": {
+   "passed": 141,
+   "failed": 4,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "openai-2.0.0/mini-swe-agent": {
+  "place": 10,
+  "version": "1.13.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 758,
+  "counts": {
+   "passed": 255,
+   "failed": 12,
+   "error": 1,
+   "skipped": 48
+  }
+ },
+ "openai-2.0.0/datarobot-moderations": {
+  "place": 11,
+  "version": "11.2.3",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "openai-2.0.0/ragas": {
+  "place": 12,
+  "version": "0.3.5",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 633,
+  "counts": {
+   "passed": 391,
+   "failed": 8,
+   "error": 4,
+   "skipped": 15
+  }
+ },
+ "openai-2.0.0/bfcl-eval": {
+  "place": 13,
+  "version": "2025.9.29",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/graphiti-core": {
+  "place": 14,
+  "version": "0.20.4",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1755,
+  "counts": null
+ },
+ "openai-2.0.0/livekit-agents": {
+  "place": 15,
+  "version": "1.2.12",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/deepeval": {
+  "place": 16,
+  "version": "3.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 487,
+  "counts": {
+   "passed": 282,
+   "failed": 153,
+   "error": 114,
+   "skipped": 68
+  }
+ },
+ "openai-2.0.0/agentdojo": {
+  "place": 17,
+  "version": "0.1.34",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 398,
+  "counts": {
+   "passed": 21,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "openai-2.0.0/praisonaiagents": {
+  "place": 18,
+  "version": "0.0.162",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 62,
+  "counts": {
+   "passed": 28,
+   "failed": 4,
+   "error": 9,
+   "skipped": 0
+  }
+ },
+ "openai-2.0.0/composio": {
+  "place": 19,
+  "version": "0.8.19",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 49,
+  "counts": {
+   "passed": 49,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "openai-2.0.0/traceai-openai": {
+  "place": 20,
+  "version": "0.1.9",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/livekit-plugins-openai": {
+  "place": 21,
+  "version": "1.2.12",
+  "problem": "no pytest files in its source"
+ },
+ "openai-2.0.0/pyrit": {
+  "place": 22,
+  "version": "0.9.0",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "openai-2.0.0/verifiers": {
+  "place": 23,
+  "version": "0.1.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 82,
+  "counts": {
+   "passed": 165,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "openai-2.0.0/chroma-mcp": {
+  "place": 24,
+  "version": "0.2.6",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 87,
+  "counts": {
+   "passed": 25,
+   "failed": 12,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/pyxtal": {
+  "place": 0,
+  "version": "1.1.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 430,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 19,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/openbb-core": {
+  "place": 1,
+  "version": "1.6.4",
+  "problem": "no pytest files in its source"
+ },
+ "importlib-metadata-9.0.0/openmetadata-ingestion": {
+  "place": 2,
+  "version": "1.12.3.0",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 58,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/wsme": {
+  "place": 3,
+  "version": "0.12.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 81,
+  "counts": {
+   "passed": 267,
+   "failed": 62,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/jupyter-cache": {
+  "place": 4,
+  "version": "1.0.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 256,
+  "counts": {
+   "passed": 33,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/pylint-gitlab": {
+  "place": 5,
+  "version": "2.1.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 6,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/ms-swift": {
+  "place": 6,
+  "version": "4.0.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1498,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/pycaret": {
+  "place": 7,
+  "version": "3.3.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 202,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/asv": {
+  "place": 8,
+  "version": "0.6.5",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1286,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/controlnet-aux": {
+  "place": 9,
+  "version": "0.0.10",
+  "problem": "only 3 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 658,
+  "counts": {
+   "passed": 3,
+   "failed": 19,
+   "error": 67,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/cmudict": {
+  "place": 10,
+  "version": "1.1.3",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 36,
+  "counts": {
+   "passed": 0,
+   "failed": 15,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/pyocd": {
+  "place": 11,
+  "version": "0.43.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 108,
+  "counts": {
+   "passed": 1095,
+   "failed": 0,
+   "error": 0,
+   "skipped": 41
+  }
+ },
+ "importlib-metadata-9.0.0/pygal": {
+  "place": 12,
+  "version": "3.1.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 228,
+  "counts": {
+   "passed": 4370,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/dirac": {
+  "place": 13,
+  "version": "9.1.2",
+  "problem": "installing: install_failed",
+  "label": "could_not_test",
+  "reason": "old_install_failed",
+  "seconds": 22,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/launchable": {
+  "place": 14,
+  "version": "1.121.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 105,
+  "counts": {
+   "passed": 231,
+   "failed": 13,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/watermark": {
+  "place": 15,
+  "version": "2.6.0",
+  "problem": "only 3 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 36,
+  "counts": {
+   "passed": 3,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/qiskit-ionq": {
+  "place": 16,
+  "version": "1.0.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 46,
+  "counts": {
+   "passed": 339,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/pyppeteer": {
+  "place": 17,
+  "version": "2.0.0",
+  "problem": "only 15 of 488 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 184,
+  "counts": {
+   "passed": 15,
+   "failed": 45,
+   "error": 428,
+   "skipped": 3
+  }
+ },
+ "importlib-metadata-9.0.0/apache-airflow-core": {
+  "place": 18,
+  "version": "3.1.8",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 18,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/unleashclient": {
+  "place": 19,
+  "version": "6.7.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 131,
+  "counts": {
+   "passed": 93,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/ansys-platform-instancemanagement": {
+  "place": 20,
+  "version": "1.1.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 14,
+  "counts": null
+ },
+ "importlib-metadata-9.0.0/composio-core": {
+  "place": 21,
+  "version": "0.7.21",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 106,
+  "counts": {
+   "passed": 81,
+   "failed": 64,
+   "error": 17,
+   "skipped": 4
+  }
+ },
+ "importlib-metadata-9.0.0/yoyo-migrations": {
+  "place": 22,
+  "version": "9.0.0",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "importlib-metadata-9.0.0/docstring-to-markdown": {
+  "place": 23,
+  "version": "0.17",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 29,
+  "counts": {
+   "passed": 111,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "importlib-metadata-9.0.0/fawltydeps": {
+  "place": 24,
+  "version": "0.20.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 234,
+  "counts": {
+   "passed": 1390,
+   "failed": 0,
+   "error": 5,
+   "skipped": 32
+  }
+ },
+ "huggingface-hub-1.0.0/smolagents": {
+  "place": 0,
+  "version": "1.22.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 685,
+  "counts": {
+   "passed": 634,
+   "failed": 3,
+   "error": 26,
+   "skipped": 4
+  }
+ },
+ "huggingface-hub-1.0.0/snac": {
+  "place": 1,
+  "version": "1.2.1",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/unsloth-zoo": {
+  "place": 2,
+  "version": "2025.10.12",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/deepparse": {
+  "place": 3,
+  "version": "0.9.14",
+  "problem": "its tests: disk_limit",
+  "label": "could_not_test",
+  "reason": "new_disk_limit",
+  "seconds": 168,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/gradio": {
+  "place": 4,
+  "version": "5.49.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1281,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/datasets": {
+  "place": 5,
+  "version": "4.3.0",
+  "problem": "its tests: disk_limit",
+  "label": "could_not_test",
+  "reason": "new_disk_limit",
+  "seconds": 527,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/curated-transformers": {
+  "place": 6,
+  "version": "2.0.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1369,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/torchtune": {
+  "place": 7,
+  "version": "0.6.1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 278,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/cached-path": {
+  "place": 8,
+  "version": "1.8.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1283,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/policyengine-core": {
+  "place": 9,
+  "version": "3.20.1",
+  "problem": "only 1 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 204,
+  "counts": {
+   "passed": 1,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/tokenizers": {
+  "place": 10,
+  "version": "0.22.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/unsloth": {
+  "place": 11,
+  "version": "2025.10.10",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 349,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 27,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/accelerate": {
+  "place": 12,
+  "version": "1.11.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1434,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/unstructured-inference": {
+  "place": 13,
+  "version": "1.0.5",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 11,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/diffusers": {
+  "place": 14,
+  "version": "0.35.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1524,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/timm": {
+  "place": 15,
+  "version": "1.0.21",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1368,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/llama-index-embeddings-huggingface": {
+  "place": 16,
+  "version": "0.6.1",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/setfit": {
+  "place": 17,
+  "version": "1.1.3",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1528,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/pyspark-huggingface": {
+  "place": 18,
+  "version": "2.0.0",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/peft": {
+  "place": 19,
+  "version": "0.17.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1483,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/paddlex": {
+  "place": 20,
+  "version": "3.3.5",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 114,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 26,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/sentence-transformers": {
+  "place": 21,
+  "version": "5.1.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1423,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/optimum": {
+  "place": 22,
+  "version": "2.0.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1419,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/mlx-audio": {
+  "place": 23,
+  "version": "0.2.5",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 282,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 13,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/tooluniverse": {
+  "place": 24,
+  "version": "1.0.10",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 14,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/datatrove": {
+  "place": 25,
+  "version": "0.6.0",
+  "problem": "installing: disk_limit",
+  "label": "could_not_test",
+  "reason": "old_disk_limit",
+  "seconds": 352,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/mlx-whisper": {
+  "place": 26,
+  "version": "0.4.3",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "huggingface-hub-1.0.0/tabicl": {
+  "place": 27,
+  "version": "0.1.3",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1423,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/argilla": {
+  "place": 28,
+  "version": "2.8.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 148,
+  "counts": {
+   "passed": 213,
+   "failed": 13,
+   "error": 113,
+   "skipped": 22
+  }
+ },
+ "huggingface-hub-1.0.0/segmentation-models-pytorch": {
+  "place": 29,
+  "version": "0.5.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1423,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/bfcl-eval": {
+  "place": 30,
+  "version": "2025.10.27.1",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/parakeet-mlx": {
+  "place": 31,
+  "version": "0.4.0",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/pyannote-audio": {
+  "place": 32,
+  "version": "4.0.1",
+  "problem": "only 27 of 65 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 821,
+  "counts": {
+   "passed": 27,
+   "failed": 29,
+   "error": 9,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/controlnet-aux": {
+  "place": 33,
+  "version": "0.0.10",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1466,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/kernels": {
+  "place": 34,
+  "version": "0.10.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 339,
+  "counts": {
+   "passed": 14,
+   "failed": 3,
+   "error": 0,
+   "skipped": 58
+  }
+ },
+ "huggingface-hub-1.0.0/faster-whisper": {
+  "place": 35,
+  "version": "1.2.0",
+  "problem": "only 2 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 82,
+  "counts": {
+   "passed": 2,
+   "failed": 15,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/google-tunix": {
+  "place": 36,
+  "version": "0.1.3",
+  "problem": "its tests: killed",
+  "label": "could_not_test",
+  "reason": "old_killed",
+  "seconds": 281,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/kokoro": {
+  "place": 37,
+  "version": "0.9.4",
+  "problem": "only 2 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 258,
+  "counts": {
+   "passed": 2,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/vocos": {
+  "place": 38,
+  "version": "0.1.0",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/speechbrain": {
+  "place": 39,
+  "version": "1.0.3",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/voxcpm": {
+  "place": 40,
+  "version": "1.0.5",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/comfyui-manager": {
+  "place": 41,
+  "version": "4.0.2",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/optimum-quanto": {
+  "place": 42,
+  "version": "0.2.7",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 263,
+  "counts": {
+   "passed": 2059,
+   "failed": 6,
+   "error": 4,
+   "skipped": 989
+  }
+ },
+ "huggingface-hub-1.0.0/open-clip-torch": {
+  "place": 43,
+  "version": "3.2.0",
+  "problem": "its tests: killed",
+  "label": "could_not_test",
+  "reason": "old_killed",
+  "seconds": 477,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/mineru": {
+  "place": 44,
+  "version": "2.6.2",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "huggingface-hub-1.0.0/gradio-client": {
+  "place": 45,
+  "version": "1.13.3",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/evaluate": {
+  "place": 46,
+  "version": "0.4.6",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 16,
+  "counts": null
+ },
+ "huggingface-hub-1.0.0/truss": {
+  "place": 47,
+  "version": "0.11.15",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 342,
+  "counts": {
+   "passed": 567,
+   "failed": 149,
+   "error": 7,
+   "skipped": 10
+  }
+ },
+ "huggingface-hub-1.0.0/gliner": {
+  "place": 48,
+  "version": "0.2.22",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 542,
+  "counts": {
+   "passed": 0,
+   "failed": 1,
+   "error": 2,
+   "skipped": 1
+  }
+ },
+ "huggingface-hub-1.0.0/timesfm": {
+  "place": 49,
+  "version": "1.3.0",
+  "problem": "no pytest files in its source"
+ },
+ "huggingface-hub-1.0.0/fairchem-core": {
+  "place": 50,
+  "version": "2.10.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_tests",
+  "seconds": 335,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "huggingface-hub-1.0.0/nemo-toolkit": {
+  "place": 51,
+  "version": "2.5.1",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 38,
+  "counts": null
+ },
+ "cachetools-7.0.0/cudf-cu12": {
+  "place": 0,
+  "version": "25.12.0",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "cachetools-7.0.0/taskflow": {
+  "place": 1,
+  "version": "6.1.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 971,
+  "counts": {
+   "passed": 1376,
+   "failed": 40,
+   "error": 37,
+   "skipped": 110
+  }
+ },
+ "cachetools-7.0.0/airbyte-cdk": {
+  "place": 2,
+  "version": "7.7.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1307,
+  "counts": null
+ },
+ "cachetools-7.0.0/uproot3": {
+  "place": 3,
+  "version": "3.14.4",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 42,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 7,
+   "skipped": 3
+  }
+ },
+ "cachetools-7.0.0/ms-fabric-cli": {
+  "place": 4,
+  "version": "1.3.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 49,
+  "counts": {
+   "passed": 402,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "cachetools-7.0.0/nuscenes-devkit": {
+  "place": 5,
+  "version": "1.2.0",
+  "problem": "no pytest files in its source"
+ },
+ "cachetools-7.0.0/textacy": {
+  "place": 6,
+  "version": "0.13.0",
+  "problem": "only 387 of 841 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 98,
+  "counts": {
+   "passed": 387,
+   "failed": 11,
+   "error": 443,
+   "skipped": 141
+  }
+ },
+ "cachetools-7.0.0/mcp-atlassian": {
+  "place": 7,
+  "version": "0.13.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 99,
+  "counts": {
+   "passed": 1059,
+   "failed": 1,
+   "error": 21,
+   "skipped": 136
+  }
+ },
+ "cachetools-7.0.0/freqtrade": {
+  "place": 8,
+  "version": "2026.1",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 18,
+  "counts": null
+ },
+ "cachetools-7.0.0/rio-tiler": {
+  "place": 9,
+  "version": "8.0.5",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 158,
+  "counts": {
+   "passed": 313,
+   "failed": 4,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "cachetools-7.0.0/zhipuai": {
+  "place": 10,
+  "version": "2.1.5.20250825",
+  "problem": "no pytest files in its source"
+ },
+ "cachetools-7.0.0/langflow-base": {
+  "place": 11,
+  "version": "0.7.3",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "cachetools-7.0.0/dstack": {
+  "place": 12,
+  "version": "0.20.7",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 725,
+  "counts": {
+   "passed": 1483,
+   "failed": 42,
+   "error": 14,
+   "skipped": 632
+  }
+ },
+ "cachetools-7.0.0/pygwalker": {
+  "place": 13,
+  "version": "0.5.0.0",
+  "problem": "no pytest files in its source"
+ },
+ "cachetools-7.0.0/cachetools-async": {
+  "place": 14,
+  "version": "0.0.5",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 35,
+  "counts": {
+   "passed": 25,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "cachetools-7.0.0/asndb": {
+  "place": 15,
+  "version": "1.0.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 36,
+  "counts": {
+   "passed": 0,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "cachetools-7.0.0/b2luigi": {
+  "place": 16,
+  "version": "1.2.7",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 325,
+  "counts": {
+   "passed": 144,
+   "failed": 0,
+   "error": 0,
+   "skipped": 4
+  }
+ },
+ "cachetools-7.0.0/skypilot": {
+  "place": 17,
+  "version": "0.11.1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 126,
+  "counts": null
+ },
+ "cachetools-7.0.0/crawlee": {
+  "place": 18,
+  "version": "1.3.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 61,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "cachetools-7.0.0/tox": {
+  "place": 19,
+  "version": "4.34.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 514,
+  "counts": {
+   "passed": 1926,
+   "failed": 7,
+   "error": 0,
+   "skipped": 12
+  }
+ },
+ "cachetools-7.0.0/duplocloud-client": {
+  "place": 20,
+  "version": "0.3.8",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 66,
+  "counts": {
+   "passed": 49,
+   "failed": 36,
+   "error": 4,
+   "skipped": 58
+  }
+ },
+ "cachetools-7.0.0/cg": {
+  "place": 21,
+  "version": "83.18.2",
+  "problem": "no pytest files in its source"
+ },
+ "cachetools-7.0.0/prefect-cloud": {
+  "place": 22,
+  "version": "0.1.9",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 169,
+  "counts": {
+   "passed": 266,
+   "failed": 5,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/python-quickbooks": {
+  "place": 0,
+  "version": "0.9.7",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 93,
+  "counts": {
+   "passed": 176,
+   "failed": 116,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/twitter-ads": {
+  "place": 1,
+  "version": "11.0.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "counts": {
+   "passed": 29,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/exchangelib": {
+  "place": 2,
+  "version": "5.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 45,
+  "counts": {
+   "passed": 61,
+   "failed": 0,
+   "error": 0,
+   "skipped": 431
+  }
+ },
+ "requests-oauthlib-2.0.0/apprise": {
+  "place": 3,
+  "version": "1.7.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 131,
+  "counts": {
+   "passed": 416,
+   "failed": 1,
+   "error": 0,
+   "skipped": 50
+  }
+ },
+ "requests-oauthlib-2.0.0/teradatamodelops": {
+  "place": 4,
+  "version": "7.0.5",
+  "problem": "no pytest files in its source"
+ },
+ "requests-oauthlib-2.0.0/django-authlib": {
+  "place": 5,
+  "version": "0.16.4",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 24,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 3,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/python-upwork-oauth2": {
+  "place": 6,
+  "version": "3.1.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "counts": {
+   "passed": 115,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/python-twitter": {
+  "place": 7,
+  "version": "3.5",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 44,
+  "counts": {
+   "passed": 186,
+   "failed": 3,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "requests-oauthlib-2.0.0/msrest": {
+  "place": 8,
+  "version": "0.7.1",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "requests-oauthlib-2.0.0/kubernetes": {
+  "place": 9,
+  "version": "29.0.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 213,
+  "counts": {
+   "passed": 241,
+   "failed": 2,
+   "error": 0,
+   "skipped": 60
+  }
+ },
+ "requests-oauthlib-2.0.0/jira": {
+  "place": 10,
+  "version": "3.6.0",
+  "problem": "only 7 of 155 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 58,
+  "counts": {
+   "passed": 7,
+   "failed": 147,
+   "error": 1,
+   "skipped": 3
+  }
+ },
+ "requests-oauthlib-2.0.0/twython": {
+  "place": 11,
+  "version": "3.9.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 31,
+  "counts": {
+   "passed": 34,
+   "failed": 5,
+   "error": 0,
+   "skipped": 93
+  }
+ },
+ "requests-oauthlib-2.0.0/google-auth-oauthlib": {
+  "place": 12,
+  "version": "1.2.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 37,
+  "counts": {
+   "passed": 32,
+   "failed": 1,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/social-auth-core": {
+  "place": 13,
+  "version": "4.5.3",
+  "problem": "only 87 of 212 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 46,
+  "counts": {
+   "passed": 87,
+   "failed": 0,
+   "error": 125,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/intuit-oauth": {
+  "place": 14,
+  "version": "1.2.5",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 29,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 3,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/allianceauth": {
+  "place": 15,
+  "version": "4.0.1",
+  "problem": "only 3 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 116,
+  "counts": {
+   "passed": 3,
+   "failed": 12,
+   "error": 105,
+   "skipped": 0
+  }
+ },
+ "requests-oauthlib-2.0.0/mollie-api-python": {
+  "place": 16,
+  "version": "3.6.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 58,
+  "counts": {
+   "passed": 264,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/annsel": {
+  "place": 0,
+  "version": "0.1.2",
+  "problem": "only 5 of 31 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 66,
+  "counts": {
+   "passed": 5,
+   "failed": 0,
+   "error": 26,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/wolframalpha": {
+  "place": 1,
+  "version": "5.1.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 122,
+  "counts": {
+   "passed": 22,
+   "failed": 2,
+   "error": 0,
+   "skipped": 10
+  }
+ },
+ "more-itertools-11.0.0/sqlframe": {
+  "place": 2,
+  "version": "4.1.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 127,
+  "counts": {
+   "passed": 1792,
+   "failed": 1,
+   "error": 39,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/hstrat": {
+  "place": 3,
+  "version": "1.25.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1427,
+  "counts": null
+ },
+ "more-itertools-11.0.0/ouster-sdk": {
+  "place": 4,
+  "version": "0.16.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "more-itertools-11.0.0/configspace": {
+  "place": 5,
+  "version": "1.2.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 99,
+  "counts": {
+   "passed": 330,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/dash-extensions": {
+  "place": 6,
+  "version": "2.0.5",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 71,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 12,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/openapi-core": {
+  "place": 7,
+  "version": "0.23.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 162,
+  "counts": {
+   "passed": 1450,
+   "failed": 0,
+   "error": 6,
+   "skipped": 20
+  }
+ },
+ "more-itertools-11.0.0/music21": {
+  "place": 8,
+  "version": "9.9.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 249,
+  "counts": {
+   "passed": 541,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/mdformat-mkdocs": {
+  "place": 9,
+  "version": "5.1.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 25,
+  "counts": {
+   "passed": 251,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/qase-python-commons": {
+  "place": 10,
+  "version": "5.0.7",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 38,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 16,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/mlx-whisper": {
+  "place": 11,
+  "version": "0.4.3",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "more-itertools-11.0.0/haystack-ai": {
+  "place": 12,
+  "version": "2.27.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1368,
+  "counts": {
+   "passed": 5094,
+   "failed": 83,
+   "error": 1,
+   "skipped": 120
+  }
+ },
+ "more-itertools-11.0.0/crawlee": {
+  "place": 13,
+  "version": "1.6.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 60,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/openai-whisper": {
+  "place": 14,
+  "version": "20250625",
+  "problem": "only 16 of 39 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 208,
+  "counts": {
+   "passed": 16,
+   "failed": 23,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/aiopenapi3": {
+  "place": 15,
+  "version": "0.9.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 11,
+  "counts": null
+ },
+ "more-itertools-11.0.0/qase-pytest": {
+  "place": 16,
+  "version": "8.0.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 29,
+  "counts": null
+ },
+ "more-itertools-11.0.0/gs-quant": {
+  "place": 17,
+  "version": "1.6.13",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1300,
+  "counts": null
+ },
+ "more-itertools-11.0.0/jaraco-text": {
+  "place": 18,
+  "version": "4.2.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 6,
+  "counts": null
+ },
+ "more-itertools-11.0.0/apify-client": {
+  "place": 19,
+  "version": "2.5.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 135,
+  "counts": {
+   "passed": 123,
+   "failed": 4,
+   "error": 102,
+   "skipped": 0
+  }
+ },
+ "more-itertools-11.0.0/lm-eval": {
+  "place": 20,
+  "version": "0.4.11",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 826,
+  "counts": {
+   "passed": 299,
+   "failed": 48,
+   "error": 9,
+   "skipped": 9
+  }
+ },
+ "more-itertools-11.0.0/pixeltable": {
+  "place": 21,
+  "version": "0.5.24",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 21,
+  "counts": null
+ },
+ "more-itertools-11.0.0/tiledbsoma": {
+  "place": 22,
+  "version": "2.3.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 13,
+  "counts": null
+ },
+ "more-itertools-11.0.0/launchable": {
+  "place": 23,
+  "version": "1.121.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 96,
+  "counts": {
+   "passed": 231,
+   "failed": 13,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/prefect-redis": {
+  "place": 0,
+  "version": "0.2.11",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 15,
+  "counts": null
+ },
+ "redis-8.0.0/apache-airflow-providers-redis": {
+  "place": 1,
+  "version": "4.4.4",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 4,
+  "counts": null
+ },
+ "redis-8.0.0/celery-redis-poll": {
+  "place": 2,
+  "version": "0.1.12",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 29,
+  "counts": {
+   "passed": 6,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/rq": {
+  "place": 3,
+  "version": "2.9.0",
+  "problem": "only 1 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 914,
+  "counts": {
+   "passed": 1,
+   "failed": 0,
+   "error": 344,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/guard-core": {
+  "place": 4,
+  "version": "3.1.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1278,
+  "counts": null
+ },
+ "redis-8.0.0/celery-redbeat": {
+  "place": 5,
+  "version": "2.3.3",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 41,
+  "counts": {
+   "passed": 70,
+   "failed": 0,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "redis-8.0.0/celery-redis-cluster": {
+  "place": 6,
+  "version": "0.2.3",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 32,
+  "counts": {
+   "passed": 6,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/falkordb": {
+  "place": 7,
+  "version": "1.6.1",
+  "problem": "only 21 of 95 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 605,
+  "counts": {
+   "passed": 21,
+   "failed": 35,
+   "error": 39,
+   "skipped": 2
+  }
+ },
+ "redis-8.0.0/django-rq": {
+  "place": 8,
+  "version": "4.1.0",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/tensorizer": {
+  "place": 9,
+  "version": "2.12.1",
+  "problem": "only 2 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 243,
+  "counts": {
+   "passed": 2,
+   "failed": 0,
+   "error": 5,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/flask-redis": {
+  "place": 10,
+  "version": "0.4.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 31,
+  "counts": {
+   "passed": 7,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/lmcache": {
+  "place": 11,
+  "version": "0.4.5",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 116,
+  "counts": null
+ },
+ "redis-8.0.0/fastapi-distributed-websocket": {
+  "place": 12,
+  "version": "0.2.0",
+  "problem": "only 1 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 44,
+  "counts": {
+   "passed": 1,
+   "failed": 1,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/channels-redis": {
+  "place": 13,
+  "version": "4.3.0",
+  "problem": "only 8 of 68 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 151,
+  "counts": {
+   "passed": 8,
+   "failed": 37,
+   "error": 23,
+   "skipped": 2
+  }
+ },
+ "redis-8.0.0/pydantic-ai-todo": {
+  "place": 14,
+  "version": "0.2.3",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 51,
+  "counts": {
+   "passed": 273,
+   "failed": 0,
+   "error": 0,
+   "skipped": 6
+  }
+ },
+ "redis-8.0.0/python-redis-cache": {
+  "place": 15,
+  "version": "4.0.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 51,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 16,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/walrus": {
+  "place": 16,
+  "version": "0.9.8",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/websockify": {
+  "place": 17,
+  "version": "0.13.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 37,
+  "counts": {
+   "passed": 85,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/rq-dashboard": {
+  "place": 18,
+  "version": "0.8.7",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 345,
+  "counts": {
+   "passed": 0,
+   "failed": 18,
+   "error": 16,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/codewords-client": {
+  "place": 19,
+  "version": "0.4.8",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/langgraph-checkpoint-redis": {
+  "place": 20,
+  "version": "0.4.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 439,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 802,
+   "skipped": 25
+  }
+ },
+ "redis-8.0.0/redis-data-structures": {
+  "place": 21,
+  "version": "0.1.28",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1244,
+  "counts": null
+ },
+ "redis-8.0.0/redislite": {
+  "place": 22,
+  "version": "6.2.912183",
+  "problem": "only 11 of 42 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 65,
+  "counts": {
+   "passed": 11,
+   "failed": 31,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/bluesky-queueserver": {
+  "place": 23,
+  "version": "0.0.24",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1292,
+  "counts": null
+ },
+ "redis-8.0.0/aegra-api": {
+  "place": 24,
+  "version": "0.9.17",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1253,
+  "counts": null
+ },
+ "redis-8.0.0/allianceauth": {
+  "place": 25,
+  "version": "5.1.1",
+  "problem": "only 3 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 62,
+  "counts": {
+   "passed": 3,
+   "failed": 12,
+   "error": 153,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/django-redis-sessions": {
+  "place": 26,
+  "version": "0.6.2",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/assemblyline": {
+  "place": 27,
+  "version": "4.7.4.3",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/pyramid-session-redis": {
+  "place": 28,
+  "version": "1.8.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 167,
+  "counts": {
+   "passed": 190,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/ramp-packer": {
+  "place": 29,
+  "version": "2.5.17",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/pytest-redis": {
+  "place": 30,
+  "version": "4.0.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 43,
+  "counts": {
+   "passed": 20,
+   "failed": 9,
+   "error": 4,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/redis-entraid": {
+  "place": 31,
+  "version": "1.2.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 42,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/falkordblite": {
+  "place": 32,
+  "version": "0.10.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 7,
+  "counts": null
+ },
+ "redis-8.0.0/django-cacheops": {
+  "place": 33,
+  "version": "7.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1244,
+  "counts": null
+ },
+ "redis-8.0.0/spotipy": {
+  "place": 34,
+  "version": "2.26.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 34,
+  "counts": {
+   "passed": 35,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/django-async-redis": {
+  "place": 35,
+  "version": "0.2.0",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 7,
+  "counts": null
+ },
+ "redis-8.0.0/django-defender": {
+  "place": 36,
+  "version": "0.9.8",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 71,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/python-redis-lock": {
+  "place": 37,
+  "version": "4.0.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 79,
+  "counts": {
+   "passed": 0,
+   "failed": 3,
+   "error": 175,
+   "skipped": 0
+  }
+ },
+ "redis-8.0.0/opensandbox-server": {
+  "place": 38,
+  "version": "0.1.14",
+  "problem": "no pytest files in its source"
+ },
+ "redis-8.0.0/rltest": {
+  "place": 39,
+  "version": "0.7.26",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 52,
+  "counts": {
+   "passed": 123,
+   "failed": 42,
+   "error": 12,
+   "skipped": 3
+  }
+ },
+ "cloudpickle-3.0.0/stable-baselines3": {
+  "place": 0,
+  "version": "2.1.0",
+  "problem": "its tests: killed",
+  "label": "could_not_test",
+  "reason": "old_killed",
+  "seconds": 841,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/lithops": {
+  "place": 1,
+  "version": "3.0.1",
+  "problem": "only 5 of 25 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 234,
+  "counts": {
+   "passed": 5,
+   "failed": 20,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "cloudpickle-3.0.0/pymc": {
+  "place": 2,
+  "version": "5.9.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 13,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/flytekit": {
+  "place": 3,
+  "version": "1.9.1",
+  "problem": "only 98 of 294 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 297,
+  "counts": {
+   "passed": 98,
+   "failed": 16,
+   "error": 180,
+   "skipped": 0
+  }
+ },
+ "cloudpickle-3.0.0/pycaret": {
+  "place": 4,
+  "version": "3.1.0",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 22,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/submitit": {
+  "place": 5,
+  "version": "1.5.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 667,
+  "counts": {
+   "passed": 63,
+   "failed": 42,
+   "error": 1,
+   "skipped": 9
+  }
+ },
+ "cloudpickle-3.0.0/tensordict-nightly": {
+  "place": 6,
+  "version": "2023.10.15",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "cloudpickle-3.0.0/dask": {
+  "place": 7,
+  "version": "2023.10.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 548,
+  "counts": {
+   "passed": 683,
+   "failed": 0,
+   "error": 2,
+   "skipped": 123
+  }
+ },
+ "cloudpickle-3.0.0/scalene": {
+  "place": 8,
+  "version": "1.5.31.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/spyder-kernels": {
+  "place": 9,
+  "version": "2.4.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 228,
+  "counts": {
+   "passed": 70,
+   "failed": 0,
+   "error": 0,
+   "skipped": 6
+  }
+ },
+ "cloudpickle-3.0.0/coffea": {
+  "place": 10,
+  "version": "0.7.22",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1080,
+  "counts": {
+   "passed": 284,
+   "failed": 0,
+   "error": 2,
+   "skipped": 10
+  }
+ },
+ "cloudpickle-3.0.0/torchrl": {
+  "place": 11,
+  "version": "0.2.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1495,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/snowflake-ml-python": {
+  "place": 12,
+  "version": "1.0.10",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 4,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/lytekit": {
+  "place": 13,
+  "version": "0.15.3",
+  "problem": "no pytest files in its source"
+ },
+ "cloudpickle-3.0.0/bentoml": {
+  "place": 14,
+  "version": "1.1.7",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 117,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "cloudpickle-3.0.0/distributed": {
+  "place": 15,
+  "version": "2023.10.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 56,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 8,
+   "skipped": 36
+  }
+ },
+ "cloudpickle-3.0.0/featuretools": {
+  "place": 16,
+  "version": "1.27.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 57,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/gymnasium": {
+  "place": 17,
+  "version": "0.29.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 12,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/shap": {
+  "place": 18,
+  "version": "0.43.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 99,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/tensorflow-probability": {
+  "place": 19,
+  "version": "0.22.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 31,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "cloudpickle-3.0.0/bigframes": {
+  "place": 20,
+  "version": "0.8.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 106,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "cloudpickle-3.0.0/loky": {
+  "place": 21,
+  "version": "3.4.1",
+  "problem": "its tests: killed",
+  "label": "could_not_test",
+  "reason": "old_killed",
+  "seconds": 506,
+  "counts": null
+ },
+ "cloudpickle-3.0.0/hyperopt": {
+  "place": 22,
+  "version": "0.2.7",
+  "problem": "only 5 of 26 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 30,
+  "counts": {
+   "passed": 5,
+   "failed": 0,
+   "error": 21,
+   "skipped": 0
+  }
+ },
+ "cloudpickle-3.0.0/tensordict": {
+  "place": 23,
+  "version": "0.2.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 780,
+  "counts": {
+   "passed": 23554,
+   "failed": 4,
+   "error": 0,
+   "skipped": 4869
+  }
+ },
+ "cloudpickle-3.0.0/tsfresh": {
+  "place": 24,
+  "version": "0.20.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 5,
+  "counts": null
+ },
+ "flask-3.0.0/httpbin": {
+  "place": 0,
+  "version": "0.10.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 32,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-socketio": {
+  "place": 1,
+  "version": "5.3.6",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 22,
+  "counts": {
+   "passed": 39,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-debugtoolbar": {
+  "place": 2,
+  "version": "0.13.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 22,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-apispec": {
+  "place": 3,
+  "version": "0.11.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 41,
+  "counts": {
+   "passed": 55,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-pymongo": {
+  "place": 4,
+  "version": "2.3.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 8,
+  "counts": null
+ },
+ "flask-3.0.0/flask-moment": {
+  "place": 5,
+  "version": "1.0.5",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 22,
+  "counts": {
+   "passed": 41,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/rq-dashboard": {
+  "place": 6,
+  "version": "0.6.7",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 26,
+  "counts": {
+   "passed": 0,
+   "failed": 9,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/apiflask": {
+  "place": 7,
+  "version": "2.0.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 38,
+  "counts": {
+   "passed": 276,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/firebase-functions": {
+  "place": 8,
+  "version": "0.1.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 54,
+  "counts": {
+   "passed": 54,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-executor": {
+  "place": 9,
+  "version": "1.0.0",
+  "problem": "no pytest files in its source"
+ },
+ "flask-3.0.0/flask-restful": {
+  "place": 10,
+  "version": "0.3.10",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 33,
+  "counts": {
+   "passed": 262,
+   "failed": 44,
+   "error": 0,
+   "skipped": 16
+  }
+ },
+ "flask-3.0.0/flask-request-id-header": {
+  "place": 11,
+  "version": "0.1.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 13,
+  "counts": null
+ },
+ "flask-3.0.0/flask-sqlalchemy": {
+  "place": 12,
+  "version": "3.1.1",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 6,
+  "counts": null
+ },
+ "flask-3.0.0/flask-session": {
+  "place": 13,
+  "version": "0.5.0",
+  "problem": "only 2 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 15,
+  "counts": {
+   "passed": 2,
+   "failed": 6,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-pydantic": {
+  "place": 14,
+  "version": "0.11.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 25,
+  "counts": null
+ },
+ "flask-3.0.0/flask-redis": {
+  "place": 15,
+  "version": "0.4.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 22,
+  "counts": {
+   "passed": 7,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-marshmallow": {
+  "place": 16,
+  "version": "0.15.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 19,
+  "counts": null
+ },
+ "flask-3.0.0/flask-security": {
+  "place": 17,
+  "version": "3.0.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 27,
+  "counts": null
+ },
+ "flask-3.0.0/cg": {
+  "place": 18,
+  "version": "51.0.0",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 12,
+  "counts": null
+ },
+ "flask-3.0.0/locust": {
+  "place": 19,
+  "version": "2.16.1",
+  "problem": null,
+  "label": "flaky",
+  "reason": "tests_unsteady",
+  "seconds": 1749,
+  "counts": {
+   "passed": 512,
+   "failed": 14,
+   "error": 1,
+   "skipped": 3
+  }
+ },
+ "flask-3.0.0/flask-httpauth": {
+  "place": 20,
+  "version": "4.8.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 25,
+  "counts": {
+   "passed": 119,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "flask-3.0.0/flask-seasurf": {
+  "place": 21,
+  "version": "1.1.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 22,
+  "counts": {
+   "passed": 19,
+   "failed": 19,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/swebench": {
+  "place": 0,
+  "version": "4.1.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 151,
+  "counts": {
+   "passed": 8,
+   "failed": 4,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/tabulator": {
+  "place": 1,
+  "version": "1.53.5",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 55,
+  "counts": {
+   "passed": 236,
+   "failed": 35,
+   "error": 3,
+   "skipped": 5
+  }
+ },
+ "chardet-6.0.0/diff-cover": {
+  "place": 2,
+  "version": "10.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 80,
+  "counts": {
+   "passed": 352,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/prance": {
+  "place": 3,
+  "version": "25.4.8.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 70,
+  "counts": {
+   "passed": 94,
+   "failed": 20,
+   "error": 0,
+   "skipped": 49
+  }
+ },
+ "chardet-6.0.0/readability-lxml": {
+  "place": 4,
+  "version": "0.8.4.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 30,
+  "counts": {
+   "passed": 16,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/dataflows-tabulator": {
+  "place": 5,
+  "version": "1.54.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 60,
+  "counts": {
+   "passed": 240,
+   "failed": 33,
+   "error": 3,
+   "skipped": 5
+  }
+ },
+ "chardet-6.0.0/babeldoc": {
+  "place": 6,
+  "version": "0.5.23",
+  "problem": "only 3 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 169,
+  "counts": {
+   "passed": 3,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/pdf2zh-next": {
+  "place": 7,
+  "version": "2.8.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 224,
+  "counts": {
+   "passed": 49,
+   "failed": 4,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/asgiwebdav": {
+  "place": 8,
+  "version": "2.0.1",
+  "problem": "only 16 of 35 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 50,
+  "counts": {
+   "passed": 16,
+   "failed": 0,
+   "error": 19,
+   "skipped": 0
+  }
+ },
+ "chardet-6.0.0/pyshex": {
+  "place": 9,
+  "version": "0.8.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 244,
+  "counts": {
+   "passed": 95,
+   "failed": 20,
+   "error": 3,
+   "skipped": 16
+  }
+ },
+ "chardet-6.0.0/sqlfluff": {
+  "place": 10,
+  "version": "4.0.4",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1242,
+  "counts": null
+ },
+ "chardet-6.0.0/debian-inspector": {
+  "place": 11,
+  "version": "31.1.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 56,
+  "counts": {
+   "passed": 137,
+   "failed": 0,
+   "error": 0,
+   "skipped": 6
+  }
+ },
+ "chardet-6.0.0/comfyui-manager": {
+  "place": 12,
+  "version": "4.0.5",
+  "problem": "no pytest files in its source"
+ },
+ "chardet-6.0.0/assemblyline": {
+  "place": 13,
+  "version": "4.7.1.2",
+  "problem": "no pytest files in its source"
+ },
+ "chardet-6.0.0/beangulp": {
+  "place": 14,
+  "version": "0.2.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 29,
+  "counts": {
+   "passed": 131,
+   "failed": 1,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "langchain-core-1.0.0/langgraph-supervisor": {
+  "place": 0,
+  "version": "0.0.29",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 38,
+  "counts": {
+   "passed": 13,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "langchain-core-1.0.0/langgraph-checkpoint": {
+  "place": 1,
+  "version": "2.1.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 53,
+  "counts": {
+   "passed": 94,
+   "failed": 0,
+   "error": 0,
+   "skipped": 16
+  }
+ },
+ "langchain-core-1.0.0/langchain-graph-retriever": {
+  "place": 2,
+  "version": "0.8.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 4,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langgraph": {
+  "place": 3,
+  "version": "0.6.10",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 10,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langchain-tests": {
+  "place": 4,
+  "version": "0.3.22",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 21,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langgraph-api": {
+  "place": 5,
+  "version": "0.4.43",
+  "problem": "no pytest files in its source"
+ },
+ "langchain-core-1.0.0/uipath-langchain": {
+  "place": 6,
+  "version": "0.0.140",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 95,
+  "counts": {
+   "passed": 13,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "langchain-core-1.0.0/langchain-text-splitters": {
+  "place": 7,
+  "version": "0.3.11",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 20,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langgraph-prebuilt": {
+  "place": 8,
+  "version": "0.6.4",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 10,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langchain-community": {
+  "place": 9,
+  "version": "0.3.31",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 211,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 3,
+   "skipped": 7
+  }
+ },
+ "langchain-core-1.0.0/ag-ui-langgraph": {
+  "place": 10,
+  "version": "0.0.17",
+  "problem": "no pytest files in its source"
+ },
+ "langchain-core-1.0.0/langchain-google-vertexai": {
+  "place": 11,
+  "version": "2.1.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 475,
+  "counts": {
+   "passed": 175,
+   "failed": 6,
+   "error": 39,
+   "skipped": 219
+  }
+ },
+ "langchain-core-1.0.0/langmem": {
+  "place": 12,
+  "version": "0.0.29",
+  "problem": "no pytest files in its source"
+ },
+ "langchain-core-1.0.0/ragas": {
+  "place": 13,
+  "version": "0.3.7",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 543,
+  "counts": {
+   "passed": 536,
+   "failed": 8,
+   "error": 4,
+   "skipped": 20
+  }
+ },
+ "langchain-core-1.0.0/langchain-mongodb": {
+  "place": 14,
+  "version": "0.7.1",
+  "problem": "only 66 of 178 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 357,
+  "counts": {
+   "passed": 66,
+   "failed": 1,
+   "error": 111,
+   "skipped": 5
+  }
+ },
+ "langchain-core-1.0.0/langchain-google-genai": {
+  "place": 15,
+  "version": "2.1.12",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1245,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langchain-mistralai": {
+  "place": 16,
+  "version": "0.2.12",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 24,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langchain-mcp-tools": {
+  "place": 17,
+  "version": "0.2.13",
+  "problem": "only 3 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 77,
+  "counts": {
+   "passed": 3,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "langchain-core-1.0.0/langchain-chroma": {
+  "place": 18,
+  "version": "0.2.6",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 15,
+  "counts": null
+ },
+ "langchain-core-1.0.0/langchain-tavily": {
+  "place": 19,
+  "version": "0.2.12",
+  "problem": "no pytest files in its source"
+ },
+ "langchain-core-1.0.0/livekit-plugins-langchain": {
+  "place": 20,
+  "version": "1.2.15",
+  "problem": "no pytest files in its source"
+ },
+ "langchain-core-1.0.0/langchain-mcp-adapters": {
+  "place": 21,
+  "version": "0.1.11",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 125,
+  "counts": {
+   "passed": 51,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "langchain-core-1.0.0/langsmith-mcp-server": {
+  "place": 22,
+  "version": "0.0.7",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 28,
+  "counts": {
+   "passed": 47,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "langchain-core-1.0.0/langchain-ollama": {
+  "place": 23,
+  "version": "0.3.10",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 19,
+  "counts": null
+ },
+ "transformers-5.0.0/colbert-ai": {
+  "place": 0,
+  "version": "0.2.22",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 111,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 4,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/pyserini": {
+  "place": 1,
+  "version": "1.5.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1430,
+  "counts": null
+ },
+ "transformers-5.0.0/gliner": {
+  "place": 2,
+  "version": "0.2.24",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1482,
+  "counts": null
+ },
+ "transformers-5.0.0/tinker": {
+  "place": 3,
+  "version": "0.8.1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 72,
+  "counts": null
+ },
+ "transformers-5.0.0/lmcache": {
+  "place": 4,
+  "version": "0.3.12",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 108,
+  "counts": null
+ },
+ "transformers-5.0.0/pymilvus-model": {
+  "place": 5,
+  "version": "0.3.2",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/coqui-tts": {
+  "place": 6,
+  "version": "0.27.4",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 99,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 61,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/auto-round": {
+  "place": 7,
+  "version": "0.9.6",
+  "problem": "only 21 of 177 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 926,
+  "counts": {
+   "passed": 21,
+   "failed": 49,
+   "error": 107,
+   "skipped": 22
+  }
+ },
+ "transformers-5.0.0/nemo-text-processing": {
+  "place": 8,
+  "version": "1.1.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 196,
+  "counts": null
+ },
+ "transformers-5.0.0/compressed-tensors": {
+  "place": 9,
+  "version": "0.13.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1387,
+  "counts": null
+ },
+ "transformers-5.0.0/mlx-vlm": {
+  "place": 10,
+  "version": "0.3.9",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 96,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 6,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/bert-score": {
+  "place": 11,
+  "version": "0.3.13",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1589,
+  "counts": null
+ },
+ "transformers-5.0.0/laion-clap": {
+  "place": 12,
+  "version": "1.1.7",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 109,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/kokoro": {
+  "place": 13,
+  "version": "0.9.4",
+  "problem": "only 2 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 211,
+  "counts": {
+   "passed": 2,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/clip-interrogator": {
+  "place": 14,
+  "version": "0.6.0",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/cache-dit": {
+  "place": 15,
+  "version": "1.2.0",
+  "problem": "its repository is too large"
+ },
+ "transformers-5.0.0/sentence-transformers": {
+  "place": 16,
+  "version": "5.2.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1477,
+  "counts": null
+ },
+ "transformers-5.0.0/flash-linear-attention": {
+  "place": 17,
+  "version": "0.4.1",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 486,
+  "counts": {
+   "passed": 0,
+   "failed": 843,
+   "error": 0,
+   "skipped": 88
+  }
+ },
+ "transformers-5.0.0/flagembedding": {
+  "place": 18,
+  "version": "1.3.5",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/comfyui-manager": {
+  "place": 19,
+  "version": "4.0.5",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/xgrammar": {
+  "place": 20,
+  "version": "0.1.31",
+  "problem": "installing: install_failed",
+  "label": "could_not_test",
+  "reason": "old_install_failed",
+  "seconds": 43,
+  "counts": null
+ },
+ "transformers-5.0.0/genai-perf": {
+  "place": 21,
+  "version": "0.0.16",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "transformers-5.0.0/peft": {
+  "place": 22,
+  "version": "0.18.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1450,
+  "counts": null
+ },
+ "transformers-5.0.0/unstructured-inference": {
+  "place": 23,
+  "version": "1.1.7",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 213,
+  "counts": {
+   "passed": 120,
+   "failed": 0,
+   "error": 6,
+   "skipped": 1
+  }
+ },
+ "transformers-5.0.0/google-tunix": {
+  "place": 24,
+  "version": "0.1.5",
+  "problem": "its tests: killed",
+  "label": "could_not_test",
+  "reason": "old_killed",
+  "seconds": 340,
+  "counts": null
+ },
+ "transformers-5.0.0/whisperx": {
+  "place": 25,
+  "version": "3.7.4",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/aiperf": {
+  "place": 26,
+  "version": "0.4.0",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "transformers-5.0.0/trl": {
+  "place": 27,
+  "version": "0.27.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1402,
+  "counts": null
+ },
+ "transformers-5.0.0/setfit": {
+  "place": 28,
+  "version": "1.1.3",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1462,
+  "counts": null
+ },
+ "transformers-5.0.0/gliclass": {
+  "place": 29,
+  "version": "0.1.14",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/deepparse": {
+  "place": 30,
+  "version": "0.9.14",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 375,
+  "counts": {
+   "passed": 334,
+   "failed": 3,
+   "error": 38,
+   "skipped": 1
+  }
+ },
+ "transformers-5.0.0/voxcpm": {
+  "place": 31,
+  "version": "1.5.0",
+  "problem": "installing: install_failed",
+  "label": "could_not_test",
+  "reason": "old_install_failed",
+  "seconds": 104,
+  "counts": null
+ },
+ "transformers-5.0.0/f5-tts": {
+  "place": 32,
+  "version": "1.1.15",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/tinker-cookbook": {
+  "place": 33,
+  "version": "0.1.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1483,
+  "counts": {
+   "passed": 22,
+   "failed": 11,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/pyrit": {
+  "place": 34,
+  "version": "0.10.0",
+  "problem": "no pytest files in its source"
+ },
+ "transformers-5.0.0/detoxify": {
+  "place": 35,
+  "version": "0.5.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 205,
+  "counts": {
+   "passed": 0,
+   "failed": 14,
+   "error": 9,
+   "skipped": 0
+  }
+ },
+ "transformers-5.0.0/optimum": {
+  "place": 36,
+  "version": "2.1.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1374,
+  "counts": null
+ },
+ "ipython-9.0.0/archivebox": {
+  "place": 0,
+  "version": "0.7.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 96,
+  "counts": null
+ },
+ "ipython-9.0.0/ipython-sql": {
+  "place": 1,
+  "version": "0.5.0",
+  "problem": "no pytest files in its source"
+ },
+ "ipython-9.0.0/pygwalker": {
+  "place": 2,
+  "version": "0.4.9.14",
+  "problem": "only 1 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 97,
+  "counts": {
+   "passed": 1,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/pyvis": {
+  "place": 3,
+  "version": "0.3.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 49,
+  "counts": {
+   "passed": 46,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/nbqa": {
+  "place": 4,
+  "version": "1.9.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 367,
+  "counts": {
+   "passed": 119,
+   "failed": 0,
+   "error": 0,
+   "skipped": 3
+  }
+ },
+ "ipython-9.0.0/passagemath-standard-no-symbolics": {
+  "place": 5,
+  "version": "10.5.22",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 17,
+  "counts": null
+ },
+ "ipython-9.0.0/ipyflow-core": {
+  "place": 6,
+  "version": "0.0.207",
+  "problem": "only 6 of 26 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 47,
+  "counts": {
+   "passed": 6,
+   "failed": 0,
+   "error": 20,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/hgvs": {
+  "place": 7,
+  "version": "1.5.4",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "ipython-9.0.0/myst-nb": {
+  "place": 8,
+  "version": "1.2.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 428,
+  "counts": {
+   "passed": 85,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/import-ipynb": {
+  "place": 9,
+  "version": "0.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 53,
+  "counts": {
+   "passed": 0,
+   "failed": 5,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/jupyter-sphinx": {
+  "place": 10,
+  "version": "0.5.3",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 53,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/sglang": {
+  "place": 11,
+  "version": "0.4.3.post2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 373,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 5,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/mediapy": {
+  "place": 12,
+  "version": "1.2.2",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 53,
+  "counts": {
+   "passed": 49,
+   "failed": 18,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/flask-shell-ipython": {
+  "place": 13,
+  "version": "0.5.3",
+  "problem": "only 1 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 33,
+  "counts": {
+   "passed": 1,
+   "failed": 2,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/ipykernel": {
+  "place": 14,
+  "version": "6.29.5",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 53,
+  "counts": {
+   "passed": 10,
+   "failed": 0,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "ipython-9.0.0/jupyter-dash": {
+  "place": 15,
+  "version": "0.4.2",
+  "problem": "no pytest files in its source"
+ },
+ "ipython-9.0.0/watermark": {
+  "place": 16,
+  "version": "2.5.0",
+  "problem": "only 2 tests pass",
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "counts": {
+   "passed": 2,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/ipyparallel": {
+  "place": 17,
+  "version": "9.0.0",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1230,
+  "counts": null
+ },
+ "ipython-9.0.0/ipdb": {
+  "place": 18,
+  "version": "0.13.13",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 38,
+  "counts": {
+   "passed": 19,
+   "failed": 1,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "ipython-9.0.0/aws-glue-sessions": {
+  "place": 19,
+  "version": "1.0.8",
+  "problem": "no pytest files in its source"
+ },
+ "ipython-9.0.0/bigquery-magics": {
+  "place": 20,
+  "version": "0.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 70,
+  "counts": {
+   "passed": 20,
+   "failed": 3,
+   "error": 1,
+   "skipped": 6
+  }
+ },
+ "ipython-9.0.0/pymobiledevice3": {
+  "place": 21,
+  "version": "4.20.14",
+  "problem": "only 57 of 168 tests pass",
+  "label": "could_not_test",
+  "reason": "failures_without_baseline",
+  "seconds": 263,
+  "counts": {
+   "passed": 57,
+   "failed": 2,
+   "error": 109,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/androguard": {
+  "place": 22,
+  "version": "4.1.3",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 211,
+  "counts": {
+   "passed": 129,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/napari-console": {
+  "place": 23,
+  "version": "0.1.3",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 126,
+  "counts": null
+ },
+ "ipython-9.0.0/scrapbook": {
+  "place": 24,
+  "version": "0.5.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 109,
+  "counts": {
+   "passed": 86,
+   "failed": 3,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "ipython-9.0.0/meshcat": {
+  "place": 25,
+  "version": "0.3.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1233,
+  "counts": null
+ },
+ "ipython-9.0.0/descript-audiotools": {
+  "place": 26,
+  "version": "0.7.2",
+  "problem": "installing: install_failed",
+  "label": "could_not_test",
+  "reason": "old_install_failed",
+  "seconds": 22,
+  "counts": null
+ },
+ "ipython-9.0.0/ipywidgets": {
+  "place": 27,
+  "version": "8.1.5",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 29,
+  "counts": {
+   "passed": 309,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "xmltodict-1.0.0/jinja-cli": {
+  "place": 0,
+  "version": "1.2.2",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 32,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "xmltodict-1.0.0/genie-libs-parser": {
+  "place": 1,
+  "version": "25.8",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "xmltodict-1.0.0/fiftyone": {
+  "place": 2,
+  "version": "1.8.0",
+  "problem": "no pytest files in its source"
+ },
+ "xmltodict-1.0.0/wolframalpha": {
+  "place": 3,
+  "version": "5.1.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 134,
+  "counts": {
+   "passed": 22,
+   "failed": 2,
+   "error": 0,
+   "skipped": 10
+  }
+ },
+ "xmltodict-1.0.0/yq": {
+  "place": 4,
+  "version": "3.4.3",
+  "problem": "no pytest files in its source"
+ },
+ "xmltodict-1.0.0/pyocse": {
+  "place": 5,
+  "version": "0.1.2",
+  "problem": "no pytest files in its source"
+ },
+ "xmltodict-1.0.0/motmetrics": {
+  "place": 6,
+  "version": "1.4.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 59,
+  "counts": {
+   "passed": 27,
+   "failed": 21,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "xmltodict-1.0.0/moto": {
+  "place": 7,
+  "version": "5.1.12",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1249,
+  "counts": null
+ },
+ "xmltodict-1.0.0/soco": {
+  "place": 8,
+  "version": "0.30.11",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 9,
+  "counts": null
+ },
+ "xmltodict-1.0.0/openml": {
+  "place": 9,
+  "version": "0.15.1",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1304,
+  "counts": null
+ },
+ "xmltodict-1.0.0/xradar": {
+  "place": 10,
+  "version": "0.10.0",
+  "problem": "only 200 of 418 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 615,
+  "counts": {
+   "passed": 200,
+   "failed": 45,
+   "error": 173,
+   "skipped": 0
+  }
+ },
+ "xmltodict-1.0.0/okta": {
+  "place": 11,
+  "version": "2.9.13",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 113,
+  "counts": {
+   "passed": 329,
+   "failed": 1,
+   "error": 0,
+   "skipped": 11
+  }
+ },
+ "xmltodict-1.0.0/pywinrm": {
+  "place": 12,
+  "version": "0.5.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 54,
+  "counts": {
+   "passed": 63,
+   "failed": 2,
+   "error": 0,
+   "skipped": 11
+  }
+ },
+ "xmltodict-1.0.0/moto-ext": {
+  "place": 13,
+  "version": "5.1.11.post1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 9,
+  "counts": null
+ },
+ "xmltodict-1.0.0/gridstatus": {
+  "place": 14,
+  "version": "0.31.0",
+  "problem": "only 15 of 39 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 225,
+  "counts": {
+   "passed": 15,
+   "failed": 8,
+   "error": 16,
+   "skipped": 2
+  }
+ },
+ "xmltodict-1.0.0/pook": {
+  "place": 15,
+  "version": "2.1.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 92,
+  "counts": {
+   "passed": 232,
+   "failed": 0,
+   "error": 0,
+   "skipped": 3
+  }
+ },
+ "xmltodict-1.0.0/mobsfscan": {
+  "place": 16,
+  "version": "0.4.5",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 224,
+  "counts": {
+   "passed": 5,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "xmltodict-1.0.0/spdx-tools": {
+  "place": 17,
+  "version": "0.8.3",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 62,
+  "counts": {
+   "passed": 871,
+   "failed": 154,
+   "error": 1,
+   "skipped": 3
+  }
+ },
+ "xmltodict-1.0.0/checkdmarc": {
+  "place": 18,
+  "version": "5.10.6",
+  "problem": "no pytest files in its source"
+ },
+ "xmltodict-1.0.0/pymatreader": {
+  "place": 19,
+  "version": "1.1.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 82,
+  "counts": {
+   "passed": 29,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "xmltodict-1.0.0/pandas-read-xml": {
+  "place": 20,
+  "version": "0.3.1",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "xmltodict-1.0.0/cumulusci": {
+  "place": 21,
+  "version": "4.6.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 209,
+  "counts": {
+   "passed": 2869,
+   "failed": 228,
+   "error": 71,
+   "skipped": 37
+  }
+ },
+ "xmltodict-1.0.0/scancode-toolkit": {
+  "place": 22,
+  "version": "32.4.1",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 100,
+  "counts": null
+ },
+ "xmltodict-1.0.0/parsedmarc": {
+  "place": 23,
+  "version": "8.18.7",
+  "problem": "no pytest files in its source"
+ },
+ "xmltodict-1.0.0/jc": {
+  "place": 24,
+  "version": "1.25.5",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 101,
+  "counts": {
+   "passed": 1309,
+   "failed": 154,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "paramiko-5.0.0/junos-eznc": {
+  "place": 0,
+  "version": "2.7.6",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1227,
+  "counts": null
+ },
+ "paramiko-5.0.0/latch": {
+  "place": 1,
+  "version": "2.71.2",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/pytest-sftpserver": {
+  "place": 2,
+  "version": "1.3.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 42,
+  "counts": {
+   "passed": 49,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/netmiko": {
+  "place": 3,
+  "version": "4.6.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 37,
+  "counts": null
+ },
+ "paramiko-5.0.0/skypilot": {
+  "place": 4,
+  "version": "0.12.1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 61,
+  "counts": null
+ },
+ "paramiko-5.0.0/sshtunnel": {
+  "place": 5,
+  "version": "0.4.0",
+  "problem": "only 15 of 51 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 93,
+  "counts": {
+   "passed": 15,
+   "failed": 36,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/paramiko-expect": {
+  "place": 6,
+  "version": "0.3.5",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 32,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/sftpretty": {
+  "place": 7,
+  "version": "1.2.1",
+  "problem": "only 18 of 108 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 67,
+  "counts": {
+   "passed": 18,
+   "failed": 52,
+   "error": 38,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/sagemaker-train": {
+  "place": 8,
+  "version": "1.10.1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 138,
+  "counts": null
+ },
+ "paramiko-5.0.0/endesive": {
+  "place": 9,
+  "version": "2.19.3",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 62,
+  "counts": {
+   "passed": 0,
+   "failed": 2,
+   "error": 4,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/runpod": {
+  "place": 10,
+  "version": "1.9.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 404,
+  "counts": null
+ },
+ "paramiko-5.0.0/sftpserver": {
+  "place": 11,
+  "version": "0.3",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/juju": {
+  "place": 12,
+  "version": "3.6.1.3",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 82,
+  "counts": {
+   "passed": 270,
+   "failed": 0,
+   "error": 0,
+   "skipped": 158
+  }
+ },
+ "paramiko-5.0.0/coiled": {
+  "place": 13,
+  "version": "1.134.0",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/cg": {
+  "place": 14,
+  "version": "85.12.6",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/dirac": {
+  "place": 15,
+  "version": "9.1.9",
+  "problem": "installing: install_failed",
+  "label": "could_not_test",
+  "reason": "old_install_failed",
+  "seconds": 22,
+  "counts": null
+ },
+ "paramiko-5.0.0/edx-enterprise": {
+  "place": 16,
+  "version": "8.0.9",
+  "problem": "installing: resolve_conflict",
+  "label": "could_not_test",
+  "reason": "old_version_limits",
+  "seconds": 14,
+  "counts": null
+ },
+ "paramiko-5.0.0/mocksftp": {
+  "place": 17,
+  "version": "1.0.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 42,
+  "counts": {
+   "passed": 19,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/morphcloud": {
+  "place": 18,
+  "version": "0.1.111",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 47,
+  "counts": {
+   "passed": 81,
+   "failed": 0,
+   "error": 0,
+   "skipped": 75
+  }
+ },
+ "paramiko-5.0.0/mock-ssh-server": {
+  "place": 19,
+  "version": "0.9.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 43,
+  "counts": {
+   "passed": 26,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/sagemaker-core": {
+  "place": 20,
+  "version": "2.10.1",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/netconf-console2": {
+  "place": 21,
+  "version": "3.0.1",
+  "problem": "no GitHub tag for its version, and no source archive"
+ },
+ "paramiko-5.0.0/fabric": {
+  "place": 22,
+  "version": "3.2.3",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/pulsar-galaxy-lib": {
+  "place": 23,
+  "version": "0.15.14",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 115,
+  "counts": {
+   "passed": 35,
+   "failed": 1,
+   "error": 24,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/yang-connector": {
+  "place": 24,
+  "version": "26.4",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 4,
+  "counts": null
+ },
+ "paramiko-5.0.0/pwntools": {
+  "place": 25,
+  "version": "4.15.0",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/dagster-ssh": {
+  "place": 26,
+  "version": "0.29.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 62,
+  "counts": {
+   "passed": 9,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/dstack": {
+  "place": 27,
+  "version": "0.20.19",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 631,
+  "counts": {
+   "passed": 1989,
+   "failed": 49,
+   "error": 17,
+   "skipped": 944
+  }
+ },
+ "paramiko-5.0.0/fabric2": {
+  "place": 28,
+  "version": "3.2.3",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/scp": {
+  "place": 29,
+  "version": "0.15.0",
+  "problem": "no pytest files in its source"
+ },
+ "paramiko-5.0.0/napalm": {
+  "place": 30,
+  "version": "5.1.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 22,
+  "counts": null
+ },
+ "paramiko-5.0.0/lithops": {
+  "place": 31,
+  "version": "3.6.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 642,
+  "counts": {
+   "passed": 37,
+   "failed": 0,
+   "error": 10,
+   "skipped": 0
+  }
+ },
+ "paramiko-5.0.0/ncclient": {
+  "place": 32,
+  "version": "0.7.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 47,
+  "counts": {
+   "passed": 276,
+   "failed": 0,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "marshmallow-4.0.0/dataengine": {
+  "place": 0,
+  "version": "0.0.91",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 6,
+  "counts": null
+ },
+ "marshmallow-4.0.0/marshmallow-dataclass": {
+  "place": 1,
+  "version": "8.7.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 57,
+  "counts": {
+   "passed": 116,
+   "failed": 0,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "marshmallow-4.0.0/marshmallow-mongoengine": {
+  "place": 2,
+  "version": "0.31.2",
+  "problem": "its tests: timeout",
+  "label": "could_not_test",
+  "reason": "old_timeout",
+  "seconds": 1225,
+  "counts": null
+ },
+ "marshmallow-4.0.0/netapp-ontap": {
+  "place": 3,
+  "version": "9.16.1.0",
+  "problem": "no pytest files in its source"
+ },
+ "marshmallow-4.0.0/marshmallow-jsonschema": {
+  "place": 4,
+  "version": "0.13.0",
+  "problem": "no pytest files in its source"
+ },
+ "marshmallow-4.0.0/shippo": {
+  "place": 5,
+  "version": "3.9.0",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 31,
+  "counts": {
+   "passed": 0,
+   "failed": 7,
+   "error": 9,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/marshmallow-sqlalchemy": {
+  "place": 6,
+  "version": "1.4.2",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 30,
+  "counts": {
+   "passed": 106,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/flask-appbuilder": {
+  "place": 7,
+  "version": "4.6.1",
+  "problem": "only 161 of 350 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 996,
+  "counts": {
+   "passed": 161,
+   "failed": 180,
+   "error": 9,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/pytenable": {
+  "place": 8,
+  "version": "1.7.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 563,
+  "counts": {
+   "passed": 2133,
+   "failed": 0,
+   "error": 0,
+   "skipped": 37
+  }
+ },
+ "marshmallow-4.0.0/flask-apispec": {
+  "place": 9,
+  "version": "0.11.4",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 46,
+  "counts": {
+   "passed": 55,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/marshmallow-enum": {
+  "place": 10,
+  "version": "1.5.1",
+  "problem": "no pytest files in its source"
+ },
+ "marshmallow-4.0.0/azure-ai-ml": {
+  "place": 11,
+  "version": "1.26.2",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 80,
+  "counts": null
+ },
+ "marshmallow-4.0.0/desert": {
+  "place": 12,
+  "version": "2022.9.22",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 32,
+  "counts": null
+ },
+ "marshmallow-4.0.0/apiflask": {
+  "place": 13,
+  "version": "2.4.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 49,
+  "counts": {
+   "passed": 303,
+   "failed": 0,
+   "error": 1,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/environs": {
+  "place": 14,
+  "version": "14.1.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 20,
+  "counts": {
+   "passed": 107,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/marshmallow-union": {
+  "place": 15,
+  "version": "0.1.15.post1",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 18,
+  "counts": null
+ },
+ "marshmallow-4.0.0/flask-marshmallow": {
+  "place": 16,
+  "version": "1.3.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 20,
+  "counts": {
+   "passed": 49,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/paramtools": {
+  "place": 17,
+  "version": "0.19.0",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 35,
+  "counts": {
+   "passed": 135,
+   "failed": 3,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "marshmallow-4.0.0/safety": {
+  "place": 18,
+  "version": "3.3.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 55,
+  "counts": {
+   "passed": 136,
+   "failed": 4,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "marshmallow-4.0.0/flask-accepts": {
+  "place": 19,
+  "version": "1.0.1",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "counts": {
+   "passed": 88,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/halo": {
+  "place": 0,
+  "version": "0.0.31",
+  "problem": "no pytest files in its source"
+ },
+ "termcolor-3.0.0/mmengine": {
+  "place": 1,
+  "version": "0.10.7",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 327,
+  "counts": {
+   "passed": 336,
+   "failed": 16,
+   "error": 45,
+   "skipped": 6
+  }
+ },
+ "termcolor-3.0.0/rootpath": {
+  "place": 2,
+  "version": "0.1.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 29,
+  "counts": {
+   "passed": 8,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/pytest-shutil": {
+  "place": 3,
+  "version": "1.8.1",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 5,
+  "counts": null
+ },
+ "termcolor-3.0.0/texterrors": {
+  "place": 4,
+  "version": "1.0.8",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 69,
+  "counts": {
+   "passed": 8,
+   "failed": 1,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/awslogs": {
+  "place": 5,
+  "version": "0.15.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 32,
+  "counts": {
+   "passed": 26,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/pyrit": {
+  "place": 6,
+  "version": "0.8.0",
+  "problem": "no pytest files in its source"
+ },
+ "termcolor-3.0.0/tensorflow-datasets": {
+  "place": 7,
+  "version": "4.9.8",
+  "problem": "only 239 of 724 tests pass",
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 326,
+  "counts": {
+   "passed": 239,
+   "failed": 30,
+   "error": 455,
+   "skipped": 2
+  }
+ },
+ "termcolor-3.0.0/snapshottest": {
+  "place": 8,
+  "version": "0.6.0",
+  "problem": "its tests: no_report",
+  "label": "could_not_test",
+  "reason": "suite_fails_on_old",
+  "seconds": 28,
+  "counts": null
+ },
+ "termcolor-3.0.0/mkdocs-macros-plugin": {
+  "place": 9,
+  "version": "1.3.7",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 23,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 7,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/tensorflow": {
+  "place": 10,
+  "version": "2.19.0",
+  "problem": "installing: resolve_failed",
+  "label": "could_not_test",
+  "reason": "old_resolve_failed",
+  "seconds": 79,
+  "counts": null
+ },
+ "termcolor-3.0.0/pyshark": {
+  "place": 11,
+  "version": "0.6",
+  "problem": "no pytest files in its source"
+ },
+ "termcolor-3.0.0/anyscale": {
+  "place": 12,
+  "version": "0.26.11",
+  "problem": "only 0 tests pass",
+  "label": "could_not_test",
+  "reason": "no_passing_tests",
+  "seconds": 103,
+  "counts": {
+   "passed": 0,
+   "failed": 0,
+   "error": 2,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/fire": {
+  "place": 13,
+  "version": "0.7.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "counts": {
+   "passed": 273,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/udapi": {
+  "place": 14,
+  "version": "0.4.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 21,
+  "counts": {
+   "passed": 17,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/pykdebugparser": {
+  "place": 15,
+  "version": "1.2.4",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 18,
+  "counts": {
+   "passed": 69,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  }
+ },
+ "termcolor-3.0.0/pypistats": {
+  "place": 16,
+  "version": "1.9.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 26,
+  "counts": {
+   "passed": 117,
+   "failed": 0,
+   "error": 0,
+   "skipped": 2
+  }
+ },
+ "termcolor-3.0.0/pytest-sugar": {
+  "place": 17,
+  "version": "1.0.0",
+  "problem": null,
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 34,
+  "counts": {
+   "passed": 27,
+   "failed": 0,
+   "error": 0,
+   "skipped": 1
+  }
+ },
+ "termcolor-3.0.0/openhands-ai": {
+  "place": 18,
+  "version": "0.30.1",
+  "problem": null,
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 358,
+  "counts": {
+   "passed": 772,
+   "failed": 95,
+   "error": 6,
+   "skipped": 10
+  }
+ }
+}

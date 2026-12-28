@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "tenacity",
+    "old": "8.5.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-07-29T12:12:26.825498+00:00",
+  "dependent": {
+    "name": "stamina",
+    "source": {
+      "github": "hynek/stamina",
+      "commit": "fa4769e4b63527c15eeedc0164ca2e221f23fc6a"
+    },
+    "extra_requirements": [
+      "pytest",
+      "anyio"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "24.2.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

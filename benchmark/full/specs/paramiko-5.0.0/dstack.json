@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "paramiko",
+    "old": "4.0.0",
+    "new": "5.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-09T18:28:51.295900+00:00",
+  "dependent": {
+    "name": "dstack",
+    "source": {
+      "github": "dstackai/dstack",
+      "commit": "9e2365849154b3a7f6ea604e41fa85309d51fc3c"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-mock",
+      "pytest-xdist",
+      "freezegun",
+      "requests-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

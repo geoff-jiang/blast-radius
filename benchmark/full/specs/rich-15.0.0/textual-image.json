@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "rich",
+    "old": "14.3.4",
+    "new": "15.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-12T08:24:01.750018+00:00",
+  "dependent": {
+    "name": "textual-image",
+    "source": {
+      "github": "lnqs/textual-image",
+      "commit": "47b3a239f3053fea1d614ccbff247bb708942582"
+    },
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-cov",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

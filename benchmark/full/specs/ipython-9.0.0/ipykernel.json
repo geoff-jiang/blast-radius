@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "ipython",
+    "old": "8.32.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-02-28T10:24:09.687070+00:00",
+  "dependent": {
+    "name": "ipykernel",
+    "source": {
+      "github": "ipython/ipykernel",
+      "commit": "b1283b14419969e36329c1ae957509690126b057"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

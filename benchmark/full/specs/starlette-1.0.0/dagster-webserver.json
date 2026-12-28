@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "starlette",
+    "old": "0.52.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-22T18:29:46.111955+00:00",
+  "dependent": {
+    "name": "dagster-webserver",
+    "source": {
+      "github": "dagster-io/dagster",
+      "commit": "d323e74c8714daa4c8007ce6788deb70f698d043"
+    },
+    "folder": "python_modules/dagster-webserver",
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

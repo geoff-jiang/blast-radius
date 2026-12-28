@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "requests-oauthlib",
+    "old": "1.3.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-03-22T20:32:29.055244+00:00",
+  "dependent": {
+    "name": "apprise",
+    "source": {
+      "github": "caronc/apprise",
+      "commit": "195d0efe3cb4cc1527a053792b8c4055fe634257"
+    },
+    "requirements_files": [
+      "dev-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-mock",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

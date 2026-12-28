@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "xmltodict",
+    "old": "0.15.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-12T18:48:45.544234+00:00",
+  "dependent": {
+    "name": "okta",
+    "source": {
+      "github": "okta/okta-sdk-python",
+      "commit": "e9764a4b24d998b6240c4a1bb5cb2d577a03252e"
+    },
+    "requirements_files": [
+      "requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "flake8",
+      "pytest-asyncio",
+      "pytest-mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

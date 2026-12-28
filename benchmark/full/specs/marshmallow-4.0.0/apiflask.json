@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "marshmallow",
+    "old": "3.26.1",
+    "new": "4.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-04-17T02:25:54.375729+00:00",
+  "dependent": {
+    "name": "apiflask",
+    "source": {
+      "github": "apiflask/apiflask",
+      "commit": "7b52100434c974bed5a8561d145293266d883649"
+    },
+    "requirements_files": [
+      "requirements/tests.in"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

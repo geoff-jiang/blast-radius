@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "starlette",
+    "old": "0.52.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-22T18:29:46.111955+00:00",
+  "dependent": {
+    "name": "sqladmin",
+    "source": {
+      "github": "aminalaee/sqladmin",
+      "commit": "81f429332086864e8e0fb5aa7c365f8aba2943b7"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "anyio"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "more-itertools",
+    "old": "10.8.0",
+    "new": "11.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-02T15:06:58.882340+00:00",
+  "dependent": {
+    "name": "mdformat-mkdocs",
+    "source": {
+      "github": "kyleking/mdformat-mkdocs",
+      "commit": "b384ce10975d627d58bb7c29a6e4ea2b09250b18"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

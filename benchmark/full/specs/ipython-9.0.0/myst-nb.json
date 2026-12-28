@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "ipython",
+    "old": "8.32.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-02-28T10:24:09.687070+00:00",
+  "dependent": {
+    "name": "myst-nb",
+    "source": {
+      "github": "executablebooks/myst-nb",
+      "commit": "27c82f37c9c6f18b7ddc57ae7683deb304d79fc2"
+    },
+    "extras": [
+      "testing"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-regressions"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

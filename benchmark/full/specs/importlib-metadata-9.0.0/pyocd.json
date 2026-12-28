@@ -1,0 +1,30 @@
+{
+  "library": {
+    "name": "importlib-metadata",
+    "old": "8.8.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-20T06:42:56.665400+00:00",
+  "dependent": {
+    "name": "pyocd",
+    "source": {
+      "github": "pyocd/pyOCD",
+      "commit": "d9672375e024707c554670d8430f94eb1f6271ed"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYOCD": "0.43.1"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

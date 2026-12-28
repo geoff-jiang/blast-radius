@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "termcolor",
+    "old": "2.5.0",
+    "new": "3.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-03-31T13:01:27.335888+00:00",
+  "dependent": {
+    "name": "pytest-sugar",
+    "source": {
+      "github": "Teemu/pytest-sugar",
+      "commit": "ceec846c4a8fe91f415c63c6512d88d7517010f5"
+    },
+    "extra_requirements": [
+      "black>=24.0",
+      "flake8>=7.0",
+      "isort>=5.13",
+      "pytest",
+      "pytest-cov",
+      "pytest-xdist"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

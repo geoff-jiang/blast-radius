@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "openai",
+    "old": "1.109.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-30T17:35:55.695224+00:00",
+  "dependent": {
+    "name": "chroma-mcp",
+    "source": {
+      "github": "chroma-core/chroma-mcp",
+      "commit": "e19e4b3b9cca00faa0658d765bbbb51fa4a2e099"
+    },
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

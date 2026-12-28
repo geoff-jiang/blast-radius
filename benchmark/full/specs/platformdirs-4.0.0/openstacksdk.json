@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "platformdirs",
+    "old": "3.11.0",
+    "new": "4.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-11-10T16:43:07.949502+00:00",
+  "dependent": {
+    "name": "openstacksdk",
+    "source": {
+      "pypi": "openstacksdk",
+      "version": "2.0.0"
+    },
+    "requirements_files": [
+      "test-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "syrupy",
+      "requests-mock"
+    ],
+    "env": {
+      "PBR_VERSION": "2.0.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "setuptools",
+    "old": "81.0.0",
+    "new": "82.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-08T15:08:39.723596+00:00",
+  "dependent": {
+    "name": "edk2-pytool-extensions",
+    "source": {
+      "github": "tianocore/edk2-pytool-extensions",
+      "commit": "b88aa43008e8277ad3153ba6ede72502bd69bede"
+    },
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_EDK2_PYTOOL_EXTENSIONS": "0.30.6"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

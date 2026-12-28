@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "langchain-core",
+    "old": "0.3.79",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-10-17T13:48:24.138199+00:00",
+  "dependent": {
+    "name": "uipath-langchain",
+    "source": {
+      "pypi": "uipath-langchain",
+      "version": "0.0.140"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-mock",
+      "pytest-httpx"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

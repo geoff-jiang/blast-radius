@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "pdf2zh-next",
+    "source": {
+      "github": "PDFMathTranslate-next/PDFMathTranslate-next",
+      "commit": "a3efffec0458e9909498ce3490e02f8027c8be5a"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

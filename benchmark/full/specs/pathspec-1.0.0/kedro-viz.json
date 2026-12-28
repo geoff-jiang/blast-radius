@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "pathspec",
+    "old": "0.12.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-01-06T03:21:22.740020+00:00",
+  "dependent": {
+    "name": "kedro-viz",
+    "source": {
+      "github": "kedro-org/kedro-viz",
+      "commit": "1c74852011ce98d1b171ee8c8f093ef0b38fb8b1"
+    },
+    "folder": "package",
+    "requirements_files": [
+      "test_requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-mock",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

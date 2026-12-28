@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "flask-restful",
+    "source": {
+      "github": "flask-restful/flask-restful",
+      "commit": "88cce53a8cd65830bf1815185a42ba24e5db78c6"
+    },
+    "requirements_files": [
+      "tests/requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

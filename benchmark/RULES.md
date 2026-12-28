@@ -120,4 +120,9 @@ library since then is not in the pool either.
 
 ## Changes
 
-None yet.
+2026-12-27, before any project was run on a new version:
+
+- The rules did not say how often a same-version check is repeated when the disk fills up. It is once, with at
+  most one other check at the same time. Projects with PyTorch need 15 GB or more each, so some of them, mostly
+  users of huggingface-hub and transformers, are left out for that reason. `tried.json` lists them.
+

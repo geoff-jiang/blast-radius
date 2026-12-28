@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "huggingface-hub",
+    "old": "0.36.0",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-10-27T13:29:51.187536+00:00",
+  "dependent": {
+    "name": "optimum-quanto",
+    "source": {
+      "github": "huggingface/optimum-quanto",
+      "commit": "089d86ef7954996440ca770b678be353d7a7d6cd"
+    },
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_OPTIMUM_QUANTO": "0.2.7"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

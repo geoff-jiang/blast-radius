@@ -1,0 +1,32 @@
+{
+  "library": {
+    "name": "platformdirs",
+    "old": "3.11.0",
+    "new": "4.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-11-10T16:43:07.949502+00:00",
+  "dependent": {
+    "name": "pdm",
+    "source": {
+      "github": "pdm-project/pdm",
+      "commit": "90aadf0bd1059241b31235bd2d88e329cafeaac3"
+    },
+    "extra_requirements": [
+      "pdm[pytest]",
+      "pytest-cov",
+      "pytest-xdist>=1.31.0",
+      "pytest-rerunfailures>=10.2",
+      "pytest-httpserver>=1.0.6",
+      "pytest",
+      "pytest-mock"
+    ],
+    "env": {
+      "PDM_BUILD_SCM_VERSION": "2.10.1"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

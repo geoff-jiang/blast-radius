@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "termcolor",
+    "old": "2.5.0",
+    "new": "3.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-03-31T13:01:27.335888+00:00",
+  "dependent": {
+    "name": "pykdebugparser",
+    "source": {
+      "github": "matan1008/pykdebugparser",
+      "commit": "71e30d6d2987dc2d0f44b9cccfcc7a29b9abe0b1"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

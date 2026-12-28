@@ -1,0 +1,28 @@
+{
+  "library": {
+    "name": "setuptools",
+    "old": "81.0.0",
+    "new": "82.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-08T15:08:39.723596+00:00",
+  "dependent": {
+    "name": "dagster-dg-core",
+    "source": {
+      "github": "dagster-io/dagster",
+      "commit": "9fbd31f7b5701a26b5d4a9b7469f1656a747d972"
+    },
+    "folder": "python_modules/libraries/dagster-dg-core",
+    "extras": [
+      "test"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "freezegun"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

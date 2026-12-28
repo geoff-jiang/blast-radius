@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "dataflows-tabulator",
+    "source": {
+      "github": "akariv/tabulator-py",
+      "commit": "ac946e8d03f9ae828fb9f53655582f3a0da5e26d"
+    },
+    "extra_requirements": [
+      "pytest",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

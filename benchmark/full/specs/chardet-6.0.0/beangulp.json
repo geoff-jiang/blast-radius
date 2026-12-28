@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "beangulp",
+    "source": {
+      "github": "beancount/beangulp",
+      "commit": "c312969913e1db16498725f84e3fe4ae71a35a21"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

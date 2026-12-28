@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "platformdirs",
+    "old": "3.11.0",
+    "new": "4.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-11-10T16:43:07.949502+00:00",
+  "dependent": {
+    "name": "libpysal",
+    "source": {
+      "github": "pysal/libpysal",
+      "commit": "44204b599f9e6d04540f76dd7abcfd3c187f93ec"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LIBPYSAL": "4.9.2"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

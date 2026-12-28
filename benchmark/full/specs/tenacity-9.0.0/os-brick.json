@@ -1,0 +1,31 @@
+{
+  "library": {
+    "name": "tenacity",
+    "old": "8.5.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-07-29T12:12:26.825498+00:00",
+  "dependent": {
+    "name": "os-brick",
+    "source": {
+      "pypi": "os-brick",
+      "version": "6.8.0"
+    },
+    "requirements_files": [
+      "test-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist",
+      "syrupy"
+    ],
+    "env": {
+      "PBR_VERSION": "6.8.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

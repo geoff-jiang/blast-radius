@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "requests-oauthlib",
+    "old": "1.3.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-03-22T20:32:29.055244+00:00",
+  "dependent": {
+    "name": "google-auth-oauthlib",
+    "source": {
+      "github": "GoogleCloudPlatform/google-auth-library-python-oauthlib",
+      "commit": "6499eb083b9082933b08bc8fb5c0e916278aad21"
+    },
+    "extra_requirements": [
+      "pytest",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "library": {
+    "name": "openai",
+    "old": "1.109.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-30T17:35:55.695224+00:00",
+  "dependent": {
+    "name": "deepeval",
+    "source": {
+      "github": "confident-ai/deepeval",
+      "commit": "61d98534e9234ff8196fa7877e5368574b579b1a"
+    },
+    "extra_requirements": [
+      "twine",
+      "black[jupyter]>=25.1.0",
+      "chromadb",
+      "langchain",
+      "langchain_core",
+      "langchain_community",
+      "langchain_text_splitters",
+      "tiktoken",
+      "pypdf",
+      "docx2txt",
+      "pandas",
+      "pysqlite3-binary>=0.5.4",
+      "pre-commit>=4.3.0",
+      "ruff>=0.13.0",
+      "pytest",
+      "pytest-asyncio",
+      "pytest-xdist",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

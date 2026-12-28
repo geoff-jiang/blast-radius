@@ -64,6 +64,7 @@ def test_scores_count_what_was_not_tested_as_missed():
     assert found["False alarms, of all 'broke' labels"].startswith("1 of 2 ")
     assert found["Breaks that choose points at"].startswith("1 of 2 ")
     assert found["  if 12 were picked at random"] == "1.0 expected"
+    assert score.table(testset, expected, truth, label)[2:] == ["| r | 4 | 2 | 1 | 2 | 1 | 1 |"]
 
 
 def test_a_label_that_nobody_checked_stops_the_score():

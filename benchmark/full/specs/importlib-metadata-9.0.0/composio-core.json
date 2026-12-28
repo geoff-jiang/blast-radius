@@ -1,0 +1,25 @@
+{
+  "library": {
+    "name": "importlib-metadata",
+    "old": "8.8.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-20T06:42:56.665400+00:00",
+  "dependent": {
+    "name": "composio-core",
+    "source": {
+      "github": "composiohq/composio",
+      "commit": "1ad3bb7da3345cd86fd6a17649e4607bb6ebdf99"
+    },
+    "folder": "python",
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

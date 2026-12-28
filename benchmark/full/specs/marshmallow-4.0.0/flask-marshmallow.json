@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "marshmallow",
+    "old": "3.26.1",
+    "new": "4.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-04-17T02:25:54.375729+00:00",
+  "dependent": {
+    "name": "flask-marshmallow",
+    "source": {
+      "github": "marshmallow-code/flask-marshmallow",
+      "commit": "52721ecab6eb9d1775cbb969d90b771e8f1e8a51"
+    },
+    "extras": [
+      "tests"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

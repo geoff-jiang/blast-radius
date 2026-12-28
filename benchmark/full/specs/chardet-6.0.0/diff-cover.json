@@ -1,0 +1,37 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "diff-cover",
+    "source": {
+      "github": "Bachmann1234/diff-cover",
+      "commit": "b51c83eacb49fe51ba7a82df9ffda64f9052d3df"
+    },
+    "extra_requirements": [
+      "pytest-cov>=6.1.1,<8.0.0",
+      "pytest-datadir>=1.5.0",
+      "pytest-mock>=3.14.0",
+      "pytest-xdist>=3.6.1",
+      "pycodestyle>=2.9.1",
+      "flake8-pyproject>=1.2.3",
+      "pyflakes>=3.3.2",
+      "pylint>=3.3.4,<5.0.0",
+      "pylint-pytest>=1.1.8",
+      "pydocstyle>=6.1.1",
+      "black>=25.1.0",
+      "isort>=6.0.1",
+      "doc8",
+      "ruff>=0.11.10,<0.15.0",
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

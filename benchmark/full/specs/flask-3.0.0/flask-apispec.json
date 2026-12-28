@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "flask-apispec",
+    "source": {
+      "github": "jmcarp/flask-apispec",
+      "commit": "db85956115262d02dc10d41c304ff48ddd1057fb"
+    },
+    "requirements_files": [
+      "dev-requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

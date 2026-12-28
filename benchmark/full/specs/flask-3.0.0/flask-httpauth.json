@@ -1,0 +1,25 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "flask-httpauth",
+    "source": {
+      "github": "miguelgrinberg/flask-httpauth",
+      "commit": "4d01283dff804b6eb92961f3a5188031476861b2"
+    },
+    "extra_requirements": [
+      "asgiref",
+      "pytest",
+      "pytest-cov"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

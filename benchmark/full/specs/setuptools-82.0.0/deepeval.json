@@ -1,0 +1,43 @@
+{
+  "library": {
+    "name": "setuptools",
+    "old": "81.0.0",
+    "new": "82.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-08T15:08:39.723596+00:00",
+  "dependent": {
+    "name": "deepeval",
+    "source": {
+      "github": "confident-ai/deepeval",
+      "commit": "6bcc63c6b0ca26ba3ec3a406aae880687dfdfce1"
+    },
+    "extra_requirements": [
+      "twine",
+      "black[jupyter]>=25.1.0",
+      "chromadb",
+      "langchain",
+      "langchain_core",
+      "langchain_community",
+      "langchain_text_splitters",
+      "tiktoken",
+      "pypdf",
+      "docx2txt",
+      "pandas",
+      "pysqlite3-binary>=0.5.4",
+      "pre-commit>=4.3.0",
+      "ruff>=0.13.0",
+      "ollama",
+      "anthropic",
+      "google-genai>=1.9.0",
+      "pytest",
+      "pytest-asyncio",
+      "pytest-xdist",
+      "syrupy"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

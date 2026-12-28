@@ -1,0 +1,30 @@
+{
+  "library": {
+    "name": "platformdirs",
+    "old": "3.11.0",
+    "new": "4.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-11-10T16:43:07.949502+00:00",
+  "dependent": {
+    "name": "pylint",
+    "source": {
+      "github": "pylint-dev/pylint",
+      "commit": "efee9618894795cc8847727108522aa79431ee25"
+    },
+    "requirements_files": [
+      "requirements_test.txt",
+      "requirements_test_min.txt",
+      "requirements_test_pre_commit.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-timeout",
+      "pytest-benchmark"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

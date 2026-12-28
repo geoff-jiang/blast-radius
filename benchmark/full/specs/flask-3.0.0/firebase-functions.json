@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "flask",
+    "old": "2.3.3",
+    "new": "3.0.0"
+  },
+  "python": "3.11",
+  "exclude_newer": "2023-09-30T14:36:11.961495+00:00",
+  "dependent": {
+    "name": "firebase-functions",
+    "source": {
+      "github": "firebase/firebase-functions-python",
+      "commit": "3ed40040a866e6204f4e5e19a738c5ad84bd0dd5"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

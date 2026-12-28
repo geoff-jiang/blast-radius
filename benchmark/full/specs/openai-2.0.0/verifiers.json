@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "openai",
+    "old": "1.109.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-30T17:35:55.695224+00:00",
+  "dependent": {
+    "name": "verifiers",
+    "source": {
+      "github": "primeintellect-ai/verifiers",
+      "commit": "98517e14935c1d68047bf1705ad48a478749bd4c"
+    },
+    "groups": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-asyncio"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

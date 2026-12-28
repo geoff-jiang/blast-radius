@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "termcolor",
+    "old": "2.5.0",
+    "new": "3.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-03-31T13:01:27.335888+00:00",
+  "dependent": {
+    "name": "fire",
+    "source": {
+      "github": "google/python-fire",
+      "commit": "90b7f824f2e760e6363b0d10c52b1940346a0fa6"
+    },
+    "extra_requirements": [
+      "pytest",
+      "hypothesis"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

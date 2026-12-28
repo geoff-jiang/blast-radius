@@ -1,0 +1,42 @@
+{
+  "library": {
+    "name": "more-itertools",
+    "old": "10.8.0",
+    "new": "11.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-04-02T15:06:58.882340+00:00",
+  "dependent": {
+    "name": "openapi-core",
+    "source": {
+      "github": "python-openapi/openapi-core",
+      "commit": "520650b97d9fa02f15edeee4cc3f13a91980de68"
+    },
+    "extra_requirements": [
+      "black>=23.3,<27.0",
+      "djangorestframework>=3.11.2",
+      "isort>=5.11.5,<9.0.0",
+      "pre-commit",
+      "pytest>=8,<10",
+      "pytest-flake8",
+      "pytest-cov",
+      "python-multipart",
+      "responses",
+      "strict-rfc3339>=0.7",
+      "webob",
+      "mypy>=1.2",
+      "httpx>=0.24,<0.29",
+      "deptry>=0.11,<0.25",
+      "pytest-aiohttp>=1.1.0",
+      "pyflakes>=3.1.0",
+      "tbump>=6.11.0",
+      "ipykernel>=7.2.0",
+      "pytest-asyncio",
+      "pytest-django"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

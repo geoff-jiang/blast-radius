@@ -1,0 +1,30 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "prance",
+    "source": {
+      "pypi": "prance",
+      "version": "25.4.8.0"
+    },
+    "extras": [
+      "dev"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "pytest-cov"
+    ],
+    "env": {
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PRANCE": "25.4.8.0"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

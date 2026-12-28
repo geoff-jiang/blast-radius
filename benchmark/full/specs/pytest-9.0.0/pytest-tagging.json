@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "pytest",
+    "old": "8.4.2",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-11-08T17:25:32.811565+00:00",
+  "dependent": {
+    "name": "pytest-tagging",
+    "source": {
+      "github": "scastlara/pytest-tagging",
+      "commit": "94db9e82d48ebc0714e0aeb3205135510269bbbe"
+    },
+    "extra_requirements": [
+      "py>=1.11.0",
+      "black",
+      "mypy",
+      "pytest-parallel",
+      "pytest-cov",
+      "ruff",
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

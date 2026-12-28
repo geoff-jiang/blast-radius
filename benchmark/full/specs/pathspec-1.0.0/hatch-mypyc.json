@@ -1,0 +1,23 @@
+{
+  "library": {
+    "name": "pathspec",
+    "old": "0.12.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-01-06T03:21:22.740020+00:00",
+  "dependent": {
+    "name": "hatch-mypyc",
+    "source": {
+      "github": "ofek/hatch-mypyc",
+      "commit": "5a198c0ba8660494d02716cfc9d79ce4adfb1442"
+    },
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

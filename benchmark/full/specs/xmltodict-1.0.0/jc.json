@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "xmltodict",
+    "old": "0.15.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2025-09-12T18:48:45.544234+00:00",
+  "dependent": {
+    "name": "jc",
+    "source": {
+      "github": "kellyjonbrazil/jc",
+      "commit": "ac8120e1fed9bb13b854b1333aef9c2dbce44f54"
+    },
+    "extra_requirements": [
+      "pytest",
+      "pytest-xdist"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

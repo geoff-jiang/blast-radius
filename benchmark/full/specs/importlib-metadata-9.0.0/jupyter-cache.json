@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "importlib-metadata",
+    "old": "8.8.0",
+    "new": "9.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-03-20T06:42:56.665400+00:00",
+  "dependent": {
+    "name": "jupyter-cache",
+    "source": {
+      "github": "executablebooks/jupyter-cache",
+      "commit": "16f0dbd283a03c6a757dfed65d7173735a7c93d7"
+    },
+    "extras": [
+      "testing"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

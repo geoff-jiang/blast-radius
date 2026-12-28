@@ -1,0 +1,24 @@
+{
+  "library": {
+    "name": "pathspec",
+    "old": "0.12.1",
+    "new": "1.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-01-06T03:21:22.740020+00:00",
+  "dependent": {
+    "name": "tecton",
+    "source": {
+      "pypi": "tecton",
+      "version": "1.2.13"
+    },
+    "extra_requirements": [
+      "pytest",
+      "hypothesis"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

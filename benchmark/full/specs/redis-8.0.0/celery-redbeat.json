@@ -1,0 +1,29 @@
+{
+  "library": {
+    "name": "redis",
+    "old": "7.4.0",
+    "new": "8.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-05-28T12:45:12.697858+00:00",
+  "dependent": {
+    "name": "celery-redbeat",
+    "source": {
+      "github": "sibson/redbeat",
+      "commit": "2b85c88951fdd2964610819c1a59e4914e4c205b"
+    },
+    "requirements_files": [
+      "requirements-dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ],
+    "env": {
+      "PBR_VERSION": "2.3.3"
+    }
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "library": {
+    "name": "requests-oauthlib",
+    "old": "1.3.1",
+    "new": "2.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2024-03-22T20:32:29.055244+00:00",
+  "dependent": {
+    "name": "python-quickbooks",
+    "source": {
+      "github": "ej2/python-quickbooks",
+      "commit": "9545d2f9ee7cc92ef986735ce2294192bda04df1"
+    },
+    "requirements_files": [
+      "dev_requirements.txt"
+    ],
+    "extra_requirements": [
+      "pytest",
+      "mock"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}

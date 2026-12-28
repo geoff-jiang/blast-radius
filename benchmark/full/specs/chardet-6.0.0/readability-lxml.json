@@ -1,0 +1,26 @@
+{
+  "library": {
+    "name": "chardet",
+    "old": "5.2.0",
+    "new": "6.0.0"
+  },
+  "python": "3.12",
+  "exclude_newer": "2026-02-22T03:26:05.988649+00:00",
+  "dependent": {
+    "name": "readability-lxml",
+    "source": {
+      "github": "buriy/python-readability",
+      "commit": "c8d8011f3d4c69d7667a52395237e56e66af8ea4"
+    },
+    "requirements_files": [
+      "requirements-dev.txt"
+    ],
+    "extra_requirements": [
+      "pytest"
+    ]
+  },
+  "limits": {
+    "prepare_seconds": 900,
+    "test_seconds": 600
+  }
+}
