@@ -3,8 +3,9 @@
 220 projects on 24 new major versions, run with Blast Radius at commit `3113ef1`. The numbers follow
 [../RULES.md](../RULES.md) and come from `score.py`. Intervals are 95% Wilson intervals.
 
-**It found 13 real breaks, 11 of which the projects had not documented. It caught 2 of the 5 breaks that they had, and
-raised 1 false alarm.**
+**It found 13 real breaks and raised 1 false alarm. Of the 5 breaks that the projects themselves had documented, it caught 2.**
+The other 11 real breaks had no such record. One of those projects, pytenable, had ruled out the new version without
+saying why.
 
 | | |
 |---|---|
@@ -37,6 +38,8 @@ The same tests failed in a second run that started from nothing, and each failur
 | redis-8.0.0/celery-redbeat | tests | the client now opens with the HELLO command, which the fake server that its tests pin does not know |
 | starlette-1.0.0/cadwyn | users | it calls TemplateResponse(name, context), which is gone |
 | starlette-1.0.0/sqladmin | tests | a test uses the decorator Starlette.route, which is gone, and another expects a session cookie that is no longer sent when the session did not change |
+
+`dataflows-tabulator` is a fork of `tabulator`, so those two are one break in two projects.
 
 ## The false alarm
 
