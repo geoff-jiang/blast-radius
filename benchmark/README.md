@@ -18,4 +18,7 @@ python replay_choice.py picked.json choices RELEASE ...     # what `choose` woul
 python score.py set results choices                         # needs set/truth.json, the checked labels
 ```
 
-`pilot/` holds the trial on three other releases, which counts for nothing.
+The second run of a reported or missed break is `batch.py` again, on a folder with only those specs. Set
+`BLAST_RADIUS_KEEP=0` for both, so that no run reuses an installation.
+
+`full/` holds the benchmark, with its [results](full/RESULTS.md). `pilot/` holds the trial on three other releases, which counts for nothing.

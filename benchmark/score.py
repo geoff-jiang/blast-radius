@@ -92,10 +92,14 @@ def main(folder, results, choices):
         plan = read(Path(choices, f"{release}.json"))
         for project in plan["projects"]:
             said[f"{release}/{project['name']}"] = {"worst": project["worst"], "chosen": project["chosen"], "pool": plan["read"]}
+    # `choose` reads only the most downloaded part of a large pool. It says nothing about the rest.
+    unread = [project["id"] for project in testset if project["id"] not in said]
+    said |= {name: {"worst": None, "chosen": None, "pool": None} for name in unread}
     expected, truth = (read(Path(folder, f"{name}.json")) for name in ("expected", "truth"))
     label = {name: label_of(run) for name, run in runs.items()}
     for name, text in score(testset, read(Path(folder, "tried.json")), expected, truth, label, said).items():
         print(f"{name}: {text}")
+    print(f"Projects that choose did not read: {len(unread)}")
     print("", *table(testset, expected, truth, label), sep="\n")
 
 

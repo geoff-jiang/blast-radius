@@ -1,0 +1,87 @@
+{
+ "chardet-6.0.0/dataflows-tabulator": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. chardet.detect() names another encoding for the same bytes, and the project reads files with it"
+ },
+ "chardet-6.0.0/tabulator": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. chardet.detect() names another encoding for the same bytes, and the project reads files with it"
+ },
+ "chardet-6.0.0/prance": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. chardet.detect() returns no encoding for its file, and prance/util/fs.py calls .lower() on it"
+ },
+ "flask-3.0.0/flask-restful": {
+  "real": true,
+  "hits": "tests",
+  "why": "Same tests failed in a second run from nothing. its tests import flask.signals.signals_available, which is gone"
+ },
+ "flask-3.0.0/flask-seasurf": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. flask_seasurf.py imports flask._app_ctx_stack, which is gone"
+ },
+ "marshmallow-4.0.0/flask-accepts": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. flask_accepts/utils.py imports marshmallow.__version_info__, which is gone"
+ },
+ "marshmallow-4.0.0/flask-apispec": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. flask_apispec/wrapper.py reads marshmallow.__version__, which is gone"
+ },
+ "marshmallow-4.0.0/paramtools": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. its schemas use Schema.context, which is gone"
+ },
+ "marshmallow-4.0.0/pytenable": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. its schemas use default= and pass_many=, and import marshmallow.utils.EXCLUDE, all gone"
+ },
+ "marshmallow-4.0.0/safety": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. its schemas use post_dump(pass_many=), which is gone, and the check command fails"
+ },
+ "redis-8.0.0/celery-redbeat": {
+  "real": true,
+  "hits": "tests",
+  "why": "Same tests failed in a second run from nothing. the client now opens with the HELLO command, which the fake server that its tests pin does not know"
+ },
+ "starlette-1.0.0/cadwyn": {
+  "real": true,
+  "hits": "users",
+  "why": "Same tests failed in a second run from nothing. it calls TemplateResponse(name, context), which is gone"
+ },
+ "starlette-1.0.0/sqladmin": {
+  "real": true,
+  "hits": "tests",
+  "why": "Same tests failed in a second run from nothing. a test uses the decorator Starlette.route, which is gone, and another expects a session cookie that is no longer sent when the session did not change"
+ },
+ "huggingface-hub-1.0.0/truss": {
+  "real": false,
+  "hits": null,
+  "why": "The same test failed in a second run, but only as part of the whole suite. Another test leaves a module named 'model' behind, which upsets inspect.stack(). No change in huggingface-hub explains it, so by the rules it is a false alarm"
+ },
+ "ipython-9.0.0/ipykernel": {
+  "real": true,
+  "hits": "tests",
+  "why": "Missed: no test reached it. pytest collects only 10 of the tests, because the project's own testpaths names a folder and a folder inside it. Pointed at tests/test_start_kernel.py, the tool says broke, with the failure that was expected"
+ },
+ "pytest-9.0.0/pytest-rerunfailures": {
+  "real": true,
+  "hits": "users",
+  "why": "Missed: no test of that version reaches it. The project added tests for fixtures that are set up again only later. The break is known from its changelog and was not reproduced"
+ },
+ "transformers-5.0.0/tinker-cookbook": {
+  "real": true,
+  "hits": "tests",
+  "why": "Missed: the tests that compare tokens download a tokenizer, and the sandbox has no network, so they fail on both versions. The break was not reproduced"
+ }
+}

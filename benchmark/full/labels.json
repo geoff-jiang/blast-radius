@@ -1,0 +1,3459 @@
+{
+ "cachetools-7.0.0/b2luigi": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 337,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 144
+  }
+ },
+ "cachetools-7.0.0/cachetools-async": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 29,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 25
+  }
+ },
+ "cachetools-7.0.0/dstack": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 631,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 56,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1483
+  }
+ },
+ "cachetools-7.0.0/duplocloud-client": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 66,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 40,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 49
+  }
+ },
+ "cachetools-7.0.0/mcp-atlassian": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 102,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 22,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1059
+  }
+ },
+ "cachetools-7.0.0/ms-fabric-cli": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 45,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 402
+  }
+ },
+ "cachetools-7.0.0/prefect-cloud": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 163,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 266
+  }
+ },
+ "cachetools-7.0.0/rio-tiler": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 165,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 313
+  }
+ },
+ "cachetools-7.0.0/taskflow": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 888,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 41,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1376
+  }
+ },
+ "cachetools-7.0.0/tox": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 618,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 7,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1926
+  }
+ },
+ "chardet-6.0.0/beangulp": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 25,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 131
+  }
+ },
+ "chardet-6.0.0/dataflows-tabulator": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 77,
+  "attempts": 1,
+  "counts": {
+   "broke": 2,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 36,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 238
+  }
+ },
+ "chardet-6.0.0/debian-inspector": {
+  "label": "could_not_test",
+  "reason": "version_limits",
+  "seconds": 33,
+  "attempts": 1,
+  "counts": {}
+ },
+ "chardet-6.0.0/diff-cover": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 68,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 352
+  }
+ },
+ "chardet-6.0.0/pdf2zh-next": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 153,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 49
+  }
+ },
+ "chardet-6.0.0/prance": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 489,
+  "attempts": 1,
+  "counts": {
+   "broke": 1,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 20,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 93
+  }
+ },
+ "chardet-6.0.0/pyshex": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 178,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 23,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 95
+  }
+ },
+ "chardet-6.0.0/readability-lxml": {
+  "label": "could_not_test",
+  "reason": "version_limits",
+  "seconds": 22,
+  "attempts": 1,
+  "counts": {}
+ },
+ "chardet-6.0.0/swebench": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 134,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 8
+  }
+ },
+ "chardet-6.0.0/tabulator": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 91,
+  "attempts": 1,
+  "counts": {
+   "broke": 2,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 38,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 234
+  }
+ },
+ "cloudpickle-3.0.0/coffea": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 921,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 284
+  }
+ },
+ "cloudpickle-3.0.0/dask": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 479,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 683
+  }
+ },
+ "cloudpickle-3.0.0/spyder-kernels": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 199,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 70
+  }
+ },
+ "cloudpickle-3.0.0/submitit": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 668,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 43,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 63
+  }
+ },
+ "cloudpickle-3.0.0/tensordict": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 943,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 23554
+  }
+ },
+ "flask-3.0.0/apiflask": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 40,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 276
+  }
+ },
+ "flask-3.0.0/firebase-functions": {
+  "label": "could_not_test",
+  "reason": "version_limits",
+  "seconds": 28,
+  "attempts": 1,
+  "counts": {}
+ },
+ "flask-3.0.0/flask-apispec": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 39,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 55
+  }
+ },
+ "flask-3.0.0/flask-httpauth": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 27,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 119
+  }
+ },
+ "flask-3.0.0/flask-moment": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 24,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 41
+  }
+ },
+ "flask-3.0.0/flask-redis": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 24,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 7
+  }
+ },
+ "flask-3.0.0/flask-restful": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 53,
+  "attempts": 1,
+  "counts": {
+   "broke": 1,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 39,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 79,
+   "passing": 183
+  }
+ },
+ "flask-3.0.0/flask-seasurf": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 43,
+  "attempts": 1,
+  "counts": {
+   "broke": 1,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 19,
+   "passing": 0
+  }
+ },
+ "flask-3.0.0/flask-socketio": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 27,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 39
+  }
+ },
+ "flask-3.0.0/locust": {
+  "label": "flaky",
+  "reason": "tests_unsteady",
+  "seconds": 1774,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 4,
+   "unconfirmed": 0,
+   "already_failing": 14,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 509
+  }
+ },
+ "huggingface-hub-1.0.0/argilla": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 138,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 121,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 213
+  }
+ },
+ "huggingface-hub-1.0.0/kernels": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 207,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 14
+  }
+ },
+ "huggingface-hub-1.0.0/optimum-quanto": {
+  "label": "flaky",
+  "reason": "tests_unsteady",
+  "seconds": 582,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 1,
+   "unconfirmed": 0,
+   "already_failing": 10,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 2058
+  }
+ },
+ "huggingface-hub-1.0.0/smolagents": {
+  "label": "could_not_test",
+  "reason": "new_install_failed",
+  "seconds": 380,
+  "attempts": 1,
+  "counts": {}
+ },
+ "huggingface-hub-1.0.0/truss": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 1226,
+  "attempts": 1,
+  "counts": {
+   "broke": 1,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 156,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 566
+  }
+ },
+ "importlib-metadata-9.0.0/composio-core": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 88,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 81,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 81
+  }
+ },
+ "importlib-metadata-9.0.0/docstring-to-markdown": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 111
+  }
+ },
+ "importlib-metadata-9.0.0/fawltydeps": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 183,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1390
+  }
+ },
+ "importlib-metadata-9.0.0/jupyter-cache": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 255,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 33
+  }
+ },
+ "importlib-metadata-9.0.0/launchable": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 97,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 13,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 231
+  }
+ },
+ "importlib-metadata-9.0.0/pygal": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 166,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 4370
+  }
+ },
+ "importlib-metadata-9.0.0/pyocd": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 99,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1095
+  }
+ },
+ "importlib-metadata-9.0.0/qiskit-ionq": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 61,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 339
+  }
+ },
+ "importlib-metadata-9.0.0/unleashclient": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 116,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 93
+  }
+ },
+ "importlib-metadata-9.0.0/wsme": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 53,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 62,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 267
+  }
+ },
+ "ipython-9.0.0/androguard": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 245,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 129
+  }
+ },
+ "ipython-9.0.0/bigquery-magics": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 97,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 20
+  }
+ },
+ "ipython-9.0.0/ipdb": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 35,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 19
+  }
+ },
+ "ipython-9.0.0/ipykernel": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 49,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 10
+  }
+ },
+ "ipython-9.0.0/ipywidgets": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 52,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 309
+  }
+ },
+ "ipython-9.0.0/mediapy": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 80,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 18,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 49
+  }
+ },
+ "ipython-9.0.0/myst-nb": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 406,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 85
+  }
+ },
+ "ipython-9.0.0/nbqa": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 407,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 119
+  }
+ },
+ "ipython-9.0.0/pyvis": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 50,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 46
+  }
+ },
+ "ipython-9.0.0/scrapbook": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 135,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 86
+  }
+ },
+ "langchain-core-1.0.0/langchain-google-vertexai": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 434,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 45,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 175
+  }
+ },
+ "langchain-core-1.0.0/langchain-mcp-adapters": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 121,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 51
+  }
+ },
+ "langchain-core-1.0.0/langgraph-checkpoint": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 51,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 94
+  }
+ },
+ "langchain-core-1.0.0/langgraph-supervisor": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 31,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 13
+  }
+ },
+ "langchain-core-1.0.0/langsmith-mcp-server": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 36,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 47
+  }
+ },
+ "langchain-core-1.0.0/ragas": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 586,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 12,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 536
+  }
+ },
+ "langchain-core-1.0.0/uipath-langchain": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 121,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 13
+  }
+ },
+ "marshmallow-4.0.0/apiflask": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 50,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 303
+  }
+ },
+ "marshmallow-4.0.0/environs": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 33,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 107
+  }
+ },
+ "marshmallow-4.0.0/flask-accepts": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 54,
+  "attempts": 1,
+  "counts": {
+   "broke": 4,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 88,
+   "passing": 0
+  }
+ },
+ "marshmallow-4.0.0/flask-apispec": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 83,
+  "attempts": 1,
+  "counts": {
+   "broke": 5,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 55,
+   "passing": 0
+  }
+ },
+ "marshmallow-4.0.0/flask-marshmallow": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 25,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 49
+  }
+ },
+ "marshmallow-4.0.0/marshmallow-dataclass": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 61,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 116
+  }
+ },
+ "marshmallow-4.0.0/marshmallow-sqlalchemy": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 29,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 106
+  }
+ },
+ "marshmallow-4.0.0/paramtools": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 107,
+  "attempts": 1,
+  "counts": {
+   "broke": 80,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 55
+  }
+ },
+ "marshmallow-4.0.0/pytenable": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 451,
+  "attempts": 1,
+  "counts": {
+   "broke": 25,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 1150,
+   "passing": 961
+  }
+ },
+ "marshmallow-4.0.0/safety": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 96,
+  "attempts": 1,
+  "counts": {
+   "broke": 11,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 1,
+   "passing": 125
+  }
+ },
+ "more-itertools-11.0.0/apify-client": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 128,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 106,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 123
+  }
+ },
+ "more-itertools-11.0.0/configspace": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 97,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 330
+  }
+ },
+ "more-itertools-11.0.0/haystack-ai": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1539,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 84,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 5094
+  }
+ },
+ "more-itertools-11.0.0/launchable": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 119,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 13,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 231
+  }
+ },
+ "more-itertools-11.0.0/lm-eval": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 759,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 57,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 299
+  }
+ },
+ "more-itertools-11.0.0/mdformat-mkdocs": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 251
+  }
+ },
+ "more-itertools-11.0.0/music21": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 234,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 541
+  }
+ },
+ "more-itertools-11.0.0/openapi-core": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 126,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 6,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1450
+  }
+ },
+ "more-itertools-11.0.0/sqlframe": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 128,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 40,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1792
+  }
+ },
+ "more-itertools-11.0.0/wolframalpha": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 114,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 22
+  }
+ },
+ "openai-2.0.0/agentdojo": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 307,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 21
+  }
+ },
+ "openai-2.0.0/agentscope": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 474,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 141
+  }
+ },
+ "openai-2.0.0/chroma-mcp": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 77,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 12,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 25
+  }
+ },
+ "openai-2.0.0/composio": {
+  "label": "could_not_test",
+  "reason": "version_limits",
+  "seconds": 39,
+  "attempts": 1,
+  "counts": {}
+ },
+ "openai-2.0.0/connectonion": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 81,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 97,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 102
+  }
+ },
+ "openai-2.0.0/deepeval": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 434,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 267,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 282
+  }
+ },
+ "openai-2.0.0/mini-swe-agent": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 718,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 13,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 255
+  }
+ },
+ "openai-2.0.0/praisonaiagents": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 48,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 13,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 28
+  }
+ },
+ "openai-2.0.0/ragas": {
+  "label": "could_not_test",
+  "reason": "version_limits",
+  "seconds": 295,
+  "attempts": 1,
+  "counts": {}
+ },
+ "openai-2.0.0/verifiers": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 82,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 165
+  }
+ },
+ "paramiko-5.0.0/dagster-ssh": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 39,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 9
+  }
+ },
+ "paramiko-5.0.0/dstack": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 735,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 66,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1989
+  }
+ },
+ "paramiko-5.0.0/juju": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 44,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 270
+  }
+ },
+ "paramiko-5.0.0/lithops": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 407,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 10,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 37
+  }
+ },
+ "paramiko-5.0.0/mock-ssh-server": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 44,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 26
+  }
+ },
+ "paramiko-5.0.0/mocksftp": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 41,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 19
+  }
+ },
+ "paramiko-5.0.0/morphcloud": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 51,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 81
+  }
+ },
+ "paramiko-5.0.0/ncclient": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 40,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 276
+  }
+ },
+ "paramiko-5.0.0/pulsar-galaxy-lib": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 91,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 25,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 35
+  }
+ },
+ "paramiko-5.0.0/pytest-sftpserver": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 38,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 49
+  }
+ },
+ "pathspec-1.0.0/comfy-cli": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 36,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 13
+  }
+ },
+ "pathspec-1.0.0/djlint": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 190,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 571
+  }
+ },
+ "pathspec-1.0.0/hatch-mypyc": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 30,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 10,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 25
+  }
+ },
+ "pathspec-1.0.0/kedro-viz": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 253,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 8,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 427
+  }
+ },
+ "pathspec-1.0.0/mcp-agent": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 167,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 37,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1014
+  }
+ },
+ "pathspec-1.0.0/mkdocs-macros-plugin": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 164,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 22
+  }
+ },
+ "pathspec-1.0.0/pycln": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 39,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 4,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 545
+  }
+ },
+ "pathspec-1.0.0/scantree": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 51
+  }
+ },
+ "pathspec-1.0.0/serena-agent": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 185,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 138,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 219
+  }
+ },
+ "pathspec-1.0.0/tecton": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 102,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 11,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 136
+  }
+ },
+ "platformdirs-4.0.0/apeye": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 42,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 16,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1102
+  }
+ },
+ "platformdirs-4.0.0/jupyter-core": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 34,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 66
+  }
+ },
+ "platformdirs-4.0.0/libpysal": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 115,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 34,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 435
+  }
+ },
+ "platformdirs-4.0.0/openstacksdk": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 336,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 198,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 4037
+  }
+ },
+ "platformdirs-4.0.0/pdm": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 880,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 782
+  }
+ },
+ "platformdirs-4.0.0/pyink": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 73,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 302
+  }
+ },
+ "platformdirs-4.0.0/pylint": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 728,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1858
+  }
+ },
+ "platformdirs-4.0.0/pytools": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 21,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 53
+  }
+ },
+ "platformdirs-4.0.0/urlextract": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 27,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 171
+  }
+ },
+ "platformdirs-4.0.0/zeep": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 30,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 8,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 416
+  }
+ },
+ "pytest-9.0.0/bddl": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 57,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 9
+  }
+ },
+ "pytest-9.0.0/pytest-arraydiff": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 47,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 6,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 11
+  }
+ },
+ "pytest-9.0.0/pytest-bdd": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 140,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 139
+  }
+ },
+ "pytest-9.0.0/pytest-console-scripts": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 48,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 58
+  }
+ },
+ "pytest-9.0.0/pytest-helpers-namespace": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 30,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 9
+  }
+ },
+ "pytest-9.0.0/pytest-print": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 28,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 10
+  }
+ },
+ "pytest-9.0.0/pytest-rerunfailures": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 63,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 117
+  }
+ },
+ "pytest-9.0.0/pytest-tagging": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 59,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 26
+  }
+ },
+ "pytest-9.0.0/pytest-timeout": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 225,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 42
+  }
+ },
+ "pytest-9.0.0/syrupy": {
+  "label": "could_not_test",
+  "reason": "failures_without_baseline",
+  "seconds": 724,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 1,
+   "not_compared": 0,
+   "passing": 373
+  }
+ },
+ "redis-8.0.0/celery-redbeat": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 117,
+  "attempts": 1,
+  "counts": {
+   "broke": 30,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 40
+  }
+ },
+ "redis-8.0.0/celery-redis-cluster": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 6
+  }
+ },
+ "redis-8.0.0/celery-redis-poll": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 32,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 6
+  }
+ },
+ "redis-8.0.0/flask-redis": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 29,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 7
+  }
+ },
+ "redis-8.0.0/pydantic-ai-todo": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 45,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 273
+  }
+ },
+ "redis-8.0.0/pyramid-session-redis": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 158,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 190
+  }
+ },
+ "redis-8.0.0/pytest-redis": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 26,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 13,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 20
+  }
+ },
+ "redis-8.0.0/rltest": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 29,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 54,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 123
+  }
+ },
+ "redis-8.0.0/spotipy": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 29,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 35
+  }
+ },
+ "redis-8.0.0/websockify": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 36,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 85
+  }
+ },
+ "requests-oauthlib-2.0.0/apprise": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 119,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 416
+  }
+ },
+ "requests-oauthlib-2.0.0/exchangelib": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 47,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 61
+  }
+ },
+ "requests-oauthlib-2.0.0/google-auth-oauthlib": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 26,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 32
+  }
+ },
+ "requests-oauthlib-2.0.0/kubernetes": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 195,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 241
+  }
+ },
+ "requests-oauthlib-2.0.0/mollie-api-python": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 41,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 264
+  }
+ },
+ "requests-oauthlib-2.0.0/python-quickbooks": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 85,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 116,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 176
+  }
+ },
+ "requests-oauthlib-2.0.0/python-twitter": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 44,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 186
+  }
+ },
+ "requests-oauthlib-2.0.0/python-upwork-oauth2": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 26,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 115
+  }
+ },
+ "requests-oauthlib-2.0.0/twitter-ads": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 33,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 29
+  }
+ },
+ "requests-oauthlib-2.0.0/twython": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 26,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 5,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 34
+  }
+ },
+ "rich-15.0.0/any-llm-platform-client": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 40,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 248
+  }
+ },
+ "rich-15.0.0/bilibili-cli": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 46,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 203
+  }
+ },
+ "rich-15.0.0/bump-my-version": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 217,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 11,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 647
+  }
+ },
+ "rich-15.0.0/dagger-io": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 93,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 36,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 238
+  }
+ },
+ "rich-15.0.0/mindroom": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 666,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 7,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 2344
+  }
+ },
+ "rich-15.0.0/morphcloud": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 54,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 81
+  }
+ },
+ "rich-15.0.0/rich-rst": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 37,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 8
+  }
+ },
+ "rich-15.0.0/swe-rex": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 169,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 9,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 76
+  }
+ },
+ "rich-15.0.0/textual-image": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 42,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 67
+  }
+ },
+ "rich-15.0.0/uv-secure": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 108,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 262
+  }
+ },
+ "setuptools-82.0.0/dagster-dg-core": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 126,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 33
+  }
+ },
+ "setuptools-82.0.0/deepeval": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 402,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 165,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 832
+  }
+ },
+ "setuptools-82.0.0/edk2-pytool-extensions": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 115,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 78,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 260
+  }
+ },
+ "setuptools-82.0.0/ixnetwork-restpy": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 87,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 21
+  }
+ },
+ "setuptools-82.0.0/launchable": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 105,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 12,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 223
+  }
+ },
+ "setuptools-82.0.0/pbr": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 254,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 8,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 114
+  }
+ },
+ "setuptools-82.0.0/pygridsynth": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 527,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 19
+  }
+ },
+ "setuptools-82.0.0/pytensor": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 325,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 6,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 74
+  }
+ },
+ "setuptools-82.0.0/shiv": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 407,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 17,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 42
+  }
+ },
+ "setuptools-82.0.0/spacy": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 1736,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 7,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 3594
+  }
+ },
+ "starlette-1.0.0/assistant-stream": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 16,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 7
+  }
+ },
+ "starlette-1.0.0/cadwyn": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 112,
+  "attempts": 1,
+  "counts": {
+   "broke": 5,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 3,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 341
+  }
+ },
+ "starlette-1.0.0/dagster-webserver": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 337,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 8,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 28
+  }
+ },
+ "starlette-1.0.0/dbt-mcp": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 86,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 46,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 405
+  }
+ },
+ "starlette-1.0.0/shiny": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 212,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 56,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 569
+  }
+ },
+ "starlette-1.0.0/sphinx-autobuild": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 38,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 12
+  }
+ },
+ "starlette-1.0.0/sqladmin": {
+  "label": "broke",
+  "reason": "tests_fail",
+  "seconds": 127,
+  "attempts": 1,
+  "counts": {
+   "broke": 2,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 229
+  }
+ },
+ "starlette-1.0.0/sse-starlette": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 119,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 78
+  }
+ },
+ "starlette-1.0.0/starlette-context": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 24,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 69
+  }
+ },
+ "starlette-1.0.0/starlette-cramjam": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 24,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 36
+  }
+ },
+ "tenacity-9.0.0/celery-redbeat": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 42,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 64
+  }
+ },
+ "tenacity-9.0.0/gcp-pilot": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 71,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 13,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 16
+  }
+ },
+ "tenacity-9.0.0/inspect-ai": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 66,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 6,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 103
+  }
+ },
+ "tenacity-9.0.0/os-brick": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 86,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1074
+  }
+ },
+ "tenacity-9.0.0/prefect-gcp": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 302,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 6,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 355
+  }
+ },
+ "tenacity-9.0.0/pytest-selenium": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 255,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 21,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 65
+  }
+ },
+ "tenacity-9.0.0/pyvespa": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 140,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 34,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 87
+  }
+ },
+ "tenacity-9.0.0/retryhttp": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 55,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 8
+  }
+ },
+ "tenacity-9.0.0/stamina": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 27,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 73
+  }
+ },
+ "tenacity-9.0.0/zyte-api": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 42,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 40,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 83
+  }
+ },
+ "termcolor-3.0.0/awslogs": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 31,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 26
+  }
+ },
+ "termcolor-3.0.0/fire": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 34,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 273
+  }
+ },
+ "termcolor-3.0.0/mmengine": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 466,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 61,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 336
+  }
+ },
+ "termcolor-3.0.0/openhands-ai": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 523,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 101,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 772
+  }
+ },
+ "termcolor-3.0.0/pykdebugparser": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 24,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 69
+  }
+ },
+ "termcolor-3.0.0/pypistats": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 50,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 117
+  }
+ },
+ "termcolor-3.0.0/pytest-sugar": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 42,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 27
+  }
+ },
+ "termcolor-3.0.0/rootpath": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 31,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 8
+  }
+ },
+ "termcolor-3.0.0/texterrors": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 99,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 8
+  }
+ },
+ "termcolor-3.0.0/udapi": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 38,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 17
+  }
+ },
+ "transformers-5.0.0/deepparse": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 366,
+  "attempts": 2,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 41,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 334
+  }
+ },
+ "transformers-5.0.0/tinker-cookbook": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 885,
+  "attempts": 2,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 11,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 22
+  }
+ },
+ "transformers-5.0.0/unstructured-inference": {
+  "label": "could_not_test",
+  "reason": "version_limits",
+  "seconds": 178,
+  "attempts": 2,
+  "counts": {}
+ },
+ "xmltodict-1.0.0/cumulusci": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 251,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 299,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 2869
+  }
+ },
+ "xmltodict-1.0.0/jc": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 140,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 154,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 1309
+  }
+ },
+ "xmltodict-1.0.0/mobsfscan": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 242,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 5
+  }
+ },
+ "xmltodict-1.0.0/motmetrics": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 57,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 21,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 27
+  }
+ },
+ "xmltodict-1.0.0/okta": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 95,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 1,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 329
+  }
+ },
+ "xmltodict-1.0.0/pook": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 109,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 232
+  }
+ },
+ "xmltodict-1.0.0/pymatreader": {
+  "label": "unaffected",
+  "reason": "tests_pass",
+  "seconds": 84,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 0,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 29
+  }
+ },
+ "xmltodict-1.0.0/pywinrm": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 35,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 63
+  }
+ },
+ "xmltodict-1.0.0/spdx-tools": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 62,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 155,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 871
+  }
+ },
+ "xmltodict-1.0.0/wolframalpha": {
+  "label": "already_failing",
+  "reason": "same_failures",
+  "seconds": 113,
+  "attempts": 1,
+  "counts": {
+   "broke": 0,
+   "flaky": 0,
+   "unconfirmed": 0,
+   "already_failing": 2,
+   "fixed": 0,
+   "no_baseline": 0,
+   "not_compared": 0,
+   "passing": 22
+  }
+ }
+}
